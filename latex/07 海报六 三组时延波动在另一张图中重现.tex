@@ -1,0 +1,40 @@
+% !TeX program = xelatex
+\documentclass[UTF8,zihao=5]{ctexart}
+\input{sections/海报排版}
+\input{figs/三对残差}
+\hypersetup{pdftitle={三组网络波动为什么都在另一张图里重现？}}
+\begin{document}
+\posttitle{三组网络波动为什么都在另一张图里重现？}
+{陈龙等人署名的论文称，每种报文长度和安全配置各测 \textbf{12\,000 次}，时延起伏源于网络偶尔不稳定。三种长度都不加安全措施时出现的波动，却能分别对上 16\,384 字节的三种不同配置。}
+\blockspace
+\blocktitle{把相似的钟形轮廓扣掉}{图 7 的 20 条时延密度曲线}
+\vspace{3pt}
+\pbody{每条曲线分别拟合，取出比平滑轮廓稍高或稍低的细节。横轴按各自的中心和尺度换算。全部 \textbf{190 对}按剩余起伏的相关系数排名，下面三对包揽前三。}
+\blockspace
+\centerline{\threewaves}
+\pcap{横轴为标准化时延。各行中线表示残差为零，浅灰线上下各差 0.01。色差门限依次改为 5、15、30、45、60，按色差加权取线，前三名始终是这三对。上图用 15。}
+\cutline
+\blocktitle{再回到保留消息顺序的散点图}{图 6 的六条色带}
+\vspace{3pt}
+\pbody{每对只给一串数 $z$，按下表换算成两串时延。各自舍去低于括号内门槛的项，按原顺序取前 12\,000 项。每一对都能同时画全两条色带。}
+\blockspace
+{\centering\renewcommand{\arraystretch}{1.32}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lccrr@{}}
+\toprule
+组别 & \textcolor{origblue}{none（毫秒）} & \textcolor{origred}{16\,384 字节（毫秒）} & 可见色格 & 多出或遗漏\\
+\midrule
+A、D & $1.052+0.15z$（0.90） & $4.753+0.18z$（4.57）&62\,541&0\\
+B、E & $1.265+0.15z$（1.09） & $8.647+0.20z$（8.15）&97\,765&0\\
+C、M & $1.484+0.15z$（1.27） & $12.304+0.23z$（11.92）&72\,306&0\\
+\bottomrule
+\end{tabular*}\par}
+\blockspace
+\pbody{\textbf{\textcolor{datared}{合计 232\,612 个可见色格，逐格吻合。}}另用图 7 的拟合参数，只查图 6 左轴附近五列的笔画和可容纳的消息数。190 对中通过筛选的恰好也是这三对。}
+\cutline
+\blocktitle{六组计时记录能否各自重画出原图？}{表 1、图 6、图 7}
+\vspace{3pt}
+\pbody{若所有点都在轴内，按这类共同换算和低端筛选，B、E 的表值无法同时充当换算中心和两组均值（主报告第 79 页）。C 的表列均值为 \textbf{1.684} 毫秒，密度图积分约为 \textbf{1.504} 毫秒。上表 1.484 是构造中心。}
+\blockspace
+\pcap{构造按散点笔画和重叠条件选取。左轴检验用密度图主拟合值，精度影响见主报告第 78 页。实际来源须逐组核对时间戳、低值筛选记录及作图数据列。}
+\paperfour
+\end{document}

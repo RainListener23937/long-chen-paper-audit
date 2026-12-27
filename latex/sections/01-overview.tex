@@ -1,0 +1,90 @@
+\section{直接影响实验结论的七组证据}
+
+本报告核查陈龙的博士学位论文《面向服务质量的负载均衡问题研究》[1] 及另八篇署名论文 [2--9]。最需要查清的是\textbf{同一批结果是否被赋予了不同的实验来源}。前三项查调度表、时延散点和流量曲线的来源，其余四项查数值能否同时成立。左列为原文印刷页，右列可跳转。
+
+\begin{tabblock}
+\renewcommand{\arraystretch}{1.21}
+\begin{tabularx}{\linewidth}{@{}L{3.25cm}Yr@{}}
+\toprule
+原件 & 关键事实 & 本报告\\
+\midrule
+{[2]} 第 17--18 页\newline [3] 第 5690 页\newline [1] 第 76--78 页
+& \textbf{三篇论文更换比较对象，十格调度结果逐项同序。}\par
+两列均为 $(11,11,16,15,10)$ 与 $(10,13,12,15,13)$。两刊迁移后另十格也相同。博士论文把两列用于比较 FCFS 和 QoSbased，表前按新名称报熵，表后按新名称回代并下结论。单改表头无法修复。 & \pageref{sec:load}\\[7pt]
+{[4]} 第 452--456 页\newline 图 6、图 7、表 1
+& \textbf{三种长度不加安全措施时的波动，分别在另三种配置中重现。}\par
+按消息顺序查散点，三对分别能配到 21、51、103 个高点。只看密度曲线，扣除平滑轮廓后起伏最接近的前三对仍是这三对。每对共用一串数即可重画两条色带，合计 232\,612 个可见色格，无一增漏。 & \pageref{sec:three}--\pageref{sec:be}\\[7pt]
+{[6]} 第 302--304 页\newline 图 5
+& \textbf{两类报文分别计算的曲线，平移后连续重合 162 列。}\par
+把整个白天分成四段，每段只准上下平移一次，478 列中 444 列的深色笔画双向吻合。横向错开至少两列后重选分段和移量，最多只剩 264 列。& \pageref{sec:risalign}\\[7pt]
+{[1]} 第 34、51--52、76 页\newline 图 6-4
+& \textbf{190 个请求最多 190 分，图上最高约 330 分。}\par
+每项最多 1 分。同一位置另两条线也约为 205、220。六种规模、三种策略共 18 点，每点纵坐标减 4、横坐标加 1 后仍全部超限。 &\pageref{sec:190}\\[7pt]
+{[4]} 第 454--455 页\newline 表 1、图 7(c)
+& \textbf{同一配置的平均时延，表列 1.684，密度积分约 1.504 毫秒。}\par
+8\,192 字节 none 曲线放宽读图误差后均值上界约 1.548，低于表值下限 1.6835。任意平移、缩放横轴及重配图例，整图仍对不上表中任一列。 &\pageref{sec:integral}\\[7pt]
+{[6]} 第 298、300--305 页\newline 图 5、表 1
+& \textbf{四个判定与规则相反，第 200 段的门限也有来源冲突。}\par
+四个 $H$ 高于 0.78 却写检出。实测数整列重排仍至少错三处。若图 5 为逐期预测的输入，前期数据只能给出不超过 0.81984 的门限，表列 0.8212 却与直接使用当期值相容。 &\pageref{sec:risti}、\pageref{sec:forecast}\\[7pt]
+{[3]} 第 5690--5693 页\newline 图 1--5
+& \textbf{约 30 毫秒的运行时间容不下相隔 579\,000 毫秒的两个高熵点。}\par
+十节点图的前九个非等距时标还与 2007 年他组十六节点图相同。按共同基准的并行效率定义，另六组用时与效率无一相容。&\pageref{sec:duration}、\pageref{sec:efficiency}\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+\clearpage
+\subsection{九篇论文与署名位置}
+
+最右列为博士论文第 89 页所列序号。文献 [7]、[9] 未列在该页。第 3 项为 2014 年论文，与 [9] 的年份、题名和署名不同。点击刊名可查原始入口，PDF 页序换算见第 \pageref{sec:versions} 页。
+
+\begin{tabblock}
+\begin{tabularx}{\linewidth}{@{}lYll@{}}
+\toprule
+编号 & 材料 & 陈龙署名次序 & 成果序号\\
+\midrule
+{[1]} & 面向服务质量的负载均衡问题研究，2017 & 学位申请人 & ---\\
+{[2]} & \href{https://article.nadiapub.com/IJGDC/vol7_no2/2.pdf}{IJGDC 2014，熵变化趋势与负载均衡} & 第二 & 4\\
+{[3]} & \href{https://www.mdpi.com/1099-4300/16/11/5677}{Entropy 2014，最大熵负载均衡} & 第一 & 1\\
+{[4]} & \href{https://www.mdpi.com/2076-3417/5/3/446}{Applied Sciences 2015，OPC UA 通信} & 第三 & 5\\
+{[5]} & \href{https://www.univagora.ro/jour/index.php/ijccc/article/download/1992/555}{IJCCC 2015，可信云虚拟存储} & 第二、通讯 & 2\\
+{[6]} & \href{https://files.itmas.org/risti.xyz/issues/ristie9.pdf\#page=309}{RISTI 2016，DHCP 流量检测} & 第三 & 9\\
+{[7]} & \href{https://doi.org/10.1109/ISCC-C.2013.38}{IEEE ISCC-C 2013，虚拟机节能调度} & 第三 & ---\\
+{[8]} & \href{https://doi.org/10.1002/tee.22209}{IEEJ 2016，对象 Petri 网建模} & 第四 & 8\\
+{[9]} & \href{https://doi.org/10.1109/CSAE.2011.5952520}{IEEE CSAE 2011，Linux 实时进程监控} & 第二 & ---\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+{[3]} 第 5695 页列明 Long Chen 参与实验与结果部分。[4] 第 456 页载明 Long Chen 与 Zhuxiao Wang 完成实验，Yi Li 与 Long Chen 撰文。数据归属须对照操作者、运行编号与原表。
+
+\subsection{重点证据所在页}
+
+\begin{tabblock}
+\renewcommand{\arraystretch}{1.09}
+\begin{tabularx}{\linewidth}{@{}YrYr@{}}
+\toprule
+实验与数据来源 & 页 & 算法、证明与记录 & 页\\
+\midrule
+三份原表与实验条件 & \pageref{sec:load} & 迁移的起点和终点 & \pageref{sec:trigger}\\
+六组时延与三对残差 & \pageref{sec:three} & 调度排序与满意度反例 & \pageref{sec:schedule}\\
+21 个高点与整图构造 & \pageref{sec:points} & 不合法的权重得到满分 & \pageref{sec:pso}\\
+横轴拉长后对应的 103 个点 & \pageref{sec:cm} & 最大熵与最短完成时间 & \pageref{sec:greedy}\\
+另一对的 51 个高点 & \pageref{sec:be} & 能分完 50 项却只分出 2 项 & \pageref{sec:blocked}\\
+190 个请求与总分上限 & \pageref{sec:190} & 重排、主动迁移仍无解 & \pageref{sec:blockedmore}\\
+资源数至少 13 又至多 12 & \pageref{sec:joint} & 同一输入选出相反的节点 & \pageref{sec:window}\\
+时延密度积分与表列均值 & \pageref{sec:integral} & 综述来源与成果清单 & \pageref{sec:source}\\
+流量曲线分段平移 & \pageref{sec:risalign} & 分类和定权方法的在先原件 & \pageref{sec:prior}\\
+四条反向判定与误报率 & \pageref{sec:risti} & 三条定理及议价条件的出处 & \pageref{sec:priortwo}\\
+第 200 段的预测门限 & \pageref{sec:forecast} & 应优先调取的原始记录 & \pageref{sec:records}\\
+十节点用时与熵图时标 & \pageref{sec:duration} & 50 项任务的可行性检验 & \pageref{app:bound}\\
+六组时间比与效率比 & \pageref{sec:efficiency} & 刊本及文件页序 & \pageref{sec:versions}\\
+虚拟机估计误差与节能率 & \pageref{sec:energy} & 早期论文与时标 & \pageref{app:early}\\
+5 毫秒时限与计时依据 & \pageref{sec:timing} & 三对散点的构造及下界 & \pageref{app:adwhole}\\
+从密度图预测散点位置和高度 & \pageref{app:shape} & 流量曲线全时段检验 & \pageref{app:risdp}\\
+存储读写的共同转折 & \pageref{app:storage} & 外部原刊比对范围 & \pageref{app:register}\\
+六个写入值预测六个读取格号 & \pageref{app:increment} & 参考文献 & \pageref{sec:references}\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+\textbf{读数与证明的区别。}一列可容纳多个消息编号。按图构造的数列检验同源解释的可行性，数学反例检验命题和规则。

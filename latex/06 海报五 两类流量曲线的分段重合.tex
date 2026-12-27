@@ -1,0 +1,46 @@
+% !TeX program = xelatex
+\documentclass[UTF8,zihao=5]{ctexart}
+\input{sections/海报排版}
+\input{figs/分段平移}
+\hypersetup{pdftitle={两类流量的起伏为何能连续重合 162 列？}}
+\begin{document}
+\posttitle{两类流量的起伏为何能连续重合 162 列？}
+{陈龙等人署名的论文称，在校园无线网每 5 分钟采集一次数据，连续采集一周。两类报文分别统计，分别计算反映流量波动特征的 Hurst 系数。}
+\blockspace
+\blocktitle{把两条线的同一段分别放大}{RISTI 2016，第 304 页图 5}
+\blockspace
+\begin{minipage}[c]{.512\linewidth}
+  \risoverview\par
+  \pcap{原图加框。上方是 DECLINE，下方是 DISCOVER。两框同宽同高，横向起止完全相同。}
+\end{minipage}\hfill
+\begin{minipage}[c]{.405\linewidth}
+  \centering
+  {\small\bfseries\textcolor{risred}{DECLINE}\quad 原图第 662--823 列}\par
+  \risupper\par
+  {\small\bfseries\textcolor{risblue}{DISCOVER}\quad 同列向下 240 行}\par
+  \rislower
+\end{minipage}
+\blockspace
+\pbody{共同的昼夜规律能解释白天一起降低。为什么连小折返和深谷两边的台阶都逐列对应？}
+\cutline
+\blocktitle{把论文划出的整个白天都纳入比较}{第 303 页指定 8 时至 22 时}
+\vspace{4pt}
+\pbody{共 478 个像素列。允许分成四段，每段只能上下平移一次。把所有切点、所有整数移量都试过，达到最高分的 \textbf{400 种切法}得到完全相同的四个移量和通过列。}
+\vspace{7pt}
+\centerline{\risbar}
+\pcap{上排是平移行数，下排是连续通过的列数。蓝色共 444 列，红色为其余 34 列。列数按图像计，与独立样本数不同。}
+\blockspace
+\pbody{每一列的红线深色像素下移后，都必须在同列、同一行或上下相邻一行找到蓝线笔画。再反过来逐像素检查。只要一处落空，整列都不通过。}
+\blockspace
+\pbody{四块合计 \textbf{8\,231} 个深色像素。取消一行余量，仍有 \textbf{8\,148} 个正好落在另一线的笔画上。}
+\cutline
+\blocktitle{横向错开以后还能对上多少？}{移动同宽窗口作对照}
+\vspace{3pt}
+\pbody{固定其中一条曲线，另一条左右移动，仍允许重选四段切点和每段的高度。两个方向共 640 个非原位窗口，最多通过 397 列。横向错开至少两列，最多只剩 \textbf{\textcolor{datared}{264 列}}，原位通过 \textbf{\textcolor{algblue}{444 列}}。}
+\blockspace
+\pbody{\textbf{需要核对两类系数是否共用了同一串起伏，再分段加减常数。}逐一对照原始序列与作图文件。}
+\blockspace
+\hrule height .62pt\vspace{4pt}
+{\fontsize{9.1}{12.3}\selectfont
+Wu K H, Li Y, Chen L, An S. \href{https://files.itmas.org/risti.xyz/issues/ristie9.pdf\#page=319}{Research of DHCP Flooding Attack Detection Technology Based on Improved Wavelet Analysis Method}. \emph{RISTI}, 2016, E9, 294--307。第 302--304 页。原图 $921\times717$，左上角从 0 计。色深为 $255-G$，深色下限 80，笔画下限 30，$G$ 为绿色通道。\par}
+\end{document}

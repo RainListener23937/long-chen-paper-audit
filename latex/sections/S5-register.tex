@@ -1,0 +1,28 @@
+\clearpage
+\section{原刊和其他论文的对照范围}\label{app:register}
+
+\textbf{原刊核对先于跨文比较。}所交 [3]、[4]、[5] 与另取的期刊 PDF 逐字节相同。[6] 单篇与 452 页合订本中对应的 14 页，去空白文字和解码嵌图一致。第 304 页图 5 和第 305 页表 1 所在两页，用 144 dpi 生成的整页图像也逐像素一致。
+
+\begin{tabblock}
+\begin{tabularx}{\linewidth}{@{}L{4.35cm}Y@{}}
+\toprule
+对照对象与入口 & 实际核对的内容\\
+\midrule
+\href{https://files.itmas.org/risti.xyz/issues/ristie9.pdf\#page=320}{RISTI 第 E9 期，合订本第 320 页} & 在合订本逐页文字中检索 [6] 表 1 的 18 个不同 $H$ 和六个不同的改进门限。24 个四位小数都只命中这一页。表头的传统门限另计。\\[3pt]
+\href{https://www.scitepress.org/PublishedPapers/2009/22491/22491.pdf\#page=4}{Post、Seppälä、Koivisto，ICINCO 2009，第 340 页} & [4] 所引第 14 篇。图 2--4 使用 1\,024、10\,240 和 102\,400 字节，横轴到 100。消息长度、组数和图版不同，未见 [4] 的二十格均值表。\\[3pt]
+\href{https://www.ijcaonline.org/research/volume123/number17/buragohain-2015-ijca-905786.pdf}{Buragohain 等，IJCA 2015，第 4 节图 2--4、表 1} & [6] 第 298 页相关引文。表格列 CAIDA 和模拟网络两行统计，未见 [6] 的 18 行门限表和两组 288 时段曲线。\\[3pt]
+\href{https://doi.org/10.1155/2009/837601}{Lu 与 Ghorbani，2009 年，图 2、3、5、6} & 同处所引另一篇。核对公开全文的逐分钟流量、残差图和评估表，没有找到目标曲线或门限表。\\[3pt]
+\href{https://journal.szu.edu.cn/\#/digest?ArticleID=103}{孙宏元等 [10]} 与\href{https://journal.szu.edu.cn/\#/digest?ArticleID=207}{陆克中、孙宏元 [11]} & 另按原版的全部九页逐图查看。时间标签见第 \pageref{app:marks} 页。两文均没有五节点表。\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+\itemtitle{位图直接比对所能排除的范围}
+
+对文献 [1--6] 的六份 PDF、RISTI 合订本、上表的 Post 和 Buragohain 两篇共九份文件，检查短边至少 150 像素的内嵌位图，共 353 条记录。以宽高和解码 RGB 字节的 SHA-256 比较。[4] 图 6、7 八幅子图均无另一个相同的图像对象。[6] 图 5 只与合订本中同一篇文章的图相同。
+
+这个比对只能认出解码后相同的位图。缩放、另存压缩、按原数据重绘、包含在整页扫描件中的局部表和矢量图，都可能无法匹配。第 \ref{sec:load} 节的五节点表、附录 \ref{app:marks} 的时间标记与附录 \ref{app:storage} 的矢量图分别按数值、文字和坐标核对。
+
+\itemtitle{什么记录足以改变结论}
+
+若找到更早的第三方原表，首先核对日期、数据提供者、引用和使用说明。若查到相同的行级记录被换成不同实验条件，应核对条件变更前后的运行和作图底稿。若原始数值不同而论文图形相同，应定位到具体文件导出或列引用。仅凭这里的图形近似，无法确定实验是否实际执行，也无法确定修改人。

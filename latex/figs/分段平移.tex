@@ -1,0 +1,27 @@
+\definecolor{risred}{RGB}{173,36,44}
+\definecolor{risblue}{RGB}{22,78,145}
+\newcommand{\risoverview}{%
+\begin{tikzpicture}
+\node[inner sep=0pt,anchor=south west] (im) at (0,0)
+ {\includegraphics[width=\linewidth]{figs/risti5.png}};
+\begin{scope}[x={(im.south east)},y={(im.north west)}]
+  \draw[risred,line width=1pt] (.7188,.5551) rectangle (.8947,.6834);
+  \draw[risblue,line width=1pt] (.7188,.2204) rectangle (.8947,.3487);
+  \draw[<->,black!75,line width=.7pt] (.795,.350)--(.795,.553)
+    node[midway,fill=white,inner sep=1pt,font=\small]{240 行};
+\end{scope}
+\end{tikzpicture}}
+\newcommand{\risupper}{\includegraphics[width=\linewidth,viewport=662bp 398bp 824bp 490bp,clip]{figs/risti5.png}}
+\newcommand{\rislower}{\includegraphics[width=\linewidth,viewport=662bp 158bp 824bp 250bp,clip]{figs/risti5.png}}
+\newcommand{\risbar}{\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[x=.0368cm,y=1cm,font=\small]
+  \fill[risred!80] (355,0) rectangle (833,.33);
+  \foreach \a/\b/\c/\n in {357/476/240/119,480/496/203/16,500/647/184/147,662/824/240/162}{
+    \fill[risblue] (\a,0) rectangle (\b,.33);
+    \draw[black!50] ({(\a+\b)/2},.33)--++(0,.14);
+    \node[anchor=south,inner sep=1pt,font=\bfseries] at ({(\a+\b)/2},.51){\c\ 行};
+    \node[anchor=north,inner sep=1pt] at ({(\a+\b)/2},-.07){\n\ 列};
+  }
+  \node[anchor=south west,inner sep=0pt] at (355,.5){8 时};
+  \node[anchor=south east,inner sep=0pt] at (833,.5){22 时};
+\end{tikzpicture}}}

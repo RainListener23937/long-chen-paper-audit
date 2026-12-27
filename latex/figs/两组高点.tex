@@ -1,0 +1,43 @@
+\input{figs/P4第二对}
+\definecolor{cmblue}{RGB}{15,81,148}
+\definecolor{cmred}{RGB}{182,41,49}
+\colorlet{cmgrid}{black!16}
+\newcommand{\cmgraph}{%
+\resizebox{.995\linewidth}{!}{%
+\begin{tikzpicture}[font=\small]
+  \begin{scope}[x=.0175cm,y=.141cm]
+    \foreach \Y in {0,5,10,15,20}{
+      \draw[cmgrid,thin] (240,\Y)--(896,\Y);
+      \pgfmathtruncatemacro{\labely}{\Y+68}
+      \node[anchor=east,inner sep=3pt] at (240,\Y) {\labely};
+    }
+    \draw[black!55] (240,22)--(240,-1)--(896,-1);
+    \foreach \X in {250,350,450,550,650,750,850}{
+        \draw[black!55] (\X,-1)--++(0,-.5);
+        \node[anchor=north] at (\X,-1.5){\X};}
+    \node[font=\small\bfseries,anchor=west] at (226,24.5){换算到 C 的坐标后};
+    \draw[cmblue,line width=.95pt] (522,24.5) circle[radius=2.7pt];
+    \node[anchor=west] at (530,24.5){C 的高点};
+    \fill[cmred] (660,24.5) circle[radius=1.8pt];
+    \node[anchor=west] at (668,24.5){M 高度减去 604};
+    \foreach \x/\y in \Cpoints {\draw[cmblue,line width=.86pt] (\x,\y) circle[radius=2.8pt];}
+    \foreach \x/\y in \Mpoints {\fill[cmred] (\x,\y) circle[radius=1.55pt];}
+    \draw[cmblue,line width=1pt](622,2) circle[radius=2.9pt];
+    \draw[black!75,thin] (622,2)++(0,3pt)--(645,17)--(654,17);
+    \node[align=left,anchor=west,inner sep=2pt,font=\footnotesize] at (654,17){第 622 列无配对};
+    \node at (567,-6.3){C 的列号};
+  \end{scope}
+  \begin{scope}[x=.0062cm,y=.141cm,xshift=15.78cm]
+    \foreach \Y in {10,15,20,25,30}{
+      \draw[cmgrid,thin] (240,\Y-8)--(896,\Y-8);
+      \node[anchor=east,inner sep=3pt] at (240,\Y-8){\Y};}
+    \draw[black!55] (240,22)--(240,-1)--(896,-1);
+    \foreach \X in {250,550,850}{
+        \draw[black!55] (\X,-1)--++(0,-.5);
+        \node[anchor=north] at (\X,-1.5){\X};}
+    \node[font=\small\bfseries] at (520,24.5){M 比 C 靠右几列};
+    \draw[cmred,dashed,line width=.9pt] (245,-.059)--(890,20.848);
+    \foreach \x/\y in \GapPoints{\fill[cmblue] (\x,\y-8) circle[radius=1.15pt];}
+    \node at (567,-6.3){C 的列号};
+  \end{scope}
+\end{tikzpicture}}}

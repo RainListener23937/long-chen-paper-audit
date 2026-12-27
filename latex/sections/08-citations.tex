@@ -1,0 +1,86 @@
+\section{直接影响研究评价的引文与成果记录}\label{sec:source}
+
+\subsection{把初始 18 类写成最终 18 类，据此评价原方法过于复杂}
+
+\src{[1] 第 31 页第 4.1 节第（1）项、第 32 页分类动机、第 86 页参考文献第 82 条。Mishra 等，\href{https://pages.cs.wisc.edu/~akella/CS838/F12/838-CloudPapers/Appworkload.pdf\#page=4}{原刊第 35--38 页第 3、4.1 节及表 1、3}。}
+
+博士论文说，Mishra 等按 CPU 和内存的单个目标聚类，最终有 18 类，因此复杂度过高。下一页据此类评价引出同时考虑多种属性的必要性。
+
+逐步对照 \href{https://doi.org/10.1145/1773394.1773400}{Mishra、Hellerstein、Cirne 和 Das 的原文}，用到的是\textbf{任务持续时间、CPU 使用量、内存使用量构成的三维向量}。第 37 页表 1 中的 18 类是中间结果。作者随后依照第 4 步合并相邻类别，第 38 页表 3 给出最后的 \textbf{8 类}。因此，“分别按单一目标”和“最终 18 类”两项依据均有误。原文研究的是工作负载刻画，能否用于新请求的在线分类仍可讨论，不能依据上述两点排除它。
+
+\subsection{把分散式写成集中式，同一反转可追至更早两份文本}
+
+\src{[1] 第 31--32 页第 4.1 节、第 86--87 页参考文献第 81--88 条。}
+
+第 32 页把 Li 与 Wang 的方案写成“两级集中式负载均衡框架”。\href{https://scholar.nycu.edu.tw/en/publications/an-sla-aware-load-balancing-scheme-for-cloud-datacenters/}{原作者所在大学的论文摘要}明确命名为 \emph{two-level decentralized load balancer}，并再次说明分散架构的目的。二者在整体结构的方向上相反。此处核对的是\href{https://doi.org/10.1109/ICOIN.2014.6799665}{该文}作者对方案的命名，未据未获全文的细节判断其各子模块。
+
+\begin{itemize}
+\item 左利云等的\href{https://patentimages.storage.googleapis.com/3b/0a/90/edcde8121ca0c4/CN104657221A.pdf\#page=5}{专利申请 CN104657221A 公开本}于 2015 年 5 月 27 日公开。说明书第 2 页第 0008 段将相同论文列为第 5 条，写成同样的“两级集中式负载均衡框架”，也紧接神经网络方法。
+\item Zuo 等的\href{https://ndownloader.figshare.com/files/42945391\#page=3}{论文早期刊发版第 3 页第 II-C 节}将相同论文列为第 24 条，写作 \emph{two-stage centralized load balancing framework}。\href{https://api.figshare.com/v2/articles/24361999}{林肯大学仓储元数据}列首次上线为 2016 年 4 月 29 日，\href{https://doi.org/10.1109/JSYST.2016.2542251}{正式卷期}为 2018 年。引用位置按早期版页序。
+\end{itemize}
+
+这一段涉及的八篇文献均见英文早期版第 II 节，其中五篇也在中文申请中出现。各列均用原文编号。
+\begin{tabblock}
+\renewcommand{\arraystretch}{1.10}\begin{tabularx}{\linewidth}{@{}lcccY@{}}
+\toprule
+第一作者 & 博士论文 & 英文早期版 & 专利申请 & 对应内容\\
+\midrule
+Khan &81&20&---&通过 CPU 用量预测负载\\
+Mishra &82&19&---&聚类、大小组合与复杂度\\
+Schwarzkopf &83&21&---&CPU、内存、任务大小\\
+Li &84&24&5&均将分散式写成集中式\\
+Chen &85&28&9&Min-Min、用户优先级、复杂度\\
+Wen &86&26&7&网络时延及三项算法的列举次序\\
+Tsai &87&9&1&调度优化目标为最优跨度\\
+Tang &88&12&2&紧接 Tsai，Hadoop、自适应调度、完成时间\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+学位论文第 32 页 Tang 一句，与中文申请第 0006 段从“在 Hadoop 平台上”到“减少完成时间。”连续 34 个字符相同，计入英文与标点，不计空格换行。博士论文列了八篇被讨论的原作，其书目未见上述两份综述文本。两份早期文本有共同作者，应当视为一条来源线索。共同误述比单纯书目重叠更值得核查，需比对综述底稿、阅读笔记及来源标注。
+
+英文论文第 7--10 页的实验横轴、指标和对照均有别，中文申请第 11 页只有框架图。两文未见五节点表或图 6-4。上述对应限于综述段。
+
+\subsection{博士论文成果第 9 项与正式刊本的署名人数和次序不符}
+
+\src{[1] 第 89 页成果第 9 项与 [6] 第 294 页题名下署名，合订本 PDF 第 309 页。}
+
+\begin{tabblock}
+\begin{tabularx}{\linewidth}{@{}lYcc@{}}
+\toprule
+位置 & 署名顺序 & 人数 & 陈龙次序\\
+\midrule
+博士论文第 89 页 & Wu KH，Li Y，Chen F，Chen L，An Sicheng &5&4\\
+RISTI 第 294 页 & Kehe Wu，Yi Li，Long Chen，Sicheng An &4&3\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+题名、年份和页段一致。合订本目录第 13 页与刊文署名相符。学位论文多列 Chen F，前四人及顺序与其成果第 8 项相同。应核对成果证明与更正记录，查明原因。
+
+\subsection{同一处作者与书目错配，在 2007 年和 2014 年两篇刊文中同时出现}
+
+\src{\href{https://journal.szu.edu.cn/\#/digest?ArticleID=103}{孙宏元等 [10] 第 64、68 页}，\href{https://article.nadiapub.com/IJGDC/vol7_no2/2.pdf\#page=2}{Wu、Chen 等 [2] 第 12、19 页}。下图方括号编号按各自刊本。}
+
+两文都点名 Balasubramaniam 等，介绍其动态负载均衡库及其在同构集群中的局限。按各自正文的编号翻到书目，指向的却都是另一组作者关于集群之间负载均衡的论文，第一作者还都拼成 Chauu。
+
+\begin{tabblock}
+\includegraphics[width=.48\linewidth]{figs/seed64.png}\hfill
+\raisebox{10pt}{\includegraphics[width=.49\linewidth]{figs/seed68.png}}
+\figtext{[10] 第 64 页右栏正文和第 68 页英文书目第 8 条开头。该文列出 Balasubramaniam 的是第 7 条。}
+\vspace{10pt}
+
+\includegraphics[width=.96\linewidth]{figs/old12.png}
+\figtext{[2] 第 12 页上部，Balasubramaniam 后标的是第 5 条。}
+\vspace{9pt}
+
+\includegraphics[width=.96\linewidth]{figs/old19.png}
+\figtext{[2] 第 19 页书目第 5 条。英文题名和第一作者拼写均与上图旧文第 8 条对应。}
+\end{tabblock}
+
+[2] 全文 11 条书目均未列出该动态库论文。[3] 第 5678 页、第 5695 页则将两文分开，第 6 条为 Chau 等的集群间负载均衡工作，第 7 条才是正文所指的动态库。后来的专利申请 [20] 又出现了这一错配，见第 \pageref{sec:priortwo} 页。
+
+\textbf{引文能追溯到哪一步。}[2] 第 13 页在热力学类比处另引 [10]。[3] 书目第 20 条也列出该文，正文有几处编号疑似整体错位，见附录 \ref{app:misref}。即使按最吻合题意的编号读取，也没有在实验二交代两图前九个时间标签重合的原因。应分别核查综述的引文来源和图表的数值来源。
+
+[1] 第 88 页书目第 99 条列有孙宏元的学位论文。第 58 页将它标在爱丁顿的熵论述之后，第 75--78 页实验处未见该条。尚未取得该学位论文全本，不能据其题名推定图表内容。
+

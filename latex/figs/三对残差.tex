@@ -1,0 +1,39 @@
+\input{figs/P4残差}
+\definecolor{origblue}{RGB}{18,70,133}
+\definecolor{origred}{RGB}{193,47,39}
+\newcommand{\onewave}[5]{%
+\begin{scope}[shift={(0,#1)}]
+ \foreach \x in {0,1,2,3}{
+    \draw[black!15,line width=.4pt] (\x,-1.36)--(\x,1.36);
+ }
+ \foreach \y in {-1,1}{
+    \draw[black!12,line width=.45pt] (0,\y)--(3,\y);
+ }
+ \draw[black!35,line width=.5pt] (0,0)--(3,0);
+ \node[anchor=east,text=origblue,font=\bfseries\small] at (-.04,.48) {#2};
+ \node[anchor=east,text=origred,font=\bfseries\small] at (-.04,-.48) {#3};
+ \node[anchor=west,font=\bfseries\large] at (3.03,0) {#4};
+ \draw[origblue,line width=1.16pt,line join=round] \csname trace#5\endcsname;
+\end{scope}}
+\newcommand{\threewaves}{%
+\resizebox{.995\linewidth}{!}{%
+\begin{tikzpicture}[x=3.95cm,y=.62cm]
+  \onewave{6.7}{A\quad 1\,024}{D\quad SHA1RSA}{0.937}{A}
+  \onewave{3.35}{B\quad 4\,096}{E\quad basic128rsa15}{0.896}{B}
+  \onewave{0}{C\quad 8\,192}{M\quad basic256}{0.912}{C}
+  \begin{scope}[shift={(0,6.7)}]
+     \draw[origred,line width=1.06pt,dash pattern=on 3.8pt off 2.2pt,line join=round] \traceD;
+  \end{scope}
+  \begin{scope}[shift={(0,3.35)}]
+     \draw[origred,line width=1.06pt,dash pattern=on 3.8pt off 2.2pt,line join=round] \traceE;
+  \end{scope}
+  \draw[origred,line width=1.06pt,dash pattern=on 3.8pt off 2.2pt,line join=round] \traceM;
+  \foreach \x in {0,1,2,3}{\node[anchor=north,font=\small] at (\x,-1.38) {\x};}
+  \node[anchor=north,font=\small] at (1.5,-2.05) {高出各自中心多少个标准差};
+  \node[anchor=west,font=\small] at (3.02,8.4) {相关系数};
+  \node[anchor=east,font=\small] at (-.04,8.4) {原图配置};
+  \draw[origblue,line width=1.4pt](.14,8.4)--(.32,8.4);
+  \node[anchor=west,font=\small] at (.34,8.4) {三种长度的 none};
+  \draw[origred,line width=1.3pt,dash pattern=on 4pt off 2.2pt](1.5,8.4)--(1.68,8.4);
+  \node[anchor=west,font=\small] at (1.70,8.4) {16\,384 字节的三种配置};
+\end{tikzpicture}}}
