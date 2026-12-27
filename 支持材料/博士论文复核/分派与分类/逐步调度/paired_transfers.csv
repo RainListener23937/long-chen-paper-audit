@@ -1,0 +1,4 @@
+rule,id,from,to,eighth_units,after_A,after_B,after_C,after_D,after_E,H_after
+RR,46,C,E,24,11,11,13,15,13,1.602450087
+RR,3,D,A,16,13,11,13,13,13,1.607353542
+greedy,3,D,A,16,12,13,12,13,13,1.608677829
