@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>图 6-4　错开两档后能算对几个点</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#182f35;font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1000px;margin:auto;padding:30px clamp(12px,4vw,44px) 48px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;font-size:14px;color:#536569}
+h1,h2,h3,p{margin:0}h1,h2{text-wrap:balance}h1{margin:18px 0 7px;font:700 clamp(24px,4.2vw,38px)/1.36 "Songti SC",serif}
+h2{font-size:20px}p{margin:8px 0}a{color:#086956;text-underline-offset:4px}
+section{background:#fff;border:1px solid #d2dad6;border-radius:10px;margin-top:22px;padding:clamp(14px,3vw,26px)}
+.controls, .bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.controls{margin:13px 0}button,select{border:1px solid #b7c7c4;border-radius:5px;background:#fff;color:inherit;font:inherit;padding:6px 12px;cursor:pointer}
+button[aria-pressed=true],#verify{background:#145c52;color:white;border-color:#145c52}
+button:focus-visible,select:focus-visible{outline:3px solid #ca801d;outline-offset:2px}
+#formula{font:500 clamp(16px,3.9vw,24px)/1.5 Georgia,serif;display:block;padding:10px 12px;background:#edf5f1;color:#104f44;border-radius:5px}
+table{border-collapse:collapse;width:100%;text-align:center;margin:17px 0 8px}th,td{padding:.4em .18em;border-bottom:1px solid #e0e5e2}th:first-child{text-align:left;white-space:nowrap;width:23%}td{width:12.83%}tbody tr:last-child>*{border-bottom:none}
+th{font-weight:500}tr.red{color:#a33624}tr.blue{color:#185684}td.held{background:#fff2da;color:#754509;font-weight:650}td.err{color:#9d350e;font-weight:700}
+small,.note{font-size:14px;color:#56696a}#forecast{font-weight:650;margin-top:12px}
+#result{border-left:4px solid #167263;padding:2px 0 2px 16px;margin:17px 0 9px}
+#count{font-size:32px;color:#0e6251;line-height:1.3}#check{display:block;margin-top:6px;color:#154941;overflow-wrap:anywhere}
+pre{font-size:14px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}footer{padding-top:18px}summary{cursor:pointer;color:#086956}
+@media(max-width:560px){body{font-size:15px}main{padding-top:16px}table{font-size:13px}th:first-child{white-space:normal;width:27%}td{width:12%}td,th{padding:.6em .06em}section{padding:12px}button,select{font-size:14px;padding:6px 9px}.note,small{font-size:13px}header{font-size:13px}}
+</style>
+<main>
+<header><span>博士论文 · 第 76 页 · 图 6-4</span><a href="../../../论文/文献1_陈龙_2017_博士学位论文_面向服务质量的负载均衡问题研究.pdf#page=90">查看原图 ↗</a></header>
+<h1>红蓝两线错开两档后能算对几个点？</h1>
+<p>把红线后六档与蓝线前六档配对。红线得分加两倍蓝线得分，五次增量是 <b>94、96、93、93、95</b>。这些数来自图上笔画允许的整数读法。原始计分表尚未取得。</p>
+<section>
+<h2>给出前几对，推算其余蓝点</h2>
+<p>给出全部红点和前几对蓝点。在能算对已知蓝点的整数一次式中选最小分母，除法后向下取整。切换已知对数，浅黄色标出未参与定公式的列。</p>
+<div class="controls"><span>已知配对数</span><div role="group" aria-label="已知配对数">
+<button data-k="3">3 对</button> <button data-k="4">4 对</button> <button data-k="5">5 对</button> <button data-k="6">6 对</button></div></div>
+<output id="formula"></output>
+<table aria-label="蓝点推算值与读图值"><tbody id="pairs"></tbody></table>
+<div id="forecast" aria-live="polite"></div>
+<p class="note" id="why"></p>
+<details><summary>查看图上八档的整数读数</summary><div id="raw"></div></details>
+</section>
+<section>
+<h2>保留每一档的总分，重排差值</h2>
+<p>黑线不动。保持每一档的红蓝总分和全图八个绝对差，重新分配差值及高低次序。只保留两行都是非负且严格递增的整数且低于黑线的表，共 30,720 张。下方另做线性检验，不取整。</p>
+<div class="controls"><label>可选区间　<select id="scope"><option>错开后用尽重叠部分</option><option>任取连续六至八档</option><option>还可从末端开始拟合</option></select></label>
+<label>可选系数　<select id="weight"><option>小整数</option><option>扩大整数范围</option><option>任意实权重</option></select></label></div>
+<div id="result" aria-live="polite"><strong id="count"></strong> <span> 张通过两关，共 30,720 张</span><p id="detail"></p></div>
+<p class="note" id="rule"></p>
+<p class="note">两关使用同一组系数，按绝对系数之和归一。留出最后两对，用其余各对按序号拟合直线。前段均方根误差至多 0.204124… 分，后两对各偏离至多 2/3 分。门限来自原图，过关比例不能解释为造假概率。</p>
+<div class="bar"><button id="verify">在本机复算 210 种小整数关系</button><a download href="满意度/读数/图6-4分段重排.csv">下载九组计数</a></div>
+<output id="check" aria-live="polite"></output>
+</section>
+<footer class="note">计算方法及全部数据见 <a href="说明.md">复核说明</a>　·　<a href="满意度/读数/图6-4取整外推.csv">取整式与外推表</a>　·　<a href="满意度/读数/图6-4分段过关表.csv">实权重通过表</a></footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), n=[7,30,50,70,110,130,160,190],
+F=[12,28,58,110,140,167,184,205], L=[11,32,65,98,136,173,198,220], Q=[14,74,115,154,235,264,305,330],
+rules={3:[80,95,1,2],4:[162,189,2,4],5:[491,597,6,13],6:[571,692,7,15]};
+function apply(k){
+ for(const button of document.querySelectorAll('[data-k]'))button.setAttribute('aria-pressed',Number(button.dataset.k)===k);
+ const [a,b,c,d]=rules[k],f=F.slice(2),l=L.slice(0,6),pred=f.map((x,i)=>Math.floor((a+b*i-c*x)/d)),err=pred.map((x,i)=>x-l[i]);
+ el('formula').textContent='ℓᵢ = ⌊ ('+a+' + '+b+'i − '+(c===1?'':c)+'fᵢ) / '+d+' ⌋';
+ el('pairs').innerHTML=[['序号 i',[0,1,2,3,4,5]],['红线请求数',n.slice(2)],['红线得分 fᵢ',f,'red'],['蓝线请求数',n.slice(0,6)],['蓝线读数 ℓᵢ',l,'blue'],['推算蓝点',pred],['推算减读数',err]].map(([label,values,color],j)=>'<tr class="'+(color||'')+'"><th scope="row">'+label+'</th>'+values.map((v,i)=>'<td class="'+(i>=k?'held ':'')+(j===6&&v?'err':'')+'">'+(j===6&&v>0?'+':'')+v+'</td>').join('')+'</tr>').join('');
+ el('forecast').textContent=k===6?'六个读数全部吻合，已没有剩余点可验。':'未参与定公式的 '+(6-k)+' 个蓝点中，算对 '+err.slice(k).filter(e=>e===0).length+' 个。';
+ el('why').textContent=k===6?'把 571 换成 572 仍成立。退回五对，分母从 15 变为 13，最后一个蓝点就从 173 变成 172。':'每次都从头选最小分母。原图已在研究时看过，这项拆分只能检查公式对末几对的依赖。';
+}
+el('raw').innerHTML=[['请求数',n],['红线 FCFS',F],['蓝线 LCFS',L],['黑线 QoSbased',Q]].map(([t,v])=>'<p class="note">'+t+'　'+v.join('，')+'</p>').join('');
+function update(){
+ const i=el('scope').selectedIndex,j=el('weight').selectedIndex,hits=[[2,18,32],[10,90,204],[18,116,234]][i][j];
+ el('count').textContent=hits;
+ el('detail').textContent=hits===2?'只有按原图读出的表和整行换色的表通过。':'除原图读数和整行换色外，还有 '+(hits-2)+' 张表通过。';
+ el('rule').textContent=['共 15 对区间。','共 42 对区间。','共 42 对区间，允许整对从两端任选一端起算。'][i]+['两系数的绝对值中有一个为 1，另外一个在 1 至 4 之间。允许相加或相减。','两系数的绝对值均为 1 至 8 的整数，去公因数及整体变号后每对区间有 86 种。','允许在实数范围选择两个系数，系数固定后，两关共用同一条直线。'][j];
+}
+for(const b of document.querySelectorAll('[data-k]'))b.onclick=()=>apply(+b.dataset.k);
+el('scope').onchange=el('weight').onchange=update;apply(4);update();
+// 直接枚举差值与两行高低。对每种权重用整系数正规方程计算拟合和外推误差。
+function verify(){
+ const S=F.map((x,i)=>x+L[i]),gaps=F.map((x,i)=>Math.abs(x-L[i])).sort((a,b)=>a-b);
+ const rows=[[],[],Q],coefs=[],r=new Int32Array(8);let total=0,ok=0,original=0;
+ for(let p=1;p<=4;p++)for(let q=-4;q<=4;q++)if(q&&Math.min(p,Math.abs(q))===1)coefs.push([p,q]);
+ function pass(){
+   for(let a=0;a<3;a++)for(let b=a+1;b<3;b++)for(let t=-2;t<=2;t++){
+     const first=Math.max(t,0),m=6-Math.abs(t),s=m*(m-1)/2,z=s*(2*m-1)/3,h=m*z-s*s;
+     for(const [p,q] of coefs){
+       let Y=0,IY=0,YY=0;
+       for(let k=0;k<m+2;k++){
+          const value=p*rows[a][first+k]+q*rows[b][first+k-t];r[k]=value;
+          if(k<m){Y+=value;IY+=k*value;YY+=value*value}
+       }
+       const A=z*Y-s*IY,B=m*IY-s*Y,u=p+Math.abs(q);
+       if(24*(h*YY-A*Y-B*IY)>h*m*u*u)continue;
+       if(3*Math.max(Math.abs(h*r[m]-A-B*m),Math.abs(h*r[m+1]-A-B*(m+1)))<=2*h*u)return true;
+     }
+   }
+   return false;
+ }
+ function walk(i,mask){
+   if(i===8){
+     ++total;
+     if(pass()){
+       ++ok;
+       if([F,L].some(f=>f.every((x,j)=>x===rows[0][j])))++original;
+     }
+     return;
+   }
+   let prev=-1;
+   for(let j=0;j<8;j++){
+     if((mask>>j)&1||gaps[j]===prev)continue;
+     prev=gaps[j];if((S[i]+prev)%2)continue;
+     for(const sign of [-1,1]){
+       const u=(S[i]+sign*prev)/2,v=S[i]-u;
+       if(Math.min(u,v)<0||Math.max(u,v)>=Q[i]||(i&&(u<=rows[0][i-1]||v<=rows[1][i-1])))continue;
+       rows[0][i]=u;rows[1][i]=v;walk(i+1,mask|(1<<j));
+     }
+   }
+ }
+ walk(0,0);return [total,ok,original];
+}
+el('verify').onclick=()=>{
+ el('verify').disabled=true;el('check').textContent='正在本机枚举，请稍候。';
+ setTimeout(()=>{const [all,yes,same]=verify();el('check').textContent='固定最大重叠与小整数。逐表检查 '+all.toLocaleString('en-US')+' 张，过关 '+yes+' 张，其中原图读数及整行换色共 '+same+' 张。';el('verify').disabled=false},30);
+};
+</script></html>
