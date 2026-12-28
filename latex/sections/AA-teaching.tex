@@ -1,0 +1,102 @@
+\clearpage
+\renewcommand{\thesection}{补编}
+\renewcommand{\theHsection}{supplement}
+\setcounter{subsection}{0}
+\renewcommand{\thesubsection}{补.\arabic{subsection}}
+\renewcommand{\theHsubsection}{supplement.\arabic{subsection}}
+\phantomsection
+\pdfbookmark[1]{补编　两篇论文、一件授权专利和一件视为撤回的申请}{supplement}
+\section*{补编　两篇论文、一件授权专利和一件视为撤回的申请}\label{sec:supplement}
+\subsection{教学论文两段伪代码与公开笔记逐行相同}\label{sec:teach-code}
+\src{[23] 第 194、196--200 页，重点看第 198 页两段标为“参考”的伪代码。对照 [26]、[27] 的极大极小搜索和剪枝代码。}
+
+房琛琛等的论文于 2021 年 9 月 26 日收稿，2022 年 10 月刊出，陈龙署名第三。文中用五子棋讲解程序设计。第 198 页给出两段搜索伪代码。\textbf{与 2018 年 12 月的技术笔记 [27] 对照，62 行代码逐行相同，连漏掉的形参名、拼错的单词和两处意思写反的注释也相同。}
+
+\begin{tabblock}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+论文第 198 页 & 编号行 & 代码字符 & 7 月版 [26] & 12 月版 [27] & 再去纯花括号行 [27]\\
+\midrule
+\texttt{MaxMin} & 23 & 316 & 22/23 & 23/23 & 19/19\\
+\texttt{AlphaBeta} & 42 & 420 & 39/39 & 39/39 & 25/25\\
+\bottomrule
+\end{tabular*}
+\end{tabblock}
+
+删去行号、空白和双斜杠起的注释。第二段第 28、30、36 行只写注释。其余各行保留原次序、大小写、拼写和标点。再按单词、数字、符号分开逐项比，结果相同。
+
+\itemtitle{两版只差一个字母，论文连这一处也和 12 月版一致}
+
+7 月版的首行给局面参数起名为 \texttt{p}。12 月版把这个名字漏掉了，正文第 5、7、15 行仍使用 \texttt{p}。论文也漏在同一处。12 月版把 7 月版列为第三条参考资料。三份文本在以下位置都有相同的非常规写法。
+
+\begin{tabblock}
+\begin{tabularx}{\linewidth}{@{}L{4.2cm}Y@{}}
+\toprule
+按论文行号定位 & 三份文本共同的写法\\
+\midrule
+第一段 1、6、9、11 行 & 参数名写 \texttt{d}，判断深度时写 \texttt{depth}。正负无穷大都拼成 \texttt{INFINTY}。\\
+第二段 1、4--6、12、29 行 & 参数写 \texttt{nPlay}，判断和两处递归写 \texttt{nPly}。两次估值都拼成 \texttt{Eveluation}。\\
+第二段 24、32、34、40 行 & 极大值分支只在新值更大时更新。更新旁却写“取极小值”，返回旁又写“返回最小值”。\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+\begin{center}
+\begingroup
+\catcode35=12
+\includegraphics[page=5,viewport=71 171 296 324,clip,height=125pt]{../论文与专利/增补_2022_房琛琛等_CDIO理念下的《C#程序设计》实验教学设计.pdf}\hspace{12pt}
+\includegraphics[page=5,viewport=320 104 534 233,clip,height=125pt]{../论文与专利/增补_2022_房琛琛等_CDIO理念下的《C#程序设计》实验教学设计.pdf}
+\endgroup
+\figtext{[23] 第 198 页原文。左看参数和拼写，右看第 32 行的大于号与第 34、40 行的注释。}
+\end{center}
+
+把注释单独拿出来，按原顺序逐条配对。论文的 26 条注释中，20 条和 12 月版完全相同，另 6 条只删字。网页另有一条递归说明，论文省去。两段各只有一种这样的配法。
+
+标准算法规定如何选择较大的值，却不会要求把这一步注成取极小值。两段代码和误注有共同文本来源。\href{https://www.matools.com/blog/190281763}{另一份转载}也保留了这两段代码及其原注释。论文第 199 页要求学生在报告中列出所用网站等资料。第 198 页两段代码旁没有出处，第 200 页的 15 条书目也没有这两篇笔记。
+
+\clearpage
+\subsection{同一棵棋树，图解返回 4，下一页代码返回 6}\label{sec:teach-tree}
+\src{[23] 第 196 页图 2 的解说，第 197 页图 2、图 3 和正文，第 198 页第二段第 14--18 行。对照 [27]、[28]、[29]。}
+
+图 3 画的是一方想得高分、另一方想压低得分的对局。根节点选大，下面三个节点各选小。先算完左边的一组，根就已有一个保底分数。如果另一组无论怎样都赢不了它，就可以停下，不必再看余下的走法。这叫剪枝。
+
+\begin{tabblock}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}llrl@{}}
+\toprule
+图 3 节点 & 依次列出的叶值 & 全部看完的最小值 & 图示处理\\
+\midrule
+$w_2$ & $6,\ 8$ & 6 & 根已有选择 6\\
+$w_3$ & $4,\ -1,\ 3$ & $-1$ & 看到 4 就停，划掉 $w_8,w_9$\\
+$w_4$ & $10,\ -7$ & $-7$ & 两个子节点都画出\\
+\bottomrule
+\end{tabular*}
+\end{tabblock}
+
+\begin{center}
+\begingroup
+\catcode35=12
+\includegraphics[page=4,viewport=167 281 428 442,clip,height=136pt]{../论文与专利/增补_2022_房琛琛等_CDIO理念下的《C#程序设计》实验教学设计.pdf}
+\endgroup
+\figtext{[23] 第 197 页图 3 原图。中间的 $w_3$ 标为 4，以下推算只用图中清楚可辨的数字。}
+\end{center}
+
+在 $w_3$ 刚看过第一个子节点 $w_7$ 时，根已得到的下界是 $\alpha=6$，这一组最多能得 $\beta=4$。此处确实可以停。问题在于，\textbf{把下一页的代码逐句套回图 3，得不到图和讲解明写的返回值。}
+
+\begin{tabblock}
+\begin{tabularx}{\linewidth}{@{}L{3.65cm}Yr@{}}
+\toprule
+材料 & 此时执行的步骤 & 返回\\
+\midrule
+第 197 页正文及图 3 & 讲解写直接返回 $\beta$，节点 $w_3$ 内也写 4。 & 4\\
+第 198 页伪代码 & 第 16 行把 \texttt{nBeta} 改成 4，第 17 行判 $6\ge4$，第 18 行返回 \texttt{nAlpha}。 & 6\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+这两个返回值各有可查的文本对应。[29] 末图和论文的 11 个节点编号、七个叶值及两个剪枝叉号逐一对应，讲解也返回 4。从两段开始讲 $w_3$ 到“剪枝优化”为止，去空白后论文 374 个字符、网页 419 个，最长连续相同段有 26 个字符。网页标注 2016 年发布，2023 年修改，此处比较现有页面。[27] 的代码则返回 6。两种约定都会在根保留 6，论文却将它们用在同一算例中，未交代返回值的含义已经改变。
+
+\itemtitle{图 2 的末层把较大的分数也标成了最小选择}
+
+第 196 页从“继续从后往前看到第 3 步”到下一处“如图”，去空白、统一逗号后共 56 个字符。[28] 相应的 62 个字符只要删掉三处“我们”就逐字相同。
+
+按同页的说明，$b$ 标出对手使得分最小的选择。图 2 上方两个取小节点各只标出较小的一支。到了最下层，九条边全标了 $b$。在 $(7,5)$ 中应只选 5，在 $(-7,-5)$ 中应只选 $-7$，图中却把 7 和 $-5$ 也标成了所选分支。
