@@ -1,22 +1,33 @@
-\usepackage[a4paper,top=1.05cm,bottom=1.05cm,left=1.3cm,right=1.3cm]{geometry}
+\usepackage[a4paper,top=1.18cm,bottom=1.16cm,left=1.38cm,right=1.38cm]{geometry}
 \usepackage{graphicx,amsmath,amssymb,booktabs,tabularx,array,xcolor,tikz}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={},pdfcreator={XeLaTeX}}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 \setlength{\emergencystretch}{1em}
-\definecolor{datared}{RGB}{181,34,37}
-\definecolor{algblue}{RGB}{22,74,146}
-\definecolor{greytext}{RGB}{61,69,80}
-\newcommand{\posttitle}[2]{{\fontsize{21}{27}\selectfont\bfseries #1\par}
-\vspace{5pt}{\fontsize{12.1}{17}\selectfont #2\par}\vspace{7pt}\hrule height 1.6pt}
-\newcommand{\blocktitle}[2]{{\fontsize{14}{19}\selectfont\bfseries #1}\hfill{\small\bfseries\color{greytext}#2}\par}
-\newcommand{\pcap}[1]{{\fontsize{9.3}{13}\selectfont\color{greytext}#1\par}}
-\newcommand{\pbody}[1]{{\fontsize{11.5}{16.2}\selectfont #1\par}}
-\newcommand{\blockspace}{\par\vspace{6pt plus 1fill}}
-\newcommand{\cutline}{\blockspace\hrule height .62pt\blockspace}
-\newcommand{\paperfour}{\blockspace\hrule height .62pt\vspace{4pt}
-{\fontsize{9.1}{12.3}\selectfont
-Wu K, Li Y, Chen L, Wang Z.\quad \emph{Applied Sciences}, 2015, 5, 446--458.
-\href{https://www.mdpi.com/2076-3417/5/3/446}{doi:10.3390/app5030446}。\par
-第 452--455 页实验说明、图 6、表 1、图 7。第 456 页作者贡献中列明 Long Chen 和 Zhuxiao Wang 完成实验。\par}}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.3}
+\definecolor{datared}{RGB}{170,36,38}
+\definecolor{algblue}{RGB}{21,71,135}
+\definecolor{ink}{RGB}{20,30,43}
+\definecolor{greytext}{RGB}{56,70,85}
+\definecolor{edge}{RGB}{154,171,190}
+\definecolor{weakblue}{RGB}{208,224,239}
+\newcommand{\red}[1]{{\bfseries\color{datared}#1}}
+\newcommand{\blue}[1]{{\bfseries\color{algblue}#1}}
+\newcommand{\blockspace}{\par\vspace{5pt plus 1fill}}
+\newcommand{\hairline}{{\color{edge}\hrule height .6pt}}
+\newcommand{\cutline}{\blockspace\hairline\blockspace}
+\newcommand{\pagehead}[5]{%
+\color{ink}
+{\fontsize{10}{13}\selectfont\sffamily\bfseries\color{algblue}#1\enspace/\enspace 05\qquad #2\hfill{\color{greytext}#3}\par}
+\vspace{5pt}{\color{algblue}\hrule height 1.6pt}
+\vspace{9pt}{\fontsize{21.4}{26}\selectfont\bfseries #4\par}
+\vspace{6pt}{\fontsize{12.2}{17.7}\selectfont #5\par}\cutline}
+\newcommand{\blocktitle}[2]{{\fontsize{14}{18}\selectfont\bfseries #1}\hfill{\fontsize{9.8}{13}\selectfont\color{greytext}#2}\par}
+\newcommand{\pcap}[1]{{\fontsize{9.45}{13.2}\selectfont\color{greytext}#1\par}}
+\newcommand{\pbody}[1]{{\fontsize{11.45}{16.65}\selectfont #1\par}}
+\newcommand{\lead}[1]{{\fontsize{12.3}{17.5}\selectfont\bfseries #1\par}}
+\newcommand{\postref}[1]{\blockspace{\color{algblue}\hrule height 1pt}\vspace{5pt}\pcap{#1}}
+\newcommand{\thesisref}{陈龙《面向服务质量的负载均衡问题研究》，华北电力大学博士学位论文，2017 年。}

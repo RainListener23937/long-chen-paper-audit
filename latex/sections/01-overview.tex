@@ -1,34 +1,37 @@
-\section{直接影响实验结论的七组证据}
+\section{直接影响实验结论的八组证据}
 
-本报告核查陈龙的博士学位论文《面向服务质量的负载均衡问题研究》[1] 及另八篇署名论文 [2--9]。最需要查清的是\textbf{同一批结果是否被赋予了不同的实验来源}。前三项查调度表、时延散点和流量曲线的来源，其余四项查数值能否同时成立。左列为原文印刷页，右列可跳转。
+本报告核查陈龙的博士论文《面向服务质量的负载均衡问题研究》[1] 及另八篇署名论文 [2--9]。前四项追查数据来源，后四项检验数值能否同时成立。左列为原文印刷页，右列可跳转。
 
 \begin{tabblock}
-\renewcommand{\arraystretch}{1.21}
+\renewcommand{\arraystretch}{1.14}
 \begin{tabularx}{\linewidth}{@{}L{3.25cm}Yr@{}}
 \toprule
 原件 & 关键事实 & 本报告\\
 \midrule
 {[2]} 第 17--18 页\newline [3] 第 5690 页\newline [1] 第 76--78 页
 & \textbf{三篇论文更换比较对象，十格调度结果逐项同序。}\par
-两列均为 $(11,11,16,15,10)$ 与 $(10,13,12,15,13)$。两刊迁移后另十格也相同。博士论文把两列用于比较 FCFS 和 QoSbased，表前按新名称报熵，表后按新名称回代并下结论。单改表头无法修复。 & \pageref{sec:load}\\[7pt]
+遮住博士论文表 6-1，也不用均值。若负载是非负整数，仅凭熵和离均差平方和即可反推出两刊旧例，打开表连行序也相同。另有按论文规则复得右列、只改派两项即严格胜出的反例。 & \pageref{sec:load}、\pageref{sec:last61}\\[4pt]
 {[4]} 第 452--456 页\newline 图 6、图 7、表 1
 & \textbf{三种长度不加安全措施时的波动，分别在另三种配置中重现。}\par
-按消息顺序查散点，三对分别能配到 21、51、103 个高点。只看密度曲线，扣除平滑轮廓后起伏最接近的前三对仍是这三对。每对共用一串数即可重画两条色带，合计 232\,612 个可见色格，无一增漏。 & \pageref{sec:three}--\pageref{sec:be}\\[7pt]
+三对分别配到 21、51、103 个高点。每对共用一串数即可重画两条色带，合计 232\,612 个可见色格无一增漏。按保序截低模型，连换算式都放开，各对共用项数仍限在很窄的区间。 & \pageref{sec:three}、\pageref{app:affine}\\[4pt]
 {[6]} 第 302--304 页\newline 图 5
 & \textbf{两类报文分别计算的曲线，平移后连续重合 162 列。}\par
-把整个白天分成四段，每段只准上下平移一次，478 列中 444 列的深色笔画双向吻合。横向错开至少两列后重选分段和移量，最多只剩 264 列。& \pageref{sec:risalign}\\[7pt]
-{[1]} 第 34、51--52、76 页\newline 图 6-4
+把整个白天分成四段，每段只准上下平移一次，478 列中 444 列的深色笔画双向吻合。横向错开至少两列后重选分段和移量，最多只剩 264 列。& \pageref{sec:risalign}\\[4pt]
+{[1]} 第 75--76 页\newline 图 6-3、6-4
+& \textbf{用前六档满意度选式，算中末两档红线的整数读数。}\par
+红蓝错开两档，按请求数之差修正，六对取整全中。前六档不动，限定分差与合计，末两档 240 种填法仅原图达到同一精度。执行时间红蓝间距另有 $1:2:2:3$ 关系。 &\pageref{sec:predictall64}、\pageref{sec:edge63}\\[4pt]
+{[1]} 第 34、51--52 页\newline 第 76 页图 6-4
 & \textbf{190 个请求最多 190 分，图上最高约 330 分。}\par
-每项最多 1 分。同一位置另两条线也约为 205、220。六种规模、三种策略共 18 点，每点纵坐标减 4、横坐标加 1 后仍全部超限。 &\pageref{sec:190}\\[7pt]
+六档三种策略共 18 点，纵值减 4、横值加 1 仍全部超限。同一空闲同速资源池下，整批完工时间要求至少 13 台，按等待计分却至多 6 台。 &\pageref{sec:190}、\pageref{sec:idle}\\[4pt]
 {[4]} 第 454--455 页\newline 表 1、图 7(c)
 & \textbf{同一配置的平均时延，表列 1.684，密度积分约 1.504 毫秒。}\par
-8\,192 字节 none 曲线放宽读图误差后均值上界约 1.548，低于表值下限 1.6835。任意平移、缩放横轴及重配图例，整图仍对不上表中任一列。 &\pageref{sec:integral}\\[7pt]
-{[6]} 第 298、300--305 页\newline 图 5、表 1
+8\,192 字节 none 曲线放宽读图误差后均值上界约 1.548，低于表值下限 1.6835。任意平移、缩放横轴及重配图例，整图仍对不上表中任一列。 &\pageref{sec:integral}\\[4pt]
+{[6]} 第 298、300--305\newline 页图 5、表 1
 & \textbf{四个判定与规则相反，第 200 段的门限也有来源冲突。}\par
-四个 $H$ 高于 0.78 却写检出。实测数整列重排仍至少错三处。若图 5 为逐期预测的输入，前期数据只能给出不超过 0.81984 的门限，表列 0.8212 却与直接使用当期值相容。 &\pageref{sec:risti}、\pageref{sec:forecast}\\[7pt]
+四个 $H$ 高于 0.78 却写检出。若图 5 为逐期观测，第 200 期门限小于 0.815078，低于第十五行实测 0.8152，检出数从 18 变 17。表列 0.8212 与直接取当期值相容。 &\pageref{sec:risti}、\pageref{sec:period15}\\[4pt]
 {[3]} 第 5690--5693 页\newline 图 1--5
 & \textbf{约 30 毫秒的运行时间容不下相隔 579\,000 毫秒的两个高熵点。}\par
-十节点图的前九个非等距时标还与 2007 年他组十六节点图相同。按共同基准的并行效率定义，另六组用时与效率无一相容。&\pageref{sec:duration}、\pageref{sec:efficiency}\\
+十节点图的前九个非等距时标还与 2007 年他组十六节点图相同。按图示用时直接计算并行效率，六档均不相容。&\pageref{sec:duration}、\pageref{sec:efficiency}\\
 \bottomrule
 \end{tabularx}
 \end{tabblock}
@@ -38,6 +41,7 @@
 最右列为博士论文第 89 页所列序号。文献 [7]、[9] 未列在该页。第 3 项为 2014 年论文，与 [9] 的年份、题名和署名不同。点击刊名可查原始入口，PDF 页序换算见第 \pageref{sec:versions} 页。
 
 \begin{tabblock}
+\renewcommand{\arraystretch}{1.05}
 \begin{tabularx}{\linewidth}{@{}lYll@{}}
 \toprule
 编号 & 材料 & 陈龙署名次序 & 成果序号\\
@@ -60,12 +64,13 @@
 \subsection{重点证据所在页}
 
 \begin{tabblock}
-\renewcommand{\arraystretch}{1.09}
+\renewcommand{\arraystretch}{.88}
 \begin{tabularx}{\linewidth}{@{}YrYr@{}}
 \toprule
 实验与数据来源 & 页 & 算法、证明与记录 & 页\\
 \midrule
 三份原表与实验条件 & \pageref{sec:load} & 迁移的起点和终点 & \pageref{sec:trigger}\\
+从正文反查两列整数负载 & \pageref{sec:inverse} & 第 5 章与视为撤回的申请 & \pageref{sec:application}\\
 六组时延与三对残差 & \pageref{sec:three} & 调度排序与满意度反例 & \pageref{sec:schedule}\\
 21 个高点与整图构造 & \pageref{sec:points} & 不合法的权重得到满分 & \pageref{sec:pso}\\
 横轴拉长后对应的 103 个点 & \pageref{sec:cm} & 最大熵与最短完成时间 & \pageref{sec:greedy}\\
@@ -82,9 +87,17 @@
 5 毫秒时限与计时依据 & \pageref{sec:timing} & 三对散点的构造及下界 & \pageref{app:adwhole}\\
 从密度图预测散点位置和高度 & \pageref{app:shape} & 流量曲线全时段检验 & \pageref{app:risdp}\\
 存储读写的共同转折 & \pageref{app:storage} & 外部原刊比对范围 & \pageref{app:register}\\
-六个写入值预测六个读取格号 & \pageref{app:increment} & 参考文献 & \pageref{sec:references}\\
+六个写入值预测六个读取格号 & \pageref{app:increment} & 分类前缺少的服务需求 & \pageref{sec:unknownqos}\\
+两条线的间距与三线共同刻度 & \pageref{sec:gap} & 两格负载与 50 项的工作量比 & \pageref{app:round50}--\pageref{app:range6}\\
+整批完工时间之比及其上界 & \pageref{sec:singlemakespan} & 博弈、计分与重复列目 & \pageref{sec:doctorprior}--\pageref{sec:doctorrefs}\\
+满意度原图与首批资源上限 & \pageref{sec:integer64} & 七档刻度与逐项调度反例 & \pageref{sec:whole63}--\pageref{sec:work63}\\
+满意度错两档与取整公式 & \pageref{sec:lag64}--\pageref{sec:floor64} & 间距对照及两图换算 & \pageref{sec:freq63}--\pageref{sec:cross63}\\
+重排与同批调度对照 & \pageref{sec:compare64}--\pageref{sec:sim64} & 分派、资源与分类 & \pageref{app:dispatch}--\pageref{sec:figure46}\\
+分窗读图、末两档与小数反例 & \pageref{app:groups}--\pageref{sec:decimalwitness} & 时间、次序与排队检验 & \pageref{sec:edge63}--\pageref{sec:expect64}\\
+第十五行改判与七天输入 & \pageref{app:period}--\pageref{sec:daybyday} & 时延记录共用范围 & \pageref{app:affine}--\pageref{sec:reverse4}\\
+逐轮用时与平均效率 & \pageref{app:roundeff}--\pageref{app:entropy-pair} & 参考文献 & \pageref{sec:references}\\
 \bottomrule
 \end{tabularx}
 \end{tabblock}
 
-\textbf{读数与证明的区别。}一列可容纳多个消息编号。按图构造的数列检验同源解释的可行性，数学反例检验命题和规则。
+

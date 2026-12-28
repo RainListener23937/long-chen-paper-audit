@@ -1,0 +1,58 @@
+% !TeX program = xelatex
+\documentclass[UTF8,zihao=5]{ctexart}
+\input{sections/海报排版}
+\input{figs/分段平移}
+\hypersetup{pdftitle={两类网络流量为何连细小波动都能连续重合？}}
+\newcommand{\ristable}{%
+\begin{tikzpicture}
+\node[inner sep=0pt,anchor=south west] (im) at (0,0)
+ {\includegraphics[width=\linewidth,viewport=249bp 216bp 759bp 468bp,clip]{figs/table6.png}};
+\begin{scope}[x={(im.south east)},y={(im.north west)}]
+\foreach \yy in {.908,.578,.411,.084}{
+ \draw[datared,line width=.92pt] (.202,\yy-.057) rectangle (.983,\yy+.057);
+}
+\end{scope}
+\end{tikzpicture}}
+\begin{document}
+\pagehead{03}{校园网流量}{\emph{RISTI}\quad 2016\quad 图 5、表 1}
+{两类网络流量为何连细小波动都能连续重合？}
+{陈龙等人署名的论文称，在校园无线网连续采集一周，每五分钟分别统计两类报文。两条曲线同在白天下降，\textbf{连谷底两侧的小折返和台阶也能整段对上。}}
+\blocktitle{横向不动，红线下移 240 行}{第 304 页图 5}
+\blockspace
+\hspace*{.018\linewidth}\begin{minipage}[c]{.482\linewidth}
+  \risoverview\par
+  \pcap{纵轴是 Hurst 系数。右图放大原图方框内同一时段。}
+\end{minipage}\hfill
+\begin{minipage}[c]{.34\linewidth}
+  \centering
+  {\small\bfseries\textcolor{risred}{DECLINE}\quad 原图第 662--823 列}\par
+  \risupper\par
+  {\small\bfseries\textcolor{risblue}{DISCOVER}\quad 同一范围向下 240 行}\par
+  \rislower
+\end{minipage}\hspace*{.06\linewidth}
+\blockspace
+\pbody{方框内连续 \red{162 列}全部吻合。将红线的深色像素逐点下移，要求它们落在蓝线笔画上，最多差一行。蓝线向上也要逐点通过，一处落空就剔除整列。}
+\cutline
+\blocktitle{把白天的 478 列全部纳入，仍有 444 列吻合}{第 303 页划定的 8 时至 22 时}
+\blockspace
+\centerline{\risbar}
+\pcap{每段上方是下移行数，下方是连续吻合的列数。蓝色合计 444 列，红色为其余 34 列。像素列数不等于独立观测数。}
+\blockspace
+\pbody{允许切成四段，每段只作一次上下平移。穷举切点和移量后，所有最优方案都选中相同的 444 列。横向错开至少两列，再让每次比较重选四段和移量，\textbf{最多只剩 264 列。}}
+\cutline
+\blocktitle{同一篇论文的四个“检出”与判定规则相反}{第 300 页判定规则与第 305 页表 1}
+\blockspace
+\begin{minipage}[c]{.466\linewidth}
+\centering
+{\small\bfseries\makebox[.17\linewidth][c]{时段}\makebox[.31\linewidth][c]{实测值}\makebox[.22\linewidth][c]{传统门限}\makebox[.30\linewidth][c]{传统判定}}\par
+\vspace{3pt}\ristable\par
+\pcap{原表第 10--15 行。中文列名与红框为核查标注。}
+\end{minipage}\hfill
+\begin{minipage}[c]{.505\linewidth}
+\pbody{按正文，实测值\textbf{低于}门限才检出。红框中的四个数都\red{高于 0.78}，却都标为检出（detected）。}
+\vspace{6pt}
+\pbody{按表中门限重判全部 18 行，传统法从 14 次检出减至 \red{10 次}，改进法仍为 18 次。}
+\end{minipage}\par
+\postref{\href{https://files.itmas.org/risti.xyz/issues/ristie9.pdf\#page=319}{Wu K H, Li Y, Chen L, An S. \emph{RISTI}，2016，E9，第 294--307 页}。原图 $921\times717$ 像素，从零计行列。\\
+核查见主报告第 26--29、87 页。第 15 行改进法的事前门限能否按每五分钟的观测算出，见第 160--165 页。}
+\end{document}

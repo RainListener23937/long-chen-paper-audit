@@ -1,0 +1,25 @@
+Rows with traditional disagreement: [10, 12, 13, 15]
+exact mismatched in place [10, 12, 13, 15]
+  H permutations preserve_channel=True: at most 14 fully consistent rows, H values with no possible row: [10, 12, 13, 15]
+  H permutations preserve_channel=False: at most 15 fully consistent rows, H values with no possible row: [10, 13, 15]
+nearest mismatched in place [10, 12, 13, 15]
+  H permutations preserve_channel=True: at most 14 fully consistent rows, H values with no possible row: [10, 12, 13, 15]
+  H permutations preserve_channel=False: at most 15 fully consistent rows, H values with no possible row: [10, 13, 15]
+trunc mismatched in place [10, 12, 13, 15]
+  H permutations preserve_channel=True: at most 14 fully consistent rows, H values with no possible row: [10, 12, 13, 15]
+  H permutations preserve_channel=False: at most 15 fully consistent rows, H values with no possible row: [10, 13, 15]
+Recalculated number of traditional detections with fixed inputs: 10
+Smallest new minus old threshold, accounting for both rounding errors: 0.01805
+Largest H-upper-edge from any row labelled positive under the old method: 0.785
+Largest H-upper-edge from any row labelled negative under the old method: 0.79355
+Slot groups:
+('DISCOVER', '50', '0.65', '0.7935', '0.1435', '0.13845', '2', '2', '3', '1', '0.5582', '0.7099')
+('DISCOVER', '100', '0.65', '0.6796', '0.0296', '0.02455', '1', '1', '3', '2', '0.6295', '0.6718')
+('DISCOVER', '200', '0.65', '0.7167', '0.0667', '0.06165', '2', '2', '3', '1', '0.5941', '0.6947')
+('DECLINE', '50', '0.78', '0.8997', '0.1197', '0.11465', '3', '1', '3', '2', '0.6593', '0.8791')
+('DECLINE', '100', '0.78', '0.8031', '0.0231', '0.01805', '3', '3', '3', '0', '0.6084', '0.7694')
+('DECLINE', '200', '0.78', '0.8212', '0.0412', '0.03615', '3', '1', '3', '2', '0.6497', '0.8152')
+Threshold schedules: [[50, 100, 200, 9, 9, 18], [50, 200, 100, 8, 8, 16], [100, 50, 200, 8, 7, 15], [100, 200, 50, 8, 7, 15], [200, 50, 100, 8, 6, 14], [200, 100, 50, 9, 7, 16], [50, 50, 50, 9, 9, 18], [100, 100, 100, 7, 6, 13], [200, 200, 200, 9, 7, 16]]
+Net change in number correct, given k additional false positives: 8-k. No negative cases are tabulated.
+All six threshold pairs satisfy new>old under nearest rounding or decimal truncation.
+Figure 5 lower limits under explicit color and coordinate assumptions: [['DISCOVER', 230, 25, 8, 0.49896, 567, 0.7001938, 0.69585271, 0.66106008, 0.66091122, 0.655, 0.00591122], ['DECLINE', 230, 25, 8, 0.49896, 326, 0.83096899, 0.82662791, 0.78529651, 0.78511967, 0.785, 0.00011967]]

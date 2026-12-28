@@ -1,0 +1,76 @@
+% !TeX program = xelatex
+\documentclass[UTF8,zihao=5]{ctexart}
+\input{sections/海报排版}
+\hypersetup{pdftitle={190 个请求为何得到约 330 分？}}
+\newcommand{\gridimage}{%
+\begin{tikzpicture}
+\node[anchor=south west,inner sep=0pt] (im) at (0,0)
+ {\includegraphics[trim=22bp 49bp 4bp 0bp,clip,width=\linewidth]{figs/fig64.png}};
+% In the source image 917 by 758 px, with top-left origin, x=843.6 and y=76.1 locate the last square.
+\begin{scope}[x={(im.south east)},y={(im.north west)}]
+\draw[algblue,densely dashed,line width=.72pt] (.923,.867) -- (.923,.681) (.923,.612) -- (.923,.208);
+\draw[algblue,densely dashed,line width=.77pt] (.116,.599368) -- (.924,.599368);
+\node[fill=white,inner sep=1.7pt,font=\bfseries\small] at (.306,.599368) {满分 190};
+\node[anchor=east,fill=white,inner sep=1.5pt,font=\bfseries\large] at (.884,.93) {约 330};
+\draw[datared,line width=1.35pt] (.903,.866) rectangle (.943,.914);
+\draw[datared,line width=1.12pt] (.903,.612) rectangle (.943,.681);
+\node[inner sep=1.3pt,font=\bfseries\small,draw=algblue,line width=1pt] at (.923,.131) {190};
+\end{scope}
+\end{tikzpicture}}
+\newcommand{\singlerequest}{%
+\begin{tikzpicture}
+\node[inner sep=0pt,anchor=south west] (im) at (0,0)
+ {\includegraphics[trim=11bp 0bp 458bp 184bp,clip,width=.99\linewidth]{figs/score34.png}};
+\begin{scope}[x={(im.south east)},y={(im.north west)}]
+\draw[algblue,line width=1.15pt] (.855,.088) rectangle (.958,.83);
+\end{scope}
+\end{tikzpicture}}
+
+\begin{document}
+\pagehead{04}{服务质量满意度}{陈龙博士论文\quad 第 76 页图 6-4}
+{190 个请求为何得到约 330 分？}
+{按博士论文的定义，每个请求最多得 1 分，系统总分是各请求得分之和。即使 190 个请求全部拿满分，也只有 \blue{190 分}。图 6-4 最右端的黑色方块却在 \red{330 分左右}。}
+\blocktitle{三种策略的得分都超过 190}{横轴为请求数量，纵轴为满意度}
+\blockspace
+\noindent\begin{minipage}[c]{.542\linewidth}
+\centering
+\gridimage
+\end{minipage}\hfill
+\begin{minipage}[c]{.426\linewidth}
+\centering
+{\bfseries 第 34 页规定单个请求的取值范围}\par
+\vspace{7pt}
+\singlerequest\par
+\vspace{7pt}
+{\bfseries 第 52 页将所有请求得分相加}\par
+\vspace{2pt}
+\includegraphics[width=.99\linewidth]{figs/eq28.png}\par
+\vspace{8pt}
+{\Large\bfseries\boldmath $\color{algblue}S \leq 190 \times 1 = 190$}\par
+\vspace{7pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+调度方法 & 图上约得 & 约超出\\
+\midrule
+\textbf{QoSbased} & \red{330 分} & \red{140 分}\\
+FCFS & 205 分 & 15 分\\
+LCFS & 220 分 & 30 分\\
+\bottomrule
+\end{tabular*}
+\end{minipage}\par
+\blockspace
+\pcap{左图为论文原图，方框、虚线与读数为核查标注。即使把最右端的请求数放宽到横轴尽头的 200，黑色方块仍高于 300。}
+\cutline
+\blocktitle{从 50 到 190 个请求，六档共 18 个点全部越界}{虚线表示每个请求都得 1 分}
+\blockspace
+\centerline{\includegraphics[width=.90\linewidth]{figs/P1上界.pdf}}
+\blockspace
+\pbody{按原图坐标重画。看 50、70、110、130、160、190 六档。\textbf{即使把每个点的总分减去 4 分、请求数加上 1 个，18 个点仍全部高于满分线。}}
+\blockspace
+\pbody{最接近上限的是 50 个请求时的 FCFS。让出误差后约为 \red{$\boldsymbol{58.18 - 4 = 54.18}$ 分}，超过 51 分。}
+\cutline
+\blocktitle{换一种调度顺序能突破上限吗？}{第 51 页式（4-27）、第 52 页式（4-28）}
+\blockspace
+\pbody{等待时间非负，计分公式的两种情形都给出 $0\le S_i\le1$。只要每个请求计一次，换机器、改顺序、缩短等待都不能让总分超过请求数。若图中另有换算或跨轮累加，论文未给出相应规则。}
+\postref{\thesisref 第 34、51--52、76 页。主报告第 17--20 页。}
+\end{document}

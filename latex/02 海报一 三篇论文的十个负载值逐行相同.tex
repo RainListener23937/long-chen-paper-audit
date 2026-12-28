@@ -1,0 +1,66 @@
+% !TeX program = xelatex
+\documentclass[UTF8,zihao=5]{ctexart}
+\input{sections/海报排版}
+\hypersetup{pdftitle={换了对照算法为何十个负载值连行序都相同？}}
+\newcommand{\firsttable}{%
+\begin{tikzpicture}
+  \node[inner sep=0,anchor=south west] (tbl) at (0,0)
+    {\includegraphics[width=16.1cm]{figs/ijgdc.png}};
+  \begin{scope}[x={(tbl.south east)},y={(tbl.north west)}]
+    \draw[algblue,line width=1.25pt] (.370,.748) rectangle (.648,.855);
+    \draw[algblue,line width=1.25pt] (.735,.748) rectangle (.953,.855);
+    \draw[datared,line width=1.5pt] (.435,.022) rectangle (.920,.729);
+  \end{scope}
+\end{tikzpicture}}
+
+\begin{document}
+\pagehead{01}{调度结果}{两篇期刊论文与一篇博士论文}
+{换了对照算法为何十个负载值连行序都相同？}
+{2014 年的 \emph{Entropy} 论文用五台虚拟机处理随机抽取的 50 项任务。三年后，陈龙的博士论文在仿真中随机生成请求。对照方法从\blue{任务阈值法}换成\blue{先到先服务}，两列负载和两项熵却全部相同。}
+\blocktitle{两种对照方法对应同一列负载}{蓝框标列名，红框标结果}
+\blockspace
+\begin{minipage}[t]{.477\linewidth}
+\centering
+{\large\bfseries 2014 年\quad \emph{Entropy} 表 1}\par
+\vspace{3pt}
+\pcap{任务阈值法与最大熵法\quad 第 5690 页}
+\vspace{5pt}
+\includegraphics[width=.969\linewidth]{figs/entropy.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{.494\linewidth}
+\centering
+{\large\bfseries 2017 年\quad 博士论文表 6-1}\par
+\vspace{3pt}
+\pcap{先到先服务与服务质量调度\quad 第 77 页}
+\vspace{5pt}
+\includegraphics[width=\linewidth,trim=0 0 0 8bp,clip]{figs/thesis.png}
+\end{minipage}\par
+\blockspace
+\pbody{前两行左列都是 11，右列却依次为 10、13。第三行从 16 降到 12，第四行两边都是 15。\textbf{五组数对互不相同，只有保持原行序才能逐行对上。}}
+\cutline
+\blocktitle{2014 年另一篇期刊论文也有这十个数}{IJGDC 第 17 页表 1}
+\blockspace
+\centerline{\firsttable}
+\blockspace
+\pcap{左列只标作“传统算法”，未给具体名称。右列是该文提出的熵变化趋势法。三张表均按印刷行序截取。}
+\cutline
+\blocktitle{如果只是表头写错了，正文又如何解释？}{博士论文第 76--78 页}
+\blockspace
+\pbody{把第 77 页整张表遮住。前一页已经指明两项熵各属于哪种策略，后一页又按同样的策略名称给出两列离均差平方和。两组数字也都与 \emph{Entropy} 的旧例吻合。}
+\blockspace
+{\renewcommand{\arraystretch}{1.29}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrl@{}}
+\toprule
+期刊列名 & 学位论文列名 & 熵 & 离均差平方和 & 反推的五个整数负载（升序）\\
+\midrule
+TTVBLB & \blue{FCFS} & 1.5914 & 29.2 & 10、11、11、15、16\\
+MEMBLB & \blue{QoSbased} & 1.6010 & 13.2 & 10、12、13、13、15\\
+\bottomrule
+\end{tabular*}\par}
+\blockspace
+\pbody{按非负整数与印刷精度反推，\textbf{每列只剩一组数}，但这组数仍有 60 种排法。}
+\blockspace
+\lead{仅改回表头，仍解释不了前后两页为何把同一组统计量归给不同的调度方法。}
+\postref{\href{https://www.mdpi.com/1099-4300/16/11/5677}{Chen L, Wu K, Li Y. \emph{Entropy}，2014，第 5689--5690、5694 页}。\href{https://article.nadiapub.com/IJGDC/vol7_no2/2.pdf\#page=7}{Wu K, Chen L 等，\emph{IJGDC}，2014，第 17--18 页}。\\
+\thesisref 第 75--78 页。主报告第 3--11 页。}
+\end{document}

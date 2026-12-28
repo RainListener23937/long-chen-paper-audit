@@ -1,0 +1,14 @@
+﻿取线,色差,标准化每侧放宽,组合数,无左尖白格冲突,再满足容量,另查五列后剩余,组合
+weighted,15,0.0,190,7,5,3,a_none+d_SHA1 b_none+d_basic128 c_none+d_basic256
+weighted,15,0.01,190,12,8,7,a_Whirlpool+d_Whirlpool a_Whirlpool+c_Whirlpool a_none+d_SHA1 a_none+d_basic128 b_Whirlpool+c_Whirlpool b_none+d_basic128 c_none+d_basic256
+weighted,15,0.025,190,22,12,9,a_Whirlpool+d_Whirlpool a_Whirlpool+c_Whirlpool a_none+d_SHA1 a_none+c_none a_none+d_basic128 b_Whirlpool+c_Whirlpool b_Whirlpool+d_basic128 b_none+d_basic128 c_none+d_basic256
+weighted,15,0.05,190,54,22,17,a_Whirlpool+a_none a_Whirlpool+d_Whirlpool a_Whirlpool+c_basic128 a_Whirlpool+a_basic128 a_Whirlpool+c_Whirlpool b_SHA1+d_Whirlpool a_none+d_SHA1 a_none+c_none a_none+c_basic128 a_none+a_basic256 a_none+d_basic128 b_Whirlpool+d_none b_Whirlpool+d_Whirlpool b_Whirlpool+c_Whirlpool b_Whirlpool+d_basic128 b_none+d_basic128 c_none+d_basic256
+weighted,5,0.0,190,7,5,3,a_none+d_SHA1 b_none+d_basic128 c_none+d_basic256
+weighted,30,0.0,190,7,5,3,a_none+d_SHA1 b_none+d_basic128 c_none+d_basic256
+weighted,45,0.0,190,7,5,3,a_none+d_SHA1 b_none+d_basic128 c_none+d_basic256
+weighted,60,0.0,190,7,5,3,a_none+d_SHA1 b_none+d_basic128 c_none+d_basic256
+median,15,0.0,190,7,5,3,a_none+d_SHA1 b_none+d_basic128 c_none+d_basic256
+median,5,0.0,190,7,5,3,a_none+d_SHA1 b_none+d_basic128 c_none+d_basic256
+median,30,0.0,190,7,5,2,b_none+d_basic128 c_none+d_basic256
+median,45,0.0,190,8,6,3,a_none+d_SHA1 b_none+d_basic128 c_none+d_basic256
+median,60,0.0,190,8,6,3,a_none+d_SHA1 b_none+d_basic128 c_none+d_basic256

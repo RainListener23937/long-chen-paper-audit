@@ -1,0 +1,50 @@
+文献2 页数 10 SHA-256 1cc6fa5128d01b6f660d7dd0a9ffe0e58c08654f87e466bd3cea67f036e7b075
+文献3 页数 21 SHA-256 b66b6ac564103feabcda0af20971af35331bd34ca8907344997c7530773abe9b
+文章题名 [2] A Load Balancing Algorithm based on the Variation Trend of Entropy in Homogeneous Cluster
+文章题名 [3] A Load Balancing Algorithm Based on Maximum Entropy Methods in Homogeneous Clusters
+表 1，标题除去编号，11 个英文词，逐词差别 [(2, 'Load', 'load'), (5, 'Server', 'node'), (7, 'Scheduling', 'scheduling'), (10, 'Two', 'two'), (11, 'Algorithms', 'algorithms.')]
+表 2，标题除去编号，11 个英文词，逐词差别 [(2, 'Load', 'load'), (5, 'Server', 'node'), (7, 'Migration', 'migration'), (10, 'Two', 'two'), (11, 'Algorithms', 'algorithms.')]
+平台 [2] 五台服务器，[3] 三台服务器、五台虚拟机。服务器配置共同部分含数字共 13 项
+选择代表性实验的整句，区分大小写及标点后完全一致，共 15 个英文词，位置前后有变化。
+两步实验的说明 [2] p.17，[3] p.5689
+  空白分隔项 [2] 61，[3] 65，对齐相同 52，最长连续 11
+表1引出语紧接 shows 起，共同部分 13 项，之后明确写入不同的名称。
+表1公式后至表2引出句之前 [2] p.18，[3] p.5690
+  相同 [2] 第1–13，[3] 第1–13，连续13项
+  不同 [2] 14–14 traditional → [3] 14–14 TTVBLB
+  相同 [2] 第15–22，[3] 第15–22，连续8项
+  不同 [2] 23–23 new → [3] 23–23 MEMBLB
+  相同 [2] 第24–40，[3] 第24–40，连续17项
+  不同 [2] 41–41 new → [3] 41–41 MEMBLB
+  相同 [2] 第42–59，[3] 第42–59，连续18项
+  不同 [2] 60–60 new → [3] 60–60 MEMBLB
+  相同 [2] 第61–73，[3] 第61–73，连续13项
+  不同 [2] 74–75 traditional one. → [3] 74–75 TTVBLB algorithm.
+  空白分隔项 [2] 75，[3] 75，对齐相同 69，最长连续 18
+表1正文第 17、26 项为同值的两项熵。第 55 项 traditional 均保留。
+表2引出语从 Table 至 algorithms 措辞相同，其后为逗号和句号。
+表2后解释段 [2] p.18，[3] p.5690
+  不同 [2] 4之后 ∅ → [3] 5–5 the
+  相同 [2] 第5–13，[3] 第6–14，连续9项
+  不同 [2] 14–14 traditional → [3] 15–15 TTVBLB
+  相同 [2] 第15–22，[3] 第16–23，连续8项
+  不同 [2] 23–23 new → [3] 24–24 MEMBLB
+  相同 [2] 第24–32，[3] 第25–33，连续9项
+  不同 [2] 32之后 ∅ → [3] 34–36 we see that
+  相同 [2] 第33–39，[3] 第37–43，连续7项
+  不同 [2] 40–40 to → [3] 43之后 ∅
+  相同 [2] 第41–49，[3] 第44–52，连续9项
+  不同 [2] 49之后 ∅ → [3] 53–53 is
+  相同 [2] 第50–60，[3] 第54–64，连续11项
+  不同 [2] 61–61 new → [3] 65–65 MEMBLB
+  相同 [2] 第62–69，[3] 第66–73，连续8项
+  不同 [2] 70–70 traditional → [3] 74–74 TTVBLB
+  不同 [2] 75–75 new → [3] 79–79 MEMBLB
+  相同 [2] 第76–86，[3] 第80–90，连续11项
+  不同 [2] 87–88 traditional one. → [3] 91–92 TTVBLB algorithm.
+  空白分隔项 [2] 88，[3] 92，对齐相同 80，最长连续 11
+表外四项熵依次配对已核。[3] p.5694 再将两张表的四个离均差平方和按算法配对。
+[2] threshold 全部出现的页与次数 {15: 2, 16: 5}
+[2] 全文未见 ttvblb, memblb, task threshold, task number threshold, task-count threshold, openstack, haproxy, kvm
+[2] virtual machines 仅在 p.19 参考条目4，未用于实验平台描述。
+[2] 参考表11项，[3] 参考表28项。正文未命中对方关键题词或 DOI，所比实验段均无编号引文。

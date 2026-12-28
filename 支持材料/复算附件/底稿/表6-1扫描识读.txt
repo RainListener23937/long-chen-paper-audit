@@ -1,0 +1,25 @@
+第6章 面向服务质量的负载均衡策略设计与分析
+表6-1调度结束时各机器的负载情况比较
+Table 6-1 The load of each node after scheduling with the two algorithms
+调度结束后节点负载
+服务器节点
+FCFS
+节点1
+节点2
+节点3
+节点4
+节点5
+系统熵值
+11
+11
+16
+15
+10
+1.5914
+QoSbased
+10
+13
+12
+15
+13
+1.6010

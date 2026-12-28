@@ -1,0 +1,75 @@
+% !TeX program = xelatex
+\documentclass[UTF8,zihao=5]{ctexart}
+\input{sections/海报排版}
+\hypersetup{pdftitle={每一步都让熵增加最多就能得到最优调度吗？}}
+\begin{document}
+\pagehead{05}{调度算法}{陈龙博士论文\quad 第 5 章}
+{每一步都让熵增加最多就能得到最优调度吗？}
+{论文用系统熵来衡量服务器之间的负载均衡程度，每次把请求交给让熵增加最多的机器。下面两个反例分别检验\textbf{最重机器的占比会不会下降}和\textbf{最终的熵能不能达到最大}。}
+\blocktitle{反例一\quad 熵增加了，最大负载占比也上升了}{第 68 页性质 5.4 原文}
+\blockspace
+\centerline{\includegraphics[width=.94\linewidth]{figs/性质原文.png}}
+\blockspace
+\pbody{A 的 CPU、内存和磁盘使用率均为 5\%，B 的三项均为 4\%，C 的三项均为 1\%。新请求使接收机器的三项使用率各加 10 个百分点。门限取 0.90，初始熵为 0.943348。}
+\blockspace
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+新请求去向 & A & B & \blue{C}\\
+\midrule
+调度后的负载 & $(15,4,1)$ & $(5,14,1)$ & $\boldsymbol{(5,4,11)}$\\
+调度后的熵 & 0.687436 & 0.746033 & \blue{0.997272}\\
+\bottomrule
+\end{tabular*}\par
+\blockspace
+\pbody{只有交给 C 才能增熵。原来 A 最重，占 $5/10$。现在 C 最重，占 $11/20$。}
+\blockspace
+\centerline{\begin{tikzpicture}[x=.132cm,y=1cm]
+\foreach \yy/\name/\splitA/\splitB/\ta/\tb/\tc/\colA/\colC/\hh in
+{1.08/调度前/50/90/50/40/10/datared/algblue/0.943348,
+0/调度后/25/45/25/20/55/algblue/datared/0.997272}{
+\node[anchor=east,font=\bfseries] at (-1,\yy){\name};
+\fill[\colA] (0,\yy-.35) rectangle (\splitA,\yy+.35);
+\fill[weakblue] (\splitA,\yy-.35) rectangle (\splitB,\yy+.35);
+\fill[\colC] (\splitB,\yy-.35) rectangle (100,\yy+.35);
+\node[font=\bfseries,text=white] at ({\splitA/2},\yy){A \ta\%};
+\node[font=\bfseries] at ({(\splitA+\splitB)/2},\yy){B \tb\%};
+\node[font=\bfseries,text=white] at ({(\splitB+100)/2},\yy){C \tc\%};
+\node[anchor=west,font=\small] at (101,\yy){$H=\hh$};}
+\end{tikzpicture}}
+\blockspace
+\pcap{红色表示当时最大的负载占比。以各机负载占总量的比例 $p_i$ 计算系统熵 $H=-\sum_i p_i\ln p_i$。}
+\cutline
+\blocktitle{反例二\quad 第一步选第二名，最终反而更好}{第 69--71 页分派规则与证明}
+\blockspace
+\pbody{依次把两个请求分给五台机器，每项只交给一台，期间没有任务退出，迁移门限取零。表中左侧为初始使用率（\%），右侧是分给任一台时该机的增量（百分点）。}
+\blockspace
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+ & A & B & C & D & E & 第一个请求 & 第二个请求\\
+\midrule
+CPU 与内存各 &9 &12 &5 &8 &15 & $+4$ & $+10$\\
+磁盘 &12 &15 &11 &8 &9 & $+7$ & $+1$\\
+\bottomrule
+\end{tabular*}\par
+\blockspace
+\centerline{\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\node[font=\bfseries] at (0,1.14) {初始熵};
+\node[font=\bfseries] at (5.8,1.14) {分派第一项后};
+\node[font=\bfseries] at (12.2,1.14) {分派第二项后};
+\node[font=\large] (a) at (0,0) {1.565879};
+\node[font=\large,text=datared] (b) at (5.8,.53) {C\quad 1.593362};
+\node[font=\large,text=algblue] (c) at (5.8,-.53) {D\quad 1.569366};
+\node[font=\large,text=datared] (e) at (12.2,.53) {D\quad 1.601005};
+\node[font=\large,text=algblue] (f) at (12.2,-.53) {C\quad\textbf{1.603362}};
+\draw[thick,->,datared] (a.east) -- (b.west) node[midway,above,font=\small]{第一名};
+\draw[thick,->,algblue] (a.east) -- (c.west) node[midway,below,font=\small]{第二名};
+\draw[thick,->,datared] (b.east) -- (e.west) node[midway,above,font=\small]{再选第一名};
+\draw[thick,->,algblue] (c.east) -- (f.west) node[midway,above,font=\small]{再选第一名};
+\end{tikzpicture}}
+\blockspace
+\pbody{按论文公式为每种分派重算熵权。25 种分派中，\blue{先 D 后 C 唯一第一}，\red{先 C 后 D 唯一第二}。第 69 页从每次熵增最大推到最终熵最大，这一步不成立。}
+\blockspace
+\pbody{按第 71 页式（5-29），所有人的收益都等于系统熵。改派后人人受益，原方案不满足帕累托最优。}
+\postref{\thesisref 第 61--62、66、68--71 页。\\
+两例均为检验命题构造的输入。第二例从十项反例的第九项开始。完整计算与迁移检验见主报告第 57、152--154 页。}
+\end{document}
