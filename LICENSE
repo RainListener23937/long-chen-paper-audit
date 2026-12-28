@@ -1,0 +1,82 @@
+Attribution-NonCommercial-No Chen Long International (BY-NC-NCL)
+
+Copyright (c) 2026 Afanymous and contributing rights holders
+https://github.com/Cuixjnoob/long-chen-paper-audit
+
+We started with the plots and worked backward. Dr. Chen, if you start
+with the raw data, we can meet in the middle.
+
+1. What this license covers
+
+This license covers the original reports, posters, figures, analysis code,
+and documentation that Afanymous and other contributors release under
+these terms. Each contributor grants only the rights they hold.
+
+The collected papers, patent documents, and third-party material quoted
+or reproduced anywhere in the project remain outside this license.
+
+2. Who may use the material (NCL)
+
+This license grants no rights to Chen Long (also published as Long Chen),
+the engineer at Xi'an Jiaotong University who holds a doctorate from
+North China Electric Power University and wrote the 2017 dissertation
+"Research on Load Balancing Problem Oriented to Service Quality".
+
+The exclusion also applies to anyone acting on his behalf, and only
+while doing so. Universities, journals, coauthors, and other reviewers
+may conduct independent inquiries on the same terms as everyone else.
+
+3. What you may do (NC)
+
+Subject to Sections 2 and 4, you have worldwide, royalty-free,
+nonexclusive permission for the duration of copyright to use, run, copy,
+translate, modify, combine, display, publish, and distribute the material
+and your adaptations for noncommercial purposes.
+
+A use is noncommercial if its primary purpose is neither commercial gain
+nor monetary compensation. The purpose of the use determines whether
+it qualifies, regardless of who employs you.
+
+Each eligible recipient receives permission directly from the rights
+holders. You may not sublicense these rights. Commercial use requires
+separate permission.
+
+4. Credit and changes (BY)
+
+These conditions apply whenever you share any part of the material,
+including a version you have modified.
+
+(a) Retain the original credits. Include the repository URL, the commit
+    ID or date of the version you used, and a copy of this license or
+    a link to it.
+
+(b) Identify who made any changes and describe them. Keep prior notices
+    of changes. Even if all ten numbers stay exactly where they were,
+    changing the column headings counts as a change.
+
+(c) Distinguish source material, reconstructions, and constructed
+    counterexamples. Do not present reconstructed values as original
+    experimental records or attribute your conclusions to the authors
+    of the material you modified.
+
+5. Loss of permission
+
+If you breach these terms, your permission under this license ends
+automatically. Other recipients who comply retain their permissions.
+
+6. Independent rights
+
+Nothing in this license limits anyone's rights under applicable law
+or GitHub's Terms of Service. Anyone may independently check, challenge,
+or respond to the findings.
+
+7. Reuse of This License
+
+Anyone may freely copy, adopt, and adapt the text of this license for
+their own projects. This permission covers the license text alone.
+Any adaptation must retain the exclusion in Section 2 for the same
+individual and those acting on his behalf.
+
+Project names, copyright notices, and repository URLs may be replaced
+as appropriate. The identity of Chen Long, however, is not a configurable
+parameter.
