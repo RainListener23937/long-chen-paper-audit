@@ -13,7 +13,7 @@
 遮住博士论文表 6-1，也不用均值。若负载是非负整数，仅凭熵和离均差平方和即可反推出两刊旧例，打开表连行序也相同。另有按论文规则复得右列、只改派两项即严格胜出的反例。 & \pageref{sec:load}、\pageref{sec:last61}\\[4pt]
 {[4]} 第 452--456 页\newline 图 6、图 7、表 1
 & \textbf{三种长度不加安全措施时的波动，分别在另三种配置中重现。}\par
-三对分别配到 21、51、103 个高点。每对共用一串数即可重画两条色带，合计 232\,612 个可见色格无一增漏。按保序截低模型，连换算式都放开，各对共用项数仍限在很窄的区间。 & \pageref{sec:three}、\pageref{app:affine}\\[4pt]
+三对分别配到 21、51、103 个高点。每对共用一串数即可重画两条色带，合计 232\,612 个可见色格无一增漏。按原序截去低值，即使换算式任取，其中两对也无法同时给出表列均值。 & \pageref{sec:three}、\pageref{app:means4}\\[4pt]
 {[6]} 第 302--304 页\newline 图 5
 & \textbf{两类报文分别计算的曲线，平移后连续重合 162 列。}\par
 把整个白天分成四段，每段只准上下平移一次，478 列中 444 列的深色笔画双向吻合。横向错开至少两列后重选分段和移量，最多只剩 264 列。& \pageref{sec:risalign}\\[4pt]
@@ -22,7 +22,7 @@
 红蓝错开两档，按请求数之差修正，六对取整全中。前六档不动，限定分差与合计，末两档 240 种填法仅原图达到同一精度。执行时间红蓝间距另有 $1:2:2:3$ 关系。 &\pageref{sec:predictall64}、\pageref{sec:edge63}\\[4pt]
 {[1]} 第 34、51--52 页\newline 第 76 页图 6-4
 & \textbf{190 个请求最多 190 分，图上最高约 330 分。}\par
-六档三种策略共 18 点，纵值减 4、横值加 1 仍全部超限。同一空闲同速资源池下，整批完工时间要求至少 13 台，按等待计分却至多 6 台。 &\pageref{sec:190}、\pageref{sec:idle}\\[4pt]
+六档三种策略共 18 点，纵值减 4、横值加 1 仍全部超限。另查图 6-3。若按一份清单逐档追加并计到整批完工，三线合看要求至少 33 台机器，蓝线和黑线却限至多 31 台。 &\pageref{sec:190}、\pageref{sec:batchsize63}\\[4pt]
 {[4]} 第 454--455 页\newline 表 1、图 7(c)
 & \textbf{同一配置的平均时延，表列 1.684，密度积分约 1.504 毫秒。}\par
 8\,192 字节 none 曲线放宽读图误差后均值上界约 1.548，低于表值下限 1.6835。任意平移、缩放横轴及重配图例，整图仍对不上表中任一列。 &\pageref{sec:integral}\\[4pt]
@@ -64,7 +64,7 @@
 \subsection{重点证据所在页}
 
 \begin{tabblock}
-\renewcommand{\arraystretch}{.88}
+\renewcommand{\arraystretch}{.815}
 \begin{tabularx}{\linewidth}{@{}YrYr@{}}
 \toprule
 实验与数据来源 & 页 & 算法、证明与记录 & 页\\
@@ -95,7 +95,9 @@
 重排与同批调度对照 & \pageref{sec:compare64}--\pageref{sec:sim64} & 分派、资源与分类 & \pageref{app:dispatch}--\pageref{sec:figure46}\\
 分窗读图、末两档与小数反例 & \pageref{app:groups}--\pageref{sec:decimalwitness} & 时间、次序与排队检验 & \pageref{sec:edge63}--\pageref{sec:expect64}\\
 第十五行改判与七天输入 & \pageref{app:period}--\pageref{sec:daybyday} & 时延记录共用范围 & \pageref{app:affine}--\pageref{sec:reverse4}\\
-逐轮用时与平均效率 & \pageref{app:roundeff}--\pageref{app:entropy-pair} & 参考文献 & \pageref{sec:references}\\
+逐轮用时与平均效率 & \pageref{app:roundeff}--\pageref{app:entropy-pair} & 时延均值及高点聚集 & \pageref{app:means4}--\pageref{sec:placement4}\\
+图 6-3 单轮和均值的界 & \pageref{app:time63}--\pageref{sec:meanresponse63} & 粒子位置、熵表与小波 & \pageref{sec:positionmass}--\pageref{sec:wavepositive}\\
+调度到迁移的舍入边界 & \pageref{app:queueend} & 参考文献 & \pageref{sec:references}\\
 \bottomrule
 \end{tabularx}
 \end{tabblock}
