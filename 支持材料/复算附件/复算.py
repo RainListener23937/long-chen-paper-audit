@@ -31,10 +31,27 @@ for name in entries:
     r=subprocess.run([sys.executable,'-B',str(root/'程序'/f'{name}.py'),str(inputs)],cwd=out,stdout=subprocess.PIPE,check=True)
     if name!='plots':(out/f'{Path(name).name}.txt').write_bytes(r.stdout)
 print('已生成',len(list(out.glob('*.csv'))),'份 CSV。')
-diff=[]
-for original in sorted((root/'复算值').glob('*.csv')):
-    current=out/original.name
-    if not current.exists() or original.read_text(encoding='utf-8-sig')!=current.read_text(encoding='utf-8-sig'):
-        diff.append(original.name)
-if diff:sys.exit('下列 CSV 与随附结果有差异，请核对依赖版本及浮点末位。'+'、'.join(diff))
-print('全部随附 CSV 在逐行核对后相同。')
+def checksum(path):
+    # 与原逐行核对一样，UTF-8 可带 BOM，CRLF、LF 视为同一换行。
+    return hashlib.sha256(path.read_text(encoding='utf-8-sig').encode('utf-8')).hexdigest()
+
+
+def verify_outputs(directory):
+    manifest = (root/'底稿/复算表校验.txt').read_text(encoding='utf-8')
+    expected = {line.split('  ',1)[1]:line.split('  ',1)[0] for line in manifest.splitlines()}
+    if len(expected)!=75:
+        sys.exit('校验清单应含 75 张表。')
+    changes = []
+    for name, digest in expected.items():
+        table = directory / name
+        if not table.is_file() or checksum(table)!=digest:
+            changes.append(name)
+        for saved in (root/'复算值'/name, root/'复算值/原图读数'/name):
+            if saved.is_file() and checksum(saved)!=digest:
+                changes.append(str(saved.relative_to(root)))
+    if changes:
+        sys.exit('以下文件缺失或与校验值不符，请检查依赖版本及浮点末位。'+'、'.join(changes))
+    print('75 张 CSV 逐表校验通过。')
+
+
+verify_outputs(out)

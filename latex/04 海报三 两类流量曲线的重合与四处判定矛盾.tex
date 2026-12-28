@@ -2,7 +2,7 @@
 \documentclass[UTF8,zihao=5]{ctexart}
 \input{sections/海报排版}
 \input{figs/分段平移}
-\hypersetup{pdftitle={两类网络流量为何连细小波动都能连续重合？}}
+\hypersetup{pdftitle={两类流量的细小波动为何能连续对上 17 小时？}}
 \newcommand{\ristable}{%
 \begin{tikzpicture}
 \node[inner sep=0pt,anchor=south west] (im) at (0,0)
@@ -15,30 +15,43 @@
 \end{tikzpicture}}
 \begin{document}
 \pagehead{03}{校园网流量}{\emph{RISTI}\quad 2016\quad 图 5、表 1}
-{两类网络流量为何连细小波动都能连续重合？}
-{陈龙等人署名的论文称，在校园无线网连续采集一周，每五分钟分别统计两类报文。两条曲线同在白天下降，\textbf{连谷底两侧的小折返和台阶也能整段对上。}}
-\blocktitle{横向不动，红线下移 240 行}{第 304 页图 5}
+{两类流量的细小波动为何能连续对上 17 小时？}
+{陈龙等人署名的论文称，在校园无线网连续采集一周，每五分钟分别统计两类报文。两条 $H$ 曲线白天一起下降，\textbf{连谷底两侧的小折返和台阶也能整段对上。}}
+\blocktitle{先看一段，红线下移 240 行}{第 304 页图 5}
 \blockspace
-\hspace*{.018\linewidth}\begin{minipage}[c]{.482\linewidth}
+\hspace*{.042\linewidth}\begin{minipage}[c]{.431\linewidth}
   \risoverview\par
   \pcap{纵轴是 Hurst 系数。右图放大原图方框内同一时段。}
 \end{minipage}\hfill
-\begin{minipage}[c]{.34\linewidth}
+\begin{minipage}[c]{.31\linewidth}
   \centering
   {\small\bfseries\textcolor{risred}{DECLINE}\quad 原图第 662--823 列}\par
   \risupper\par
   {\small\bfseries\textcolor{risblue}{DISCOVER}\quad 同一范围向下 240 行}\par
   \rislower
-\end{minipage}\hspace*{.06\linewidth}
+\end{minipage}\hspace*{.067\linewidth}
 \blockspace
-\pbody{方框内连续 \red{162 列}全部吻合。将红线的深色像素逐点下移，要求它们落在蓝线笔画上，最多差一行。蓝线向上也要逐点通过，一处落空就剔除整列。}
+\pbody{方框内连续 \red{162 列}全部吻合。将红线深色像素下移，须逐点落在蓝线上，最多差一行。蓝线向上也要逐点通过，一处落空就剔除整列。}
 \cutline
-\blocktitle{把白天的 478 列全部纳入，仍有 444 列吻合}{第 303 页划定的 8 时至 22 时}
+\blocktitle{连续 204 期只用五档间距}{第 73 至 276 期\quad 每期五分钟}
 \blockspace
-\centerline{\risbar}
-\pcap{每段上方是下移行数，下方是连续吻合的列数。蓝色合计 444 列，红色为其余 34 列。像素列数不等于独立观测数。}
+\centerline{\resizebox{.988\linewidth}{!}{\begin{tikzpicture}[x=.082cm,y=.295cm,font=\fontsize{8.7}{9.5}\selectfont]
+\foreach \k/\v in {0/0.10,1/0.11,2/0.12,3/0.13,4/0.14}{
+  \draw[edge!66,line width=.33pt] (0,\k)--(204,\k);
+  \node[anchor=east,inner sep=1.5pt] at (-1,\k){\v};
+}
+\foreach \x/\y in {0/73,27/100,77/150,127/200,177/250,204/276}{
+  \draw[edge!75,line width=.35pt] (\x,4.25)--(\x,-.36);
+  \node[anchor=north,inner sep=1pt] at (\x,-.45){\y};
+}
+\draw[risblue,line width=1.6pt,line join=round] (0,0)--(16,0)--(16,1)--(17,1)--(17,3)--(19,3)--(19,2)--(20,2)--(20,3)--(22,3)--(22,4)--(24,4)--(24,3)--(67,3)--(67,1)--(74,1)--(74,0)--(127,0)--(127,1)--(129,1)--(129,2)--(131,2)--(131,3)--(189,3)--(189,1)--(190,1)--(190,0)--(204,0);
+\draw[risred,line width=2.3pt] (22,4)--(24,4);
+\node[fill=white,inner sep=1pt,text=risblue] at (100,1.15){连续 53 期};
+\node[fill=white,inner sep=1pt,text=risblue] at (161,2.03){连续 58 期};
+\end{tikzpicture}}}
+\pcap{横轴为期号，纵轴为两线 $H$ 值之差的一组可行读数。红色为第 95、96 期。}
 \blockspace
-\pbody{允许切成四段，每段只作一次上下平移。穷举切点和移量后，所有最优方案都选中相同的 444 列。横向错开至少两列，再让每次比较重选四段和移量，\textbf{最多只剩 264 列。}}
+\pbody{允许间距任选五个实数，不限切换次数。按原图笔画条件，两条时间轴各自等距，横向容许半列误差，204 期各用哪档只有一解。错开后重选间距，\red{5\,402} 对等长窗口都至少需要\textbf{十一档}。}
 \cutline
 \blocktitle{同一篇论文的四个“检出”与判定规则相反}{第 300 页判定规则与第 305 页表 1}
 \blockspace
@@ -54,5 +67,5 @@
 \pbody{按表中门限重判全部 18 行，传统法从 14 次检出减至 \red{10 次}，改进法仍为 18 次。}
 \end{minipage}\par
 \postref{\href{https://files.itmas.org/risti.xyz/issues/ristie9.pdf\#page=319}{Wu K H, Li Y, Chen L, An S. \emph{RISTI}，2016，E9，第 294--307 页}。原图 $921\times717$ 像素，从零计行列。\\
-核查见主报告第 26--29、87 页。第 15 行改进法的事前门限能否按每五分钟的观测算出，见第 160--165 页。}
+见主报告第 26--29、191--192 页。逐点各移半列以内，17 小时区间不变，仅第 105 期可换档。}
 \end{document}

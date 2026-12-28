@@ -25,20 +25,20 @@
 \hfill\cmsource{234bp 498bp 729bp 579bp}{d}{\textbf{M\quad 16\,384 字节}\\[3pt]\textcolor{magenta!75!black}{紫红点\quad basic256}}{.276}{第 860 列}
 \pcap{横轴为发送顺序，每列含多条消息。两图按最高点对齐。取 C 的第 250--890 列与 M 的第 255--921 列。}
 \blockspace
-\pbody{最高点的列号比为 $860/833$，高度差为 $693-89=604$ 格。将 C 横向拉长约 3.24\%，左右允许偏 1.5 列，高度差只取 604 或 605 格，每点只用一次。}
+\pbody{横向按 $860/833$ 拉长 C，左右允差 1.5 列，高度相差 604 或 605 格，每点只用一次。}
 \cutline
 \blocktitle{104 个高点中只有第 622 列没配上}{扣除定标用的最高点，仍有 102 对}
 \blockspace
-\centerline{\cmgraph}
+\centerline{\resizebox{.946\linewidth}{!}{\cmgraph}}
 \pcap{各取最高 100 个可定位点，含并列共 104、112 个。左图将 M 的列号乘 $833/860$，右图虚线由最高点确定。}
 \blockspace
 \pbody{\red{103 对}中，71 对相差 604 格，32 对相差 605 格。对其余 189 对序列，允许各自任选横向倍率、任选两个相邻整数作为高度差，两个方向都试，\textbf{最多只配上 33 对。}}
 \cutline
-\blocktitle{时延分布最相似的三对，高点也成批重现}{第 455 页图 7}
+\blocktitle{同一串数能同时重画两组散点和两条密度曲线}{图 6 和图 7}
 \blockspace
-\pbody{20 条密度曲线按中心和尺度对齐，扣除平滑轮廓，按剩余起伏的相关性取前三对。}
+\pbody{按图构造 12\,366 个数。换算、截去低值，每组取 12\,000 项。散点画完，用原样本等权计算密度，两组带宽都取各自步长的 2.31 倍。\textbf{四处共 \red{74\,591} 个目标色格，无一增漏。}}
 \blockspace
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\renewcommand{\arraystretch}{1.11}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
 \toprule
 无安全措施 & 16\,384 字节的配置 & 图 7 起伏相关系数 & 图 6 高点配对\\
 \midrule
@@ -48,7 +48,7 @@
 \bottomrule
 \end{tabular*}\par
 \blockspace
-\pcap{分母为各组按对应规则选出的高点数。第一组只查同列与右邻列，循环错开至少两列后最多配到 3 个。}
-\postref{\href{https://www.mdpi.com/2076-3417/5/3/446}{Wu K, Li Y, Chen L, Wang Z. \emph{Applied Sciences}，2015，5，446--458。DOI 10.3390/app5030446}。主报告第 12--16、69--82 页。\\
-第 452--455 页为实验与图表。第 456 页列明 Long Chen 和 Zhuxiao Wang 完成实验。}
+\pcap{表中列出 20 条曲线中扣去平滑轮廓后起伏最相关的三对。分母为选出的高点数。}
+\postref{\href{https://www.mdpi.com/2076-3417/5/3/446}{Wu 等，\emph{Applied Sciences}，2015，5，446--458。DOI 10.3390/app5030446}。见第 12--16、193--196 页。\\
+构造用于验证共同来源能否同时解释四处笔画。8\,192 字节组构造均值 1.507 毫秒，论文表 1 写 1.684 毫秒。}
 \end{document}

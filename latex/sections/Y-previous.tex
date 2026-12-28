@@ -1,0 +1,38 @@
+\clearpage
+\subsection{负载均衡文献的时间顺序与粒子群近邻分类的早期来源}\label{sec:antecedent}
+\src{[1] 第 3、56 页与第 82--83 页书目第 25、26 条。第 35--37、43、46--50 页与第 87 页书目第 89--96 条。}
+
+\textbf{按上下文，2005 年的工作成了对 2009 年论文的改进。}第 3、56 页先介绍 Ohta 等人评估服务器动态负载的研究，紧接着都说郭成城等人“在此研究的基础上”提出改进算法。两处“此研究”若指前一句所引的论文，发表次序恰好相反。
+
+\begin{tabblock}
+\begin{tabularx}{\linewidth}{@{}L{2.4cm}Y@{}}
+\toprule
+时间 & 可直接查到的记录\\
+\midrule
+2003 年 8 月 & \href{https://patentimages.storage.googleapis.com/ed/b2/bf/9488005b88e02d/CN1434393A.pdf}{武汉大学发明专利申请 CN1434393A} 公开。前两位发明人为郭成城、晏蒲柳。摘要已有修正当前连接数、临界递减与随机概率分配。\\
+2005 年 & 书目第 26 条，郭成城、晏蒲柳《一种异构 Web 服务器集群动态负载均衡算法》，《计算机学报》第 28 卷第 2 期，第 179--184 页。\\
+2006 年 5 月 & \href{https://rjxb.alljournals.cn/jos/article/pdf/20060515\#page=10}{李文中等《软件学报》第 1077 页}的英文书目和附中文参考文献第 8 条均已列出郭、晏二人这篇论文，卷期和页码完全相符。\\
+2009 年 5 月 & 书目第 25 条，\href{https://doi.org/10.1109/ECTICON.2009.5137187}{Ohta 与 Andou 的 ECTI-CON 会议论文}，题名、作者和年份均与 \href{https://api.crossref.org/works/10.1109/ECTICON.2009.5137187}{IEEE 登记记录}相符。\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+2006 年的第三方引文排除了郭、晏的论文其实晚于 2009 年、仅年份误植的解释。若“此研究”泛指评估动态负载这一方向，则不能再把这两条文献当作具体算法的继承关系。
+
+\itemtitle{从普通近邻到加权近邻，取最远值处一直保留小写距离记号}
+
+\href{https://doi.org/10.1109/MSN.2013.78}{Liang 等 2013 年会议论文}的\href{https://www.academia.edu/20986972/Multi_label_Classification_based_on_Particle_Swarm_Algorithm}{公开全文转写}可与\href{https://patentimages.storage.googleapis.com/75/39/1e/4b835155db49dd/CN104991974A.pdf\#page=7}{2015 年专利申请 [17]} 逐步对读。两者作者与发明人有多位重合。
+
+\begin{tabblock}
+\begin{tabularx}{\linewidth}{@{}L{3.35cm}YYY@{}}
+\toprule
+计算阶段 & 2013 年第 422 页算法 1 & [17] 第 0061--0062 段 & [1] 第 49--50 页\\
+\midrule
+初排、找最远、重排 & $d\ \to\ d\ \to\ d$ & $wd\ \to\ d\ \to\ wd$ & $D\ \to\ d\ \to\ D$\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+2013 年算法 1 演示普通近邻，小写 $d$ 一贯指未加权距离。第 423 页已将粒子群优化特征权重和加权近邻分类连用。[17] 和 [1] 改写加权步骤时，在取最大值处都留下了普通近邻算法使用的符号。
+
+Liang 等第 421 页先区分单标签与多标签，再分两类介绍方法。[1] 第 35--37 页调换了两类方法的次序，但各类的开头仍依次列一对一、一对多、样本筛选，以及 AdaBoost、决策树、支持向量机、近邻。[1] 在这里把可同时拥有的多个标签写成多个特征属性。\textbf{加权近邻与粒子群的组合至迟在 2013 年已有公开前例。两份前例的准确率没有出现在 [1] 中。}

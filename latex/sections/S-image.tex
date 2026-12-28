@@ -1,0 +1,42 @@
+\clearpage
+\section{进程状态图中的原图复用与局部改绘}\label{app:linuximage}
+\subsection{图 2 与 2008 年图示逐像素相同，图 3 的改动在哪一层}
+
+\src{[9] 第 518 页图 2、图 3 及第 519 页全部六条参考文献。对照 \href{https://wiki.deimos.fr/static/pdf/l-task-killable-pdf.pdf\#page=2}{Avinesh Kumar 署名的 IBM developerWorks 技术文章第 2 页图 1}。}
+
+\textbf{2011 年论文图 2 原样使用了一幅已有的进程状态图，图 3 在同一底图上改绘。}两图的图注、附近正文和参考文献均未标出这幅图的来源。Kumar 的文章署期 2008 年 9 月 30 日。\href{https://web.archive.org/web/20081005174213/http://www.ibm.com/developerworks/linux/library/l-task-killable/index.html}{同年 10 月的 IBM 网页存档}已指向 \texttt{figure1.gif}。\href{https://web.archive.org/web/20090218065710id_/http://www.ibm.com/developerworks/linux/library/l-task-killable/figure1.gif}{2009 年 2 月存档的原图}与该文 PDF 图 1 解码后逐字节相同。
+
+\itemtitle{图 2 连抗锯齿产生的灰度也完全相同}
+
+从两份 PDF 直接解码内嵌图。早期图 1 为 $572\times335$ 像素。以左上角为 $(0,0)$，在论文图 2 的 $605\times372$ 像素图中，每次平移一个像素，检查所有能放下整张早期图的位置。没有缩放或调色。按早期图的 20\,267 个非白像素逐一比较三个颜色通道，再核对整个矩形。
+
+\begin{tabblock}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+对象 & 位置数 & 最佳左上角 & 相同非白点 & 次高 & 整窗差异\\
+\midrule
+图 2 &1\,292& $(17,21)$ &20\,267&5\,152&0\\
+图 3 底图 &3\,016& $(23,32)$ &19\,141&4\,974&1\,126\\
+\bottomrule
+\end{tabular*}
+\figtext{两次最佳位置均唯一。图 2 窗内的 191\,620 个像素，按行展开的 574\,860 个 RGB 字节全部相同。}
+\end{tabblock}
+
+\itemtitle{在旧图上只做一次矩形置白，就得到图 3 的对应底图}
+
+按早期图坐标，横向第 172 至 336 列、纵向第 50 至 97 行，连同端点一共 $165\times48$ 像素。这个框盖住了从就绪指向运行的弧线中段和说明文字。把框内全部改为白色，恰好抹去 1\,126 个非白点，框外一处都不用改。再看图 3 在纸面上的样子，原处增加了蓝色模块、文字和连线。
+
+\begin{tabblock}
+\begin{minipage}[c]{.31\linewidth}\centering
+\includegraphics[width=\linewidth]{figs/调度原弧.png}\par 图 2 原弧线
+\end{minipage}\hfill
+\begin{minipage}[c]{.31\linewidth}\centering
+\includegraphics[width=\linewidth]{figs/调度底图.png}\par 图 3 单取底图
+\end{minipage}\hfill
+\begin{minipage}[c]{.31\linewidth}\centering
+\includegraphics[width=\linewidth]{figs/调度叠层.png}\par 图 3 加上调度模块
+\end{minipage}
+\figtext{三幅局部均取自 [9] 第 518 页。前两幅取原始图层，右图显示排印页，向上多留出模块的顶端。}
+\end{tabblock}
+
+相同的进程状态可以画出相同的箭头关系，却不会规定每个字母的边缘在哪一格、该格恰好是几级灰。上述相同字节和局部改动把重合定位到了\textbf{同一张位图}。图 3 新增的调度步骤另行检验。

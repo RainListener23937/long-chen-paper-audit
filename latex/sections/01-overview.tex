@@ -10,22 +10,22 @@
 \midrule
 {[2]} 第 17--18 页\newline [3] 第 5690 页\newline [1] 第 76--78 页
 & \textbf{三篇论文更换比较对象，十格调度结果逐项同序。}\par
-遮住博士论文表 6-1，也不用均值。若负载是非负整数，仅凭熵和离均差平方和即可反推出两刊旧例，打开表连行序也相同。另有按论文规则复得右列、只改派两项即严格胜出的反例。 & \pageref{sec:load}、\pageref{sec:last61}\\[4pt]
+若负载是非负整数，只用熵和离均差平方和即可反推两刊的负载组合。另用同一批 50 项请求重现两列，综合离差平方和从 29.2 降至 13.2，三种资源各自却都可升至 117.2。 & \pageref{sec:load}、\pageref{sec:loss61}\\[4pt]
 {[4]} 第 452--456 页\newline 图 6、图 7、表 1
 & \textbf{三种长度不加安全措施时的波动，分别在另三种配置中重现。}\par
-三对分别配到 21、51、103 个高点。每对共用一串数即可重画两条色带，合计 232\,612 个可见色格无一增漏。按原序截去低值，即使换算式任取，其中两对也无法同时给出表列均值。 & \pageref{sec:three}、\pageref{app:means4}\\[4pt]
+三对配到 21、51、103 个高点。在最后一对中，同一串数可同时重画两组散点，再用这些数等权算出两条密度曲线。四处合计 74\,591 个目标色格，零增漏。 & \pageref{sec:three}、\pageref{sec:fourplots}\\[4pt]
 {[6]} 第 302--304 页\newline 图 5
-& \textbf{两类报文分别计算的曲线，平移后连续重合 162 列。}\par
-把整个白天分成四段，每段只准上下平移一次，478 列中 444 列的深色笔画双向吻合。横向错开至少两列后重选分段和移量，最多只剩 264 列。& \pageref{sec:risalign}\\[4pt]
+& \textbf{两类流量的细小波动用五档间距就能连续对上 17 小时。}\par
+按原图笔画和等距时间轴，允许任选五个实数，连续 204 个五分钟时段各用哪一档只有一解。两线各取同样长的一段，5\,402 对不同起点即使重选全部间距也至少需要十一档。 & \pageref{sec:risalign}、\pageref{sec:fivegaps}\\[4pt]
 {[1]} 第 75--76 页\newline 图 6-3、6-4
 & \textbf{用前六档满意度选式，算中末两档红线的整数读数。}\par
 红蓝错开两档，按请求数之差修正，六对取整全中。前六档不动，限定分差与合计，末两档 240 种填法仅原图达到同一精度。执行时间红蓝间距另有 $1:2:2:3$ 关系。 &\pageref{sec:predictall64}、\pageref{sec:edge63}\\[4pt]
 {[1]} 第 34、51--52 页\newline 第 76 页图 6-4
 & \textbf{190 个请求最多 190 分，图上最高约 330 分。}\par
-六档三种策略共 18 点，纵值减 4、横值加 1 仍全部超限。另查图 6-3。若按一份清单逐档追加并计到整批完工，三线合看要求至少 33 台机器，蓝线和黑线却限至多 31 台。 &\pageref{sec:190}、\pageref{sec:batchsize63}\\[4pt]
-{[4]} 第 454--455 页\newline 表 1、图 7(c)
-& \textbf{同一配置的平均时延，表列 1.684，密度积分约 1.504 毫秒。}\par
-8\,192 字节 none 曲线放宽读图误差后均值上界约 1.548，低于表值下限 1.6835。任意平移、缩放横轴及重配图例，整图仍对不上表中任一列。 &\pageref{sec:integral}\\[4pt]
+六档三种策略共 18 点，纵值减 4、横值加 1 仍全部超限。另查图 6-3。单轮若按一份清单逐档追加并计到整批完工，三线合看要求至少 33 台机器，蓝线和黑线却限至多 31 台。 &\pageref{sec:190}、\pageref{sec:batchsize63}\\[4pt]
+{[4]} 第 454--455 页\newline 表 1、图 7(c)、(d)
+& \textbf{两组表列平均时延与密度曲线的偏差方向相反。}\par
+若按所列核平滑条件等距取点且曲线覆盖样本范围，红组均值低于 1.649 毫秒，表列 1.684。紫红组均值高于 12.305 毫秒，表列 12.304。 &\pageref{sec:tailbound}、\pageref{sec:tailmirror}\\[4pt]
 {[6]} 第 298、300--305\newline 页图 5、表 1
 & \textbf{四个判定与规则相反，第 200 段的门限也有来源冲突。}\par
 四个 $H$ 高于 0.78 却写检出。若图 5 为逐期观测，第 200 期门限小于 0.815078，低于第十五行实测 0.8152，检出数从 18 变 17。表列 0.8212 与直接取当期值相容。 &\pageref{sec:risti}、\pageref{sec:period15}\\[4pt]
@@ -41,7 +41,7 @@
 最右列为博士论文第 89 页所列序号。文献 [7]、[9] 未列在该页。第 3 项为 2014 年论文，与 [9] 的年份、题名和署名不同。点击刊名可查原始入口，PDF 页序换算见第 \pageref{sec:versions} 页。
 
 \begin{tabblock}
-\renewcommand{\arraystretch}{1.05}
+\renewcommand{\arraystretch}{.96}
 \begin{tabularx}{\linewidth}{@{}lYll@{}}
 \toprule
 编号 & 材料 & 陈龙署名次序 & 成果序号\\
@@ -64,7 +64,7 @@
 \subsection{重点证据所在页}
 
 \begin{tabblock}
-\renewcommand{\arraystretch}{.815}
+\fontsize{9.4}{11.7}\selectfont\renewcommand{\arraystretch}{.80}
 \begin{tabularx}{\linewidth}{@{}YrYr@{}}
 \toprule
 实验与数据来源 & 页 & 算法、证明与记录 & 页\\
@@ -97,7 +97,10 @@
 第十五行改判与七天输入 & \pageref{app:period}--\pageref{sec:daybyday} & 时延记录共用范围 & \pageref{app:affine}--\pageref{sec:reverse4}\\
 逐轮用时与平均效率 & \pageref{app:roundeff}--\pageref{app:entropy-pair} & 时延均值及高点聚集 & \pageref{app:means4}--\pageref{sec:placement4}\\
 图 6-3 单轮和均值的界 & \pageref{app:time63}--\pageref{sec:meanresponse63} & 粒子位置、熵表与小波 & \pageref{sec:positionmass}--\pageref{sec:wavepositive}\\
-调度到迁移的舍入边界 & \pageref{app:queueend} & 参考文献 & \pageref{sec:references}\\
+调度到迁移的舍入边界 & \pageref{app:queueend} & 进程状态图的底图与调度 & \pageref{app:linuximage}--\pageref{sec:linuxwait}\\
+流量逐期归档与输入 & \pageref{sec:fivegaps}--\pageref{sec:fiveinverse} & 能耗差与迁移反例 & \pageref{app:vmstudy}--\pageref{sec:vmblock}\\
+两组时延四处重画及均值 & \pageref{sec:fourplots}--\pageref{sec:tailmirror} & 综合数、资源用量与分类 & \pageref{sec:loss61}--\pageref{sec:knn41}\\
+图 6-3 的多轮界与构造 & \pageref{app:multi63}--\pageref{sec:permutewitness} & 结论出处、文献年代与书目 & \pageref{app:traceword}--\pageref{sec:references}\\
 \bottomrule
 \end{tabularx}
 \end{tabblock}
