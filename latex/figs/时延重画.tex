@@ -1,0 +1,19 @@
+% 图 6(d) 同一绘图区。原嵌图第 49 列、第 554 行与复算图第 2 列、第 537 行重合。
+% 原图宽高为 759、603，复算图为 688、538。在左下角坐标下横移 47、纵移 48。
+\newcommand{\delaystrip}[5]{%
+\noindent\begin{minipage}[c]{.221\linewidth}\raggedleft
+{\bfseries #1\par}\vspace{2pt}{\small #2\par}\end{minipage}\hfill
+\begin{tikzpicture}[baseline=(im.center)]
+\node[inner sep=0pt,anchor=north west] (im) at (0,0)
+ {\includegraphics[viewport=#3,clip,width=.752\linewidth]{figs/#4.png}};
+\begin{scope}[x={(im.north east)},y={(im.south west)}]
+\draw[black!28,line width=.35pt] (0,.99) -- (1,.99);
+\ifnum #5=1
+\fill[black!88] (.8614,.126) -- ++(-2.55pt,4pt) -- ++(5.1pt,0pt) -- cycle;
+\fi
+\end{scope}
+\end{tikzpicture}\par}
+\newcommand{\delaystrips}{%
+\delaystrip{论文原图}{图 6(d) 局部}{404bp 501bp 725bp 568bp}{P4原图d}{1}
+\delaystrip{公式重画}{只用伪随机数}{357bp 453bp 678bp 520bp}{图6d正序}{1}
+\delaystrip{倒序对照}{均值、分布不变}{357bp 453bp 678bp 520bp}{图6d倒序}{0}}

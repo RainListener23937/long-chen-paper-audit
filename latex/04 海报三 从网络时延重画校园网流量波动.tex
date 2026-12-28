@@ -1,0 +1,42 @@
+% !TeX program = xelatex
+\documentclass[UTF8,zihao=5]{ctexart}
+\input{sections/海报排版}
+\input{figs/分段平移}
+\input{figs/流量重画}
+\hypersetup{pdftitle={一串数为何能重画两篇论文的实验波动？}}
+\begin{document}
+\pagehead{03}{跨论文对照}{\emph{Applied Sciences}\quad 2015\qquad\emph{RISTI}\quad 2016}
+{一串数为何能重画两篇论文的实验波动？}
+{一篇测量消息传输时延。另一篇称在校园网采集一周，每五分钟统计一次。\\
+\textbf{重画前一篇时延图的伪随机数还能画出后一篇流量曲线的前六小时。}}
+\blocktitle{从 301 个时延重建值里筛出 72 个}{2015 年图 6(a)\quad 2016 年图 5}
+\blockspace
+\nightcompare
+\blockspace
+\pbody{取海报二中 1\,024 字节蓝色组的第 2\,150 至 2\,450 项。只留 $1.183<T<1.247$ 毫秒的值，按原顺序算 $H=0.84+(T-1.215)/3.2$。右图就这样画出。}
+\blockspace
+\pbody{逐期查左图，\red{72 个中心、288 条叉臂、71 条连线全都对上}。将这 72 个数倒过来，时延散点图只变一格，校园网蓝线却只剩 18 个中心对上。}
+\cutline
+\blocktitle{两个时段的三个门限都能算中}{2016 年第 300 页式（5）、第 305 页表 1}
+\blockspace
+\pbody{第 2\,347 个时延重建值是 1.1998 毫秒，换算得 $H_{50}=0.83525$。直接乘 0.95 得 0.7934875，取四位小数正是表中三次出现的 \red{0.7935}。若图中是逐期观测，照论文用前 49 期递推预测，再乘 0.95，得到的是 \blue{0.7943}。}
+\blockspace
+\pbody{再看白天。从图 5 的红蓝两线反求第 199 至 203 期，放开五项的顺序和区间。按附录 Z 的筛选条件只剩一组。取第 200 期两条线的当期值乘 0.95，\red{0.7167 和 0.8212} 又与表中两项相同。}
+\cutline
+\blocktitle{接下来的 17 小时连细小折返都能对上}{图 5 第 73 至 276 期}
+\blockspace
+\hspace*{.035\linewidth}\begin{minipage}[c]{.36\linewidth}
+  \risoverview
+\end{minipage}\hfill
+\begin{minipage}[c]{.282\linewidth}
+  \centering
+  {\small\bfseries\textcolor{risred}{DECLINE}\quad 原图第 662--823 列}\par
+  \risupper\par
+  {\small\bfseries\textcolor{risblue}{DISCOVER}\quad 同列下移 240 行}\par
+  \rislower
+\end{minipage}\hspace*{.094\linewidth}
+\blockspace
+\pbody{方框内红线下移 240 行，允许上下一行误差，连续 \red{162 列}的深色像素双向都能对上。放到整整 204 期，两线的 $H$ 值之差只需五档。不同起点的 5\,402 对等长片段，即使重选间距也至少要十一档。}
+\postref{[4] Wu、Li、Chen、Wang，\href{https://doi.org/10.3390/app5030446}{\emph{Applied Sciences}，2015，452--455}。[6] Wu、Li、Chen、An，\emph{RISTI}，2016，E9，300--305。\\
+$H$ 为 Hurst 系数。比较用的是重建值，原图不能逐个读出这些时延。主报告第 26--29、191--192、222--227 页。}
+\end{document}

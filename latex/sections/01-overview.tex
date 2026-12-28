@@ -8,24 +8,24 @@
 \toprule
 原件 & 关键事实 & 本报告\\
 \midrule
+{[4]} 第 452--456 页\newline 图 6、图 7、表 1
+& \textbf{固定初值的一串伪随机数能重画全部 20 组网络时延。}\par
+论文把时延波动归因于网络不稳定。用同一串数换算，四幅散点图 924\,667 个可见彩色格完全吻合。再用这批数算密度，20 条曲线的 22\,584 个可见色格全中，另多 3 格。 & \pageref{sec:three}、\pageref{sec:normal5}\\[4pt]
 {[2]} 第 17--18 页\newline [3] 第 5690 页\newline [1] 第 76--78 页
 & \textbf{三篇论文更换比较对象，十格调度结果逐项同序。}\par
 若负载是非负整数，只用熵和离均差平方和即可反推两刊的负载组合。另用同一批 50 项请求重现两列，综合离差平方和从 29.2 降至 13.2，三种资源各自却都可升至 117.2。 & \pageref{sec:load}、\pageref{sec:loss61}\\[4pt]
-{[4]} 第 452--456 页\newline 图 6、图 7、表 1
-& \textbf{三种长度不加安全措施时的波动，分别在另三种配置中重现。}\par
-三对配到 21、51、103 个高点。在最后一对中，同一串数可同时重画两组散点，再用这些数等权算出两条密度曲线。四处合计 74\,591 个目标色格，零增漏。 & \pageref{sec:three}、\pageref{sec:fourplots}\\[4pt]
-{[6]} 第 302--304 页\newline 图 5
-& \textbf{两类流量的细小波动用五档间距就能连续对上 17 小时。}\par
-按原图笔画和等距时间轴，允许任选五个实数，连续 204 个五分钟时段各用哪一档只有一解。两线各取同样长的一段，5\,402 对不同起点即使重选全部间距也至少需要十一档。 & \pageref{sec:risalign}、\pageref{sec:fivegaps}\\[4pt]
+{[6]} 第 303--305 页\newline 图 5、表 1\newline [4] 第 453 页
+& \textbf{重画 [4] 时延的同一串数还能画出 [6] 校园网的波动。}\par
+从时延重建值中按区间取 72 项，一次换算就对上前六小时蓝线的全部叉号和连线，还算中第 50 期门限。白天另从图 5 反推五期，直接乘当期值又算中第 200 期的两个门限。 & \pageref{sec:risalign}、\pageref{sec:night72}\\[4pt]
 {[1]} 第 75--76 页\newline 图 6-3、6-4
 & \textbf{用前六档满意度选式，算中末两档红线的整数读数。}\par
 红蓝错开两档，按请求数之差修正，六对取整全中。前六档不动，限定分差与合计，末两档 240 种填法仅原图达到同一精度。执行时间红蓝间距另有 $1:2:2:3$ 关系。 &\pageref{sec:predictall64}、\pageref{sec:edge63}\\[4pt]
 {[1]} 第 34、51--52 页\newline 第 76 页图 6-4
 & \textbf{190 个请求最多 190 分，图上最高约 330 分。}\par
 六档三种策略共 18 点，纵值减 4、横值加 1 仍全部超限。另查图 6-3。单轮若按一份清单逐档追加并计到整批完工，三线合看要求至少 33 台机器，蓝线和黑线却限至多 31 台。 &\pageref{sec:190}、\pageref{sec:batchsize63}\\[4pt]
-{[4]} 第 454--455 页\newline 表 1、图 7(c)、(d)
-& \textbf{两组表列平均时延与密度曲线的偏差方向相反。}\par
-若按所列核平滑条件等距取点且曲线覆盖样本范围，红组均值低于 1.649 毫秒，表列 1.684。紫红组均值高于 12.305 毫秒，表列 12.304。 &\pageref{sec:tailbound}、\pageref{sec:tailmirror}\\[4pt]
+{[4]} 第 454--455 页\newline 表 1、图 7
+& \textbf{20 个“平均时延”中有 18 个恰好等于筛选前的中心。}\par
+只用散点图中段反推中心。按保留的重建值计算，19 组均值与表 1 不合。另一路完全不用伪随机数，只查图 7。在列明的高斯核绘图条件下，排除的仍是同样 19 组。 &\pageref{sec:replaytable}、\pageref{sec:mean7}\\[4pt]
 {[6]} 第 298、300--305\newline 页图 5、表 1
 & \textbf{四个判定与规则相反，第 200 段的门限也有来源冲突。}\par
 四个 $H$ 高于 0.78 却写检出。若图 5 为逐期观测，第 200 期门限小于 0.815078，低于第十五行实测 0.8152，检出数从 18 变 17。表列 0.8212 与直接取当期值相容。 &\pageref{sec:risti}、\pageref{sec:period15}\\[4pt]
@@ -64,15 +64,15 @@
 \subsection{重点证据所在页}
 
 \begin{tabblock}
-\fontsize{9.4}{11.7}\selectfont\renewcommand{\arraystretch}{.80}
+\fontsize{9.4}{11.55}\selectfont\renewcommand{\arraystretch}{.78}
 \begin{tabularx}{\linewidth}{@{}YrYr@{}}
 \toprule
 实验与数据来源 & 页 & 算法、证明与记录 & 页\\
 \midrule
 三份原表与实验条件 & \pageref{sec:load} & 迁移的起点和终点 & \pageref{sec:trigger}\\
 从正文反查两列整数负载 & \pageref{sec:inverse} & 第 5 章与视为撤回的申请 & \pageref{sec:application}\\
-六组时延与三对残差 & \pageref{sec:three} & 调度排序与满意度反例 & \pageref{sec:schedule}\\
-21 个高点与整图构造 & \pageref{sec:points} & 不合法的权重得到满分 & \pageref{sec:pso}\\
+一串数重画 20 组网络时延 & \pageref{sec:three} & 调度排序与满意度反例 & \pageref{sec:schedule}\\
+21 个高点与散点构造 & \pageref{sec:points} & 不合法的权重得到满分 & \pageref{sec:pso}\\
 横轴拉长后对应的 103 个点 & \pageref{sec:cm} & 最大熵与最短完成时间 & \pageref{sec:greedy}\\
 另一对的 51 个高点 & \pageref{sec:be} & 能分完 50 项却只分出 2 项 & \pageref{sec:blocked}\\
 190 个请求与总分上限 & \pageref{sec:190} & 重排、主动迁移仍无解 & \pageref{sec:blockedmore}\\
@@ -100,7 +100,8 @@
 调度到迁移的舍入边界 & \pageref{app:queueend} & 进程状态图的底图与调度 & \pageref{app:linuximage}--\pageref{sec:linuxwait}\\
 流量逐期归档与输入 & \pageref{sec:fivegaps}--\pageref{sec:fiveinverse} & 能耗差与迁移反例 & \pageref{app:vmstudy}--\pageref{sec:vmblock}\\
 两组时延四处重画及均值 & \pageref{sec:fourplots}--\pageref{sec:tailmirror} & 综合数、资源用量与分类 & \pageref{sec:loss61}--\pageref{sec:knn41}\\
-图 6-3 的多轮界与构造 & \pageref{app:multi63}--\pageref{sec:permutewitness} & 结论出处、文献年代与书目 & \pageref{app:traceword}--\pageref{sec:references}\\
+图 6-3 的多轮界与构造 & \pageref{app:multi63}--\pageref{sec:permutewitness} & 结论出处与文献年代 & \pageref{app:traceword}--\pageref{sec:antecedent}\\
+时延与流量的数列来源 & \pageref{sec:normal5}--\pageref{sec:day200} & 参考文献 & \pageref{sec:references}\\
 \bottomrule
 \end{tabularx}
 \end{tabblock}
