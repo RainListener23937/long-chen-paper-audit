@@ -1,6 +1,6 @@
 """核对 [1] 第 62–65、69–70 页的监测与迁移反例。
 
-运行 python3 chapter5.py 输出目录，在该目录写出 chapter5.csv。
+运行 python3 chapter5.py 输出目录，在该目录写出 chapter5.csv 和窗口减半.csv。
 标准库即可，使用率均为百分点。反例是检验公式的构造。
 """
 import csv
@@ -82,6 +82,53 @@ def monitor(out):
             assert values[2] > values[0] > values[1]
         print(label, *values)
 
+def stable_window(flowchart):
+    # 第 64 页（1）至（6）步和第 65 页图 5-2。下限 1 为本例额外设定。
+    cap, last, threshold = 8, 50, 10
+    window = []
+    for t in range(1, 1001):
+        value = 50
+        before = cap
+        sent = None
+        missed = flowchart and len(window) == cap
+        if missed:
+            # 图先获取新值、再判满，右支直接上报原窗口，当前值未入窗。
+            event = '推送旧均值，漏本次'
+            sent = F(sum(window), len(window))
+        else:
+            baseline = F(sum(window), len(window)) if window else last
+            diff = abs(value - baseline)
+            assert diff == 0 < threshold
+            window.append(value)
+            event = '入窗'
+            if not flowchart and len(window) == cap:
+                event = '入窗后推送均值'
+                sent = F(sum(window), len(window))
+        if sent is not None:
+            last = sent
+            window.clear()
+            cap = max(1, cap // 2)
+        yield t, before, event, cap, len(window), sent, missed
+
+def check_windows(out):
+    text = list(stable_window(False))
+    chart = list(stable_window(True))
+    for rows, changes, step, total in [(text, [8, 12, 14], 1, 989), (chart, [9, 14, 17], 2, 494)]:
+        assert [(t, cap) for t, old, _, cap, *_ in rows if old != cap] == list(zip(changes, [4, 2, 1]))
+        reports = [t for t, _, _, _, _, sent, _ in rows if sent is not None]
+        assert reports == changes + list(range(changes[-1] + step, 1001, step))
+        assert len(reports) == total
+        assert all(sent is None or (sent == 50 and used == 0) for _, _, _, _, used, sent, _ in rows)
+    assert not any(row[-1] for row in text)
+    assert all(missed == (sent is not None) for *_, sent, missed in chart)
+
+    # 仅保留前 21 次，已包括图中容量为 1 后的两个完整周期。
+    header = ['原容量', '事件', '新容量', '窗内个数', '推送值']
+    out.writerow(['采集序号', '测量值'] + [s+k for s in ('正文', '图5-2') for k in header])
+    for a, b in zip(text[:21], chart[:21]):
+        assert a[0] == b[0]
+        out.writerow([a[0], 50, *a[1:6], *b[1:6]])
+
 if __name__ == '__main__':
     with (Path(sys.argv[1])/'chapter5.csv').open('w', encoding='utf-8', newline='') as f:
         writer = csv.writer(f)
@@ -89,3 +136,5 @@ if __name__ == '__main__':
                          '权重_CPU', '权重_内存', '权重_磁盘', '综合A', '综合B', '系统熵'])
         swaps(writer)
         monitor(writer)
+    with (Path(sys.argv[1])/'窗口减半.csv').open('w', encoding='utf-8', newline='') as f:
+        check_windows(csv.writer(f, lineterminator='\n'))
