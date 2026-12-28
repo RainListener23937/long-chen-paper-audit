@@ -1,0 +1,70 @@
+\clearpage
+\subsection{博士论文成果清单第 3、6、7 项的公开元信息与对照核查}\label{app:pubs}
+
+\src{博士论文 [1] 第 89 页（PDF 第 103 页）攻读博士学位期间发表论文目录第 3、6、7 项；本仓文献 [9]（IEEE CSAE 2011）PDF 原件；Scientific.Net 官方元信息与首页预览（\href{https://doi.org/10.4028/www.scientific.net/AMR.971-973.1481}{AMR 971--973: 1481--1484}、\href{https://doi.org/10.4028/www.scientific.net/AMR.850-851.454}{AMR 850--851: 454--457}、\href{https://doi.org/10.4028/www.scientific.net/AMR.341-342.472}{AMR 341--342: 472--477}）；CESER 期刊主页（\href{http://www.ceser.in/ceserp/index.php/ijamas/article/view/958}{IJAMS 43(13): 232--238}）；Semantic Scholar 公开索引（Corpus ID 113931935）。文本重合与曲线复核脚本见“支持材料/跨文献补充复核/核验入口.py”。}
+
+博士论文第 89 页共列 9 篇期刊或会议论文，其中第 1、2、4、5、8、9 项已对应本仓文献 [3]、[5]、[2]、[4]、[8]、[6]；余下第 3、6、7 项尚未收入本仓“论文”目录。以下仅依据出版商公开页面、首页预览、公开学术索引与本仓已有 PDF 原件，逐项列出已可确证的事实及尚待全文补核的边界。
+
+\itemtitle{成果第 3 项（AMR 2014）与未入清单的 2011 年论文 [9] 存在未声明的跨年重复发表与作者更换}
+
+主报告“九篇论文与署名位置”一节曾注记，博士论文第 89 页第 3 项（\emph{Advanced Materials Research}，2014 年 6 月 25 日上线，第 971--973 卷第 1481--1484 页 [27]）与未列入该页的 2011 年论文 [9]（IEEE CSAE 2011，第 516--519 页）在年份、题名和署名上均不相同。调取 Scientific.Net 提供的 [27] 官方首页预览（第 1481 页全文）及页面全部 6 条 \texttt{citation\_reference} 书目并与本仓 [9] PDF 逐字比对，可直接确证两者系同一篇 4 页论文的跨年重复发表：
+
+\begin{tabblock}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\linewidth}{@{}lYY@{}}
+\toprule
+核查项 & 2011 年论文 [9]（IEEE CSAE） & 2014 年成果第 3 项 [27]（AMR）\\
+\midrule
+题名 & Improvement of Real-Time Process Monitor Technology on Linux Based on Mandatory Running Control & A New Real-Time Process Monitor Method Based on MRC\\
+页数与时间 & 4 页（516--519），2011 年 6 月 & 4 页（1481--1484），2014 年 6 月 25 日上线\\
+作者名单 & Wei Li, \textbf{Long Chen}, Hongjiang Ji, Tong Zhang & Kehe Wu, \textbf{Long Chen}, Yi Li\\
+博士论文第 89 页 & 未列入 & 列为攻读博士学位期间第 3 项成果\\
+参考文献总数与最晚年份 & 6 条，最晚 2009 年 & 6 条，与 [9] \textbf{全部 6 条逐一对应}，最晚 2009 年，未引用 [9]\\
+\bottomrule
+\end{tabularx}
+\end{tabblock}
+
+\begin{enumerate}
+\item \textbf{首页正文超半数词元与 2011 年论文 [9] 逐字重合，连同语法病句一并保留。}以保留连字符的英文分词统计，[27] 第 1481 页正文（Introduction 与 MRC Technology 两节，不含摘要）共 448 词，其中 249 词（占比 55.6\%）落在 22 段长度不小于 6 词的连续逐字重合片段内，4-gram 唯一短语包含率达 44.4\%（192/432），均出自 [9] 第 I 节至第 III.A 节。最长单段逐字重合 29 词，且原文第 (3) 条的非地道语法结构与错词被几乎原封不动沿用（仅将句首 \texttt{They can} 改为 \texttt{And then}，连续 45 词中 43 词逐字相同）：“\emph{The process-monitoring program, which is not secure itself, working in user mode so that the hackers can easily invade the system to find these processes monitoring program disk image. [They can / And then] delete or even replace the program, which will bring immeasurable loss to the system.}”第 (2) 条则整句 21 词逐字一致：“\emph{The traditional process-monitoring methods and tools can't get the information we need from the process data structure in operating system kernel.}”
+\item \textbf{全部 6 条参考文献与 [9] 100\% 一致，保留相同拼写错误、错位引用与删改痕迹。}2014 年 [27] 的 6 条参考文献恰为 2011 年 [9] 的 6 条文献按 $[2,3,1,4,5,6]$ 机械重排所得，无一新增 2010--2014 年文献，也未提及或引用 2011 年的 [9]。其中 [9] 原有的两处人名错拼与特异译名均被原样带入 [27]：哲凤屏误拼作 \texttt{Ze Fengping}（[27] 变为 \texttt{Fengping Z.}）且出版社写为 \texttt{Xi'an Electronic and Science University}；沈昌祥误拼作 \texttt{Shen Cangxiang}（[27] 变为 \texttt{Cangxiang S.}）；《Linux 内核源代码情景分析》译作 \texttt{Linux kernel source code Scenario Analysis}；《非法进程监控的设计》译作 \texttt{The design of monitoring illegal process}。此外，[27] 将 [9] 中五条中文文献的全部作者姓与名颠倒（如 \texttt{Tang Ziying} $\to$ \texttt{Ziying T.}、\texttt{Guo Yongji} $\to$ \texttt{Yongji G.}、\texttt{Mao Decao} $\to$ \texttt{Decao M}），并为两部专著添上原著不存在的期刊卷页格式（\texttt{7, 213-215} 与 \texttt{6, 143-146}）。更直接的机械改写证据见引用锚点：[27] 在题名、摘要和引言中删除了 [9] 关于“电力信息系统”的限定，却在引言末句泛化后的表述（\emph{ensure the applications and systems are operating normally and stably[3]}）末尾继续保留了原 [9] 的电力专著《电力系统可靠性分析》（郭永基，2003，现排 [3]）；同时将 [9] 原有的两处错引照搬至新序号——将 2009 年 MRC 论文（现排 [2]）继续标在“传统进程监控缺点”句末，将 2004 年任务强制访问控制论文（仍排 [4]）继续标在 \texttt{Mandatory Running Control (MRC)[4]} 处。
+\item \textbf{四人署名中三人被更换，仅陈龙一人不变。}[9] 的四位作者为 Wei Li、Long Chen、Hongjiang Ji、Tong Zhang；[27] 删除了除陈龙外的其余三位共同作者，改署导师 Kehe Wu（第一）、Long Chen（第二）、Yi Li（第三）。另查公开索引，陈龙 2011 年还曾与 [9] 同一批合作者发表另一篇 AMR 论文 [28]（Wu Kehe、Ji Hongjiang、Chen Long、Zhang Tong，2011 年 9 月 27 日上线），亦未列入博士论文第 89 页；唯有 2014 年改写换署后的 [27] 被计入攻读博士学位期间第 3 项成果。
+\end{enumerate}
+
+\textbf{证据边界：}Scientific.Net 仅公开 [27] 第 1481 页预览及全部 6 条参考文献，第 1482--1484 页（数据结构、模块图与实现）受付费墙限制未获取，正文后三页与 [9] 第 517--519 页的逐图逐段比对须待取得全文 PDF 后补核。
+
+\itemtitle{成果第 7 项（IJAMS 2013）与 17 天后刊出的 AMR 850--851 论文共享逐句同源摘要且第三作者互换}
+
+博士论文第 89 页第 7 项 [29] 刊于 \emph{International Journal of Applied Mathematics \& Statistics}（2013 年 11 月 26 日，第 43 卷第 13 期第 232--238 页，7 页），署名为 \textbf{Shichao Ye, Kehe Wu, Long Chen}。跨库检索发现，仅 \textbf{17 天后}（2013 年 12 月 13 日上线），同组第一、第二作者在 \emph{Advanced Materials Research} 第 850--851 卷第 454--457 页（4 页）另发表了论文 [30]（题名 \emph{A Method for Information Security Risk Aassessment Based on Fuzzy Operator}，原文题名即存在拼写错误 \texttt{Aassessment}），署名变为 \textbf{ShiChao Ye, KeHe Wu, YuGuang Niu}（未署陈龙，且首页将 \texttt{link.shichao@gmail.com} 标在 KeHe Wu 名下）。将 CESER 官网公开的 [29] 摘要与 Scientific.Net 首页预览公开的 [30] 摘要逐句对齐，全部六个分句按原顺序一一对应，且 [30] 带有鲜明的中文直译机器翻译痕迹，表明两文摘要译自同一份中文底稿：
+
+\begin{tabblock}
+\renewcommand{\arraystretch}{1.04}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}rYY@{}}
+\toprule
+句序 & 成果第 7 项 [29]（IJAMS，2013-11-26，Ye, Wu, \textbf{Chen}） & 姐妹文 [30]（AMR，2013-12-13，Ye, Wu, \textbf{Niu}）\\
+\midrule
+1 & accurate and quantitative assessment on the security risk of information system ... combines the advantages of OWA operator and DHGF algorithm based on grey system theory & accurate quantitative assessment of problems in the OWA operator and based on gray theory DHGF algorithm is proposed based on combining advantages of both\\
+2 & By the \textbf{deep mining} on priori sample value of information security risk assessment indexes, the objective \textbf{attribute weight} is obtained with OWA operator. & based on an a priori sample value index \textbf{depth of excavation}, the use of the basic methods of OWA operator, objective indicators derived \textbf{property rights},\\
+3 & The \textbf{fusion on assessed value} is achieved using grey system theory. & and the use of gray theory for \textbf{assessing the value of integration}.\\
+4 & guarantees the objectivity of assessment result, while reducing the dependency on the \textbf{integrity of the assessed value}. & ensure the objectivity of the evaluation results, while reducing dependence on the \textbf{assessed value of integrity},\\
+5 & strict requirements on the indexes in conventional information risk assessment approaches are lifted, thereby resolving the problem of objective quantification. & solve the traditional information security risk assessment methodology for index data have special requirements, it is difficult strictly objective and quantitative problems.\\
+6 & The example of information risk assessment demonstrates the effectiveness and objectivity of this method. & Assessment examples show the effectiveness of the method and objectivity.\\
+\bottomrule
+\end{tabularx}
+\figtext{第 2 句中，“深度挖掘”与“属性权重”在 [29] 中译作 \texttt{deep mining} 与 \texttt{attribute weight}，而在 [30] 中被逐字机翻为 \texttt{depth of excavation}（挖掘深度）与 \texttt{property rights}（财产权）；第 3、4 句中“评价值融合”“评价值完整性”在 [30] 中直译为 \texttt{value of integration} 与 \texttt{assessed value of integrity}。}
+\end{tabblock}
+
+此外，核查 Scientific.Net 公开的 [30] 全部 7 条参考文献，7 条均为单纯的 OWA 算子文献（Yager 1988、Torra 1997、Filev \& Yager 1998 等），\textbf{既无任何灰色系统理论或 DHGF 文献}（尽管其摘要与引言明确引入邓聚龙灰色理论及 DHGF 算法），也\textbf{未引用 17 天前刊出的 [29]}。作为同期署名与发表模式参考，叶世超与吴克河在 2013--2014 年间还另有一对高度相近的 OWA+贝叶斯网络英文论文（\href{https://doi.org/10.4028/www.scientific.net/AMM.411-414.72}{AMM 411--414: 72--75}，2013 年 9 月 3 日上线，署 Wu, Ye, Niu；\href{https://doi.org/10.12785/amis/080245}{AMIS 8(2): 833--838}，署 Wu, Ye，未署 Niu）。
+
+\textbf{证据边界：}CESER 官网的 [29] PDF 下载入口需要订阅登录，Scientific.Net 亦仅公开 [30] 第 454 页预览与参考文献，因此目前可确证的是两文相隔 17 天、第三作者在 Long Chen 与 YuGuang Niu 间互换、摘要六句逐一同源以及 [30] 书目缺失灰色系统与 [29] 引文；两文正文推导与算例数据的重合程度仍待取得两份全文 PDF 后核定。
+
+\itemtitle{成果第 6 项（CMNT 2014）的公开元信息、插图核查及待补取项}
+
+博士论文第 89 页第 6 项 [31] 刊于 \emph{Computer Modelling \& New Technologies}（2014 年，第 18 卷第 9 期第 358--364 页，7 页）。该刊 2014 年未注册 DOI，Crossref 与 OpenAlex 均未收录，原刊站点（\texttt{cmnt.lv}）无法连接，Wayback Machine 接口亦返回 503 或超时，全文 PDF 暂无法从公开渠道获取。但 Semantic Scholar（Corpus ID 113931935）公开保存了该文完整摘要、23 条参考文献中的 16 条链接条目，以及从原刊 PDF 第 2、4、5、6 页提取的全部 5 幅插图。据此可核定以下四点客观事实：
+
+\begin{enumerate}
+\item \textbf{刊出页眉与作者次序核实。}Semantic Scholar 网页解析错误地将作者切分重复为 5 人（将 \texttt{Li Yi} 排在首位并重复列出 \texttt{Yi Li}）；但从该页提取的原刊 PDF 第 4 页图 2 顶部自带完整印刷页眉：“\texttt{COMPUTER MODELLING \& NEW TECHNOLOGIES 2014 18(9) 358-364}”与“\texttt{Wu Kehe, Li Yi, Chen Long, Chen Fei}”。这确证实际刊出作者共 4 人、陈龙居第三，与博士论文第 89 页位次一致（仅第 89 页将首作者写作名先姓后 \texttt{Kehe Wu}，后三位写作姓先名后 \texttt{Li Yi, Chen Long, Chen Fei}）。
+\item \textbf{跨库排重未发现重复发表。}在 OpenAlex、Crossref、Semantic Scholar 及吴克河百度学术主页（2012--2026 年条目）中，未检出与 [31] 题名或主题重复的中英文姐妹论文或专利。
+\item \textbf{全篇 5 幅插图中无工控实测结果图，唯一量化图（图 3）为 Bonomi 等（2006）[32] 的封闭理论公式绘图。}全篇 7 页（第 358--364 页，末页为 23 条参考文献）共提取 5 幅图：图 1、2、4、5 均为原理框图或流程图，其中图 1（\emph{Fundamental of deep packet inspection}）绘制的是通用互联网负载均衡架构（\texttt{Load Balancer} 连接 \texttt{Web Server}、\texttt{Mobile Applications Server}、\texttt{Application Server} 等），并未出现工业控制协议或现场设备节点；全篇唯一含坐标与曲线的图 3（第 4 页，横轴每元素空间 8--24 bit，纵轴误判率 0--0.8）经逐点像素读数与解析比对，全部 11 组离散数据点并非来自工业控制流量或特征库实验，而是直接绘制 Bonomi 等（2006）[32]（亦即该文所引文献）的封闭理论公式：对 $r=5,6,\dots,15$ 位指纹配 2 bit 计数器、$d=4$ 子表、8 槽桶均载 6 项的 d-Left 计数布隆过滤器，取 $s=\frac{4}{3}(r+2)\in[9.33,22.67]$ bit 与 $f_{\mathrm{dlCBF}}=24\cdot 2^{-r}$（从 $0.75$ 降至 $0.00073$）；对照 4 bit 计数器的标准计数布隆过滤器取 $f_{\mathrm{CBF}}=0.6185^{s/4}$（从 $0.3259$ 降至 $0.0657$），11 点像素偏差上限分别为 0.0064（红线）与 0.0029（蓝线，约 1--3 像素）。
+\item \textbf{证据边界：}由于未获取 CMNT 2014 年第 18 卷第 9 期第 358--364 页完整 PDF，正文文字表述、公式推导与是否存在未提取表格，仍须待获取归档原件后补核。
+\end{enumerate}

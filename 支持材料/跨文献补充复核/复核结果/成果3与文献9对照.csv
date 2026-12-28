@@ -1,0 +1,32 @@
+category,key,value,note
+summary,authors_2011_vs_2014,"Wei Li, Long Chen, Hongjiang Ji, Tong Zhang -> Kehe Wu, Long Chen, Yi Li",3 of 4 co-authors replaced; only Long Chen shared; 2011 [9] omitted from thesis p.89
+summary,page1_verbatim_overlap,249/448 words (55.6%) in 22 spans >=6w; max=29w; 4-gram=192/432 (44.4%),Directly compared against repo 文献9 PDF Sec. I-III.A
+summary,references_overlap,"6/6 (100%), max_year=2009, 0 citation of 2011 [9]","Exact permutation [2,3,1,4,5,6] of [9] refs; typos and mis-citations preserved"
+ref_map,AMR[1] <-> [9][2] (2001),"Ziying T., Fengping Z., Xiandan T., Computer operating system, Xi'an Electronic and Science University, 7, 213-215. (2001).","Preserves typo Ze Fengping->Fengping Z. & Xi'an Electronic and Science University; inverts given/family names; adds textbook issue/pages 7, 213-215"
+ref_map,AMR[2] <-> [9][3] (2009),"Liu Jizhen, Wu Kehe, Zhang Tong, Ma Gang, The Design and Implementation of Security Defense Technology Based on Mandatory Running Control, IAS 2009.",Same 2009 MRC conference paper; still mis-cited on drawbacks sentence instead of MRC definition
+ref_map,AMR[3] <-> [9][1] (2003),"Yongji G., The Analysis of Power System Reliability, Beijing, 6, 143-146. (2003).","Power-system textbook retained after stripping 'electric power' from prose; inverts name; adds 6, 143-146"
+ref_map,AMR[4] <-> [9][4] (2004),"Fang X., Cangxiang S., Task-based Mandatory Access Control Model, Application Research of Computers, 8, 312-315. (2004).",Preserves typo Shen Cangxiang->Cangxiang S. and mis-citation right after MRC[4]; inverts names
+ref_map,AMR[5] <-> [9][5] (2007),"Daqiang G, Qun G, The design of monitoring illegal process, Modern computer, 78-80. (2007).",Same idiosyncratic title 'The design of monitoring illegal process'; inverts names
+ref_map,AMR[6] <-> [9][6] (2001),"Decao M, Ximing H, Linux kernel source code Scenario Analysis, Beijing, 224-226. (2001).",Same idiosyncratic title 'Linux kernel source code Scenario Analysis'; inverts names
+verbatim_span,span_01_pos0_len7,by studying the process-monitoring methods and tools,Exact contiguous match in [9] Sec. I-III.A
+verbatim_span,span_02_pos8_len18,linux we have found that the traditional process-monitoring techniques are based on the call to api interface functions,Exact contiguous match in [9] Sec. I-III.A
+verbatim_span,span_03_pos27_len7,provided by operating system or system call,Exact contiguous match in [9] Sec. I-III.A
+verbatim_span,span_04_pos41_len11,are used to view the state of the process in linux,Exact contiguous match in [9] Sec. I-III.A
+verbatim_span,span_05_pos54_len10,information we get is the results of the interface functions,Exact contiguous match in [9] Sec. I-III.A
+verbatim_span,span_06_pos65_len6,we can't get the information we,Exact contiguous match in [9] Sec. I-III.A
+verbatim_span,span_07_pos75_len15,it brings a lot of inconvenience to our future monitoring and maintenance the traditional process-monitoring,Exact contiguous match in [9] Sec. I-III.A
+verbatim_span,span_08_pos115_len21,the traditional process-monitoring methods and tools can't get the information we need from the process data structure in operating system kernel,Exact contiguous match in [9] Sec. I-III.A
+verbatim_span,span_09_pos137_len29,the process-monitoring program which is not secure itself working in user mode so that the hackers can easily invade the system to find these processes monitoring program disk image,Exact contiguous match in [9] Sec. I-III.A
+verbatim_span,span_10_pos168_len14,delete or even replace the program which will bring immeasurable loss to the system,Exact contiguous match in [9] Sec. I-III.A
+verbatim_span,span_11_pos194_len11,mandatory running control mrc to improve the reliability and security of,Exact contiguous match in [9] Sec. I-III.A
+verbatim_span,span_12_pos206_len10,software from the system kernel level so as to ensure,Exact contiguous match in [9] Sec. I-III.A
+verbatim_span,span_13_pos225_len6,the mandatory running control mrc technology,Exact contiguous match in [9] Sec. I-III.A
+verbatim_span,span_14_pos236_len6,run a long time without interruption,Exact contiguous match in [9] Sec. I-III.A
+verbatim_span,span_15_pos263_len6,to prevent malicious or unauthorized users,Exact contiguous match in [9] Sec. I-III.A
+verbatim_span,span_16_pos294_len9,it is mainly reflected in the following two aspects,Exact contiguous match in [9] Sec. I-III.A
+verbatim_span,span_17_pos321_len12,process list as a basis for judging the legitimacy of the process,Exact contiguous match in [9] Sec. I-III.A
+verbatim_span,span_18_pos334_len9,the system can run in a more safe environment,Exact contiguous match in [9] Sec. I-III.A
+verbatim_span,span_19_pos370_len8,process list as a basis for judging the,Exact contiguous match in [9] Sec. I-III.A
+verbatim_span,span_20_pos381_len9,on the base of the system security process list,Exact contiguous match in [9] Sec. I-III.A
+verbatim_span,span_21_pos390_len14,the standard of judgment and the treatment strategy are drawn up by the user,Exact contiguous match in [9] Sec. I-III.A
+verbatim_span,span_22_pos437_len11,thus it can ensure the system reliability of critical business processes,Exact contiguous match in [9] Sec. I-III.A

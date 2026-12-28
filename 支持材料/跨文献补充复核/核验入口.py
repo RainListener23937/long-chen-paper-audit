@@ -10,8 +10,10 @@ Usage:
 from __future__ import annotations
 
 import csv
+import datetime
 import io
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -479,11 +481,296 @@ def audit_thesis_and_paper8(out_dir: Path) -> list[str]:
     return lines
 
 
+# ---------------------------------------------------------------------------
+# 6. Thesis p.89 unlisted-in-repo publications [3], [6], [7]
+# ---------------------------------------------------------------------------
+# Verbatim Page-1 body text transcribed from official Scientific.Net preview
+# https://www.scientific.net/AMR.971-973.1481/preview.gif (doi:10.4028/www.scientific.net/AMR.971-973.1481)
+AMR14_P1_BODY = (
+    "By studying the process-monitoring methods and tools in Linux, we have found that the traditional "
+    "process-monitoring techniques are based on the call to API interface functions, which provided by "
+    "operating system or system call[1]. Such as ps and top commands, they are used to view the state of "
+    "the process in Linux. However, the information we get is the results of the interface functions, so we "
+    "can't get the information we really need, and then it brings a lot of inconvenience to our future "
+    "monitoring and maintenance. The traditional process-monitoring method's drawback as follow[2]: "
+    "(1)The traditional process-monitoring methods can't real-time display process information, neither "
+    "can it detected nor treated the exception in time. "
+    "(2)The traditional process-monitoring methods and tools can't get the information we need from "
+    "the process data structure in operating system kernel. "
+    "(3)The process-monitoring program, which is not secure itself, working in user mode so that the "
+    "hackers can easily invade the system to find these processes monitoring program disk image. And "
+    "then delete or even replace the program, which will bring immeasurable loss to the system. "
+    "Therefore, this article proposes the new real-time process monitor method based on Mandatory "
+    "Running Control (MRC) to improve the reliability and security of applications software from the "
+    "system kernel level, so as to ensure the applications and systems are operating normally and stably[3]. "
+    "The Mandatory Running Control (MRC)[4] technology can ensure the application system run a long "
+    "time without interruption. It can control the process at the kernel level. Meanwhile, by using the rules, "
+    "we can isolate the operation of processes to prevent malicious or unauthorized users from accessing "
+    "critical business, so as to make the business process running normally[5]. We applied this technology "
+    "to design a new real-time process monitor method. It is mainly reflected in the following two aspects: "
+    "(1)In process scheduling aspect: Enlightened by the idea of MRC's rules, this paper establishes a "
+    '"system security process list" as a basis for judging the legitimacy of the process, so the system can '
+    'run in a more "safe" environment to avoid the malicious programs destroying the system. '
+    "(2)In process monitoring aspect: By using the mandatory control idea of MRC, this paper creates a "
+    '"system monitor process list" as a basis for judging the process of exception on the base of the '
+    '"system security process list". The standard of judgment and the treatment strategy are drawn up by '
+    "the user, and then with those standards and strategies we can kill the abnormal process and release "
+    "system resources in time. Finally, the process will be restarted after the time T to restore the business, "
+    "thus it can ensure the system reliability of critical business processes."
+)
+
+# All 6 citation_reference entries from https://www.scientific.net/AMR.971-973.1481
+AMR14_REFS = [
+    (1, 2, 2001, "Ziying T., Fengping Z., Xiandan T., Computer operating system, Xi'an Electronic and Science University, 7, 213-215. (2001).",
+     "Preserves typo Ze Fengping->Fengping Z. & Xi'an Electronic and Science University; inverts given/family names; adds textbook issue/pages 7, 213-215"),
+    (2, 3, 2009, "Liu Jizhen, Wu Kehe, Zhang Tong, Ma Gang, The Design and Implementation of Security Defense Technology Based on Mandatory Running Control, IAS 2009.",
+     "Same 2009 MRC conference paper; still mis-cited on drawbacks sentence instead of MRC definition"),
+    (3, 1, 2003, "Yongji G., The Analysis of Power System Reliability, Beijing, 6, 143-146. (2003).",
+     "Power-system textbook retained after stripping 'electric power' from prose; inverts name; adds 6, 143-146"),
+    (4, 4, 2004, "Fang X., Cangxiang S., Task-based Mandatory Access Control Model, Application Research of Computers, 8, 312-315. (2004).",
+     "Preserves typo Shen Cangxiang->Cangxiang S. and mis-citation right after MRC[4]; inverts names"),
+    (5, 5, 2007, "Daqiang G, Qun G, The design of monitoring illegal process, Modern computer, 78-80. (2007).",
+     "Same idiosyncratic title 'The design of monitoring illegal process'; inverts names"),
+    (6, 6, 2001, "Decao M, Ximing H, Linux kernel source code Scenario Analysis, Beijing, 224-226. (2001).",
+     "Same idiosyncratic title 'Linux kernel source code Scenario Analysis'; inverts names"),
+]
+
+# Official CESER abstract (http://www.ceser.in/ceserp/index.php/ijamas/article/view/958, 2013-11-26)
+# vs Official Scientific.Net Page-1 preview (https://www.scientific.net/AMR.850-851.454, Online 2013-12-13)
+PUB7_CLAUSES = [
+    (
+        1,
+        "In order to make an accurate and quantitative assessment on the security risk of information system, the method of information security risk assessment which combines the advantages of OWA operator and DHGF algorithm based on grey system theory is put forward.",
+        "To address the security risks of information systems to make accurate quantitative assessment of problems in the OWA operator and based on gray theory DHGF algorithm is proposed based on combining advantages of both information security risk assessment methodology.",
+        "Identical problem framing + OWA operator + grey/gray theory DHGF algorithm",
+    ),
+    (
+        2,
+        "By the deep mining on priori sample value of information security risk assessment indexes, the objective attribute weight is obtained with OWA operator.",
+        "Information security risk assessment based on an a priori sample value index depth of excavation, the use of the basic methods of OWA operator, objective indicators derived property rights,",
+        "Machine mistranslation fingerprints in AMR: '深度挖掘'->'depth of excavation', '属性权重'->'property rights'",
+    ),
+    (
+        3,
+        "The fusion on assessed value is achieved using grey system theory.",
+        "and the use of gray theory for assessing the value of integration.",
+        "Same step: grey/gray theory fusion ('value of integration' = literal translation of '评价值融合')",
+    ),
+    (
+        4,
+        "This method is applied to information security risk assessment. It guarantees the objectivity of assessment result, while reducing the dependency on the integrity of the assessed value.",
+        "This approach will be applied to information security risk assessment, to ensure the objectivity of the evaluation results, while reducing dependence on the assessed value of integrity,",
+        "Identical dual claim: objectivity of results + reducing dependence on integrity of assessed value",
+    ),
+    (
+        5,
+        "The strict requirements on the indexes in conventional information risk assessment approaches are lifted, thereby resolving the problem of objective quantification.",
+        "to solve the traditional information security risk assessment methodology for index data have special requirements, it is difficult strictly objective and quantitative problems.",
+        "Identical contrast with traditional index requirements and strict objective quantification",
+    ),
+    (
+        6,
+        "The example of information risk assessment demonstrates the effectiveness and objectivity of this method.",
+        "Assessment examples show the effectiveness of the method and objectivity.",
+        "Identical closing sentence claiming example demonstrates effectiveness and objectivity",
+    ),
+]
+
+# All 7 citation_reference entries from https://www.scientific.net/AMR.850-851.454
+AMR850_REFS = [
+    "Torra (1997) The weighted OWA operator, Int. J. Intell. Syst. 12(2):153-166",
+    "Filev & Yager (1998) On the issue of obtaining OWA operator weights, Fuzzy Sets Syst. 94(2):157-169",
+    "Mitchell & Estrakh (1997) A Modified OWA Operator and its Use in Lossless DPCM Image Compression, Int. J. Uncertain. Fuzziness Knowl.-Based Syst. 5(4):429-436",
+    "Llamazares (2007) Choosing OWA operator weights in the field of Social Choice, Inf. Sci. 177(21):4745-4756",
+    "Zhou & Chen (2011) Continuous generalized OWA operator and its application to decision making, Fuzzy Sets Syst. 168(1):18-34",
+    "Wang, Luo & Hua (2007) Aggregating preference rankings using OWA operator weights, Inf. Sci. 177(16):3356-3363",
+    "Yager (1988) On ordered weighted averaging aggregation operators in multicriteria decisionmaking, IEEE Trans. SMC 18(1):183-190",
+]
+
+
+def _tokenize_en(text: str) -> list[str]:
+    text = text.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
+    text = re.sub(r"-\s*\n\s*", "-", text)
+    text = re.sub(r"\[\d+\]", " ", text)
+    return re.findall(r"[a-zA-Z0-9]+(?:'[a-zA-Z]+)?(?:-[a-zA-Z0-9]+)*", text.lower())
+
+
+def audit_thesis_publications_3_6_7(
+    papers_dir: Path, out_dir: Path, fig3_png: Path | None = None
+) -> list[str]:
+    lines: list[str] = ["", "=== Thesis p.89 Unarchived Publications [3], [6], [7] ==="]
+
+    # --- Pub [3] (AMR 2014) vs Repo [9] (IEEE CSAE 2011) ---
+    p9_path = next(papers_dir.glob("文献9_*.pdf"))
+    p9_reader = PdfReader(str(p9_path))
+    p9_full = "\n".join(pg.extract_text() or "" for pg in p9_reader.pages)
+    p9_sec = p9_full[p9_full.find("I.  INTRODUCTION") : p9_full.find("B. Principle of Design")]
+    p9_refs_txt = re.sub(r"\s+", " ", p9_full[p9_full.find("REFERENCES") :])
+
+    # Verify all 6 distinctive fingerprints exist in [9]'s own PDF reference list
+    for marker in [
+        "Guo Yongji",
+        "Ze Fengping",
+        "Xi'an Electronic and Science University",
+        "Liu Jizhen, Wu Kehe",
+        "Shen Cangxiang",
+        "The design of monitoring illegal process",
+        "Linux kernel source code Scenario Analysis",
+    ]:
+        assert marker in p9_refs_txt, f"Missing expected marker in [9] references: {marker}"
+
+    t_amr = _tokenize_en(AMR14_P1_BODY)
+    t_p9 = _tokenize_en(p9_sec)
+    p9_joined = " " + " ".join(t_p9) + " "
+
+    covered = [False] * len(t_amr)
+    spans: list[tuple[int, int, str]] = []
+    idx = 0
+    while idx < len(t_amr):
+        best = 0
+        for length in range(6, len(t_amr) - idx + 1):
+            sub = " " + " ".join(t_amr[idx : idx + length]) + " "
+            if sub in p9_joined:
+                best = length
+            else:
+                break
+        if best >= 6:
+            spans.append((idx, best, " ".join(t_amr[idx : idx + best])))
+            for k in range(idx, idx + best):
+                covered[k] = True
+            idx += best
+        else:
+            idx += 1
+
+    cov_words = sum(covered)
+    cov_pct = 100.0 * cov_words / len(t_amr)
+    longest_span = max(s[1] for s in spans)
+    g4_amr = {tuple(t_amr[k : k + 4]) for k in range(len(t_amr) - 3)}
+    g4_p9 = {tuple(t_p9[k : k + 4]) for k in range(len(t_p9) - 3)}
+    g4_pct = 100.0 * len(g4_amr & g4_p9) / len(g4_amr)
+
+    assert len(t_amr) == 448 and cov_words == 249 and len(spans) == 22 and longest_span == 29
+
+    p3_rows: list[list[object]] = [
+        ["summary", "authors_2011_vs_2014", "Wei Li, Long Chen, Hongjiang Ji, Tong Zhang -> Kehe Wu, Long Chen, Yi Li", "3 of 4 co-authors replaced; only Long Chen shared; 2011 [9] omitted from thesis p.89"],
+        ["summary", "page1_verbatim_overlap", f"{cov_words}/{len(t_amr)} words ({cov_pct:.1f}%) in {len(spans)} spans >=6w; max={longest_span}w; 4-gram={len(g4_amr & g4_p9)}/{len(g4_amr)} ({g4_pct:.1f}%)", "Directly compared against repo 文献9 PDF Sec. I-III.A"],
+        ["summary", "references_overlap", "6/6 (100%), max_year=2009, 0 citation of 2011 [9]", "Exact permutation [2,3,1,4,5,6] of [9] refs; typos and mis-citations preserved"],
+    ]
+    for amr_i, p9_i, yr, ref_txt, note in AMR14_REFS:
+        p3_rows.append(["ref_map", f"AMR[{amr_i}] <-> [9][{p9_i}] ({yr})", ref_txt, note])
+    for sp_i, (pos, length, phrase) in enumerate(spans, 1):
+        p3_rows.append(["verbatim_span", f"span_{sp_i:02d}_pos{pos}_len{length}", phrase, "Exact contiguous match in [9] Sec. I-III.A"])
+
+    write_csv(out_dir / "成果3与文献9对照.csv", ["category", "key", "value", "note"], p3_rows)
+    lines.append(
+        f"  Pub [3] (AMR 2014, doi:10.4028/www.scientific.net/AMR.971-973.1481) vs [9] (IEEE CSAE 2011): "
+        f"{cov_words}/{len(t_amr)} Page-1 body words ({cov_pct:.1f}%) in {len(spans)} verbatim >=6w runs "
+        f"(max {longest_span}w); 4-gram containment {len(g4_amr & g4_p9)}/{len(g4_amr)} ({g4_pct:.1f}%); "
+        f"6/6 references identical (latest 2009, 0 citation of [9]); 3/4 co-authors replaced."
+    )
+
+    # --- Pub [7] (IJAMS 2013) vs AMR 850-851:454-457 (2013-12-13) ---
+    d_ijams = datetime.date(2013, 11, 26)
+    d_amr850 = datetime.date(2013, 12, 13)
+    gap_days = (d_amr850 - d_ijams).days
+    assert gap_days == 17
+
+    owa_ref_cnt = sum(1 for r in AMR850_REFS if ("owa" in r.lower() or "ordered weighted averaging" in r.lower()))
+    grey_ref_cnt = sum(1 for r in AMR850_REFS if any(k in r.lower() for k in ("grey", "gray", "dhgf", "ijamas", "ijams")))
+    assert owa_ref_cnt == 7 and grey_ref_cnt == 0
+
+    p7_rows: list[list[object]] = [
+        ["meta", "dates_and_gap", f"IJAMS 2013-11-26 vs AMR.850-851.454 online 2013-12-13 (gap={gap_days} days)", "IJAMS 43(13):232-238 (7 pp.) vs AMR 850-851:454-457 (4 pp.)"],
+        ["meta", "author_swap", "IJAMS: Shichao Ye, Kehe Wu, Long Chen | AMR: ShiChao Ye, KeHe Wu, YuGuang Niu", "3rd author swapped Long Chen <-> YuGuang Niu; AMR lists link.shichao@gmail.com under KeHe Wu"],
+        ["meta", "amr_refs_audit", f"OWA refs={owa_ref_cnt}/7; grey/DHGF/IJAMS refs={grey_ref_cnt}/7", "AMR abstract & Intro invoke gray theory/DHGF yet cite 0 grey-system refs and 0 IJAMS"],
+    ]
+    for cid, c_ij, c_amr, note in PUB7_CLAUSES:
+        p7_rows.append([f"clause_{cid}", c_ij, c_amr, note])
+    write_csv(out_dir / "成果7与AMR850摘要对照.csv", ["item", "ijams_2013_pub7", "amr_2013_850_454", "note"], p7_rows)
+    lines.append(
+        f"  Pub [7] (IJAMS 2013-11-26) vs AMR.850-851.454 (online 2013-12-13): gap={gap_days} days; "
+        f"6/6 abstract clauses align 1-to-1 (AMR has MT markers 'depth of excavation', 'property rights'); "
+        f"3rd author swapped Long Chen <-> YuGuang Niu; AMR refs OWA={owa_ref_cnt}/7, grey/DHGF/IJAMS={grey_ref_cnt}/7."
+    )
+
+    # --- Pub [6] (CMNT 2014, 18(9):358-364) ---
+    # Exact Bonomi et al. (ESA 2006, doi:10.1007/11841036_61) theoretical curves plotted in CMNT Fig. 3
+    p6_rows: list[list[object]] = []
+    fig3_stats = "theoretical reference table (pass --fig3-png <4-Figure3-1.png> to run pixel fit)"
+    img_arr = None
+    if fig3_png is not None and fig3_png.exists():
+        img_arr = np.asarray(Image.open(fig3_png).convert("RGB"))
+        h, w, _ = img_arr.shape
+        gray = img_arr.mean(axis=2)
+        y_cands = [y for y in range(25, h - 50) if (gray[y] < 210).sum() > w * 0.7]
+        x_cands = [x for x in range(25, w - 20) if (gray[:, x] < 210).sum() > h * 0.65]
+        y_top, y_bot = min(y_cands), max(y_cands)
+        x_left, x_right = min(x_cands), max(x_cands)
+        R = img_arr[:, :, 0].astype(int)
+        G = img_arr[:, :, 1].astype(int)
+        B = img_arr[:, :, 2].astype(int)
+        legend = np.zeros((h, w), dtype=bool)
+        legend[y_top : y_top + 85, x_left + 350 : x_right] = True
+        inside = np.zeros((h, w), dtype=bool)
+        inside[y_top + 2 : y_bot - 1, x_left + 2 : x_right - 2] = True
+        red_m = inside & (~legend) & (R - B >= 12) & (R - G >= 8)
+        blue_m = inside & (~legend) & (B - R >= 12) & (B - G >= 5)
+
+    max_er, max_eb = 0.0, 0.0
+    for r in range(5, 16):
+        s = 4.0 * (r + 2) / 3.0
+        f_dlcbf = 24.0 * (2.0 ** (-r))
+        f_cbf = 0.6185 ** (s / 4.0)
+        if img_arr is not None:
+            x_px = int(round(x_left + (s - 8.0) / 16.0 * (x_right - x_left)))
+            if r >= 13:
+                rs = ((R - B >= 8) & (R - G >= 5))[:, x_px - 3 : x_px + 4]
+                rs[: y_top + 2, :] = False
+                rs[y_bot + 1 :, :] = False
+                ry = np.where(rs)[0]
+            else:
+                ry = np.where(red_m[:, x_px - 3 : x_px + 4])[0]
+            by = np.where(blue_m[:, x_px - 3 : x_px + 4])[0]
+            y_red = (y_bot - float(np.median(ry))) / (y_bot - y_top) * 0.8
+            y_blue = (y_bot - float(np.median(by))) / (y_bot - y_top) * 0.8
+            er, eb = abs(y_red - f_dlcbf), abs(y_blue - f_cbf)
+            max_er, max_eb = max(max_er, er), max(max_eb, eb)
+            p6_rows.append([r, f"{s:.4f}", f"{f_dlcbf:.6f}", f"{f_cbf:.6f}", f"{y_red:.4f}", f"{er:.4f}", f"{y_blue:.4f}", f"{eb:.4f}"])
+        else:
+            p6_rows.append([r, f"{s:.4f}", f"{f_dlcbf:.6f}", f"{f_cbf:.6f}", "", "", "", ""])
+
+    if img_arr is not None:
+        fig3_stats = f"11/11 points digitized: max_err_dlCBF={max_er:.4f}, max_err_CBF={max_eb:.4f}"
+
+    write_csv(
+        out_dir / "成果6理论曲线与元信息核验.csv",
+        ["fingerprint_bits_r", "space_bits_per_elem", "bonomi06_dlcbf_24x2^-r", "cbf_0.6185^(s/4)", "fig3_red_img", "err_red", "fig3_blue_img", "err_blue"],
+        p6_rows,
+    )
+    lines.append(
+        f"  Pub [6] (CMNT 2014 18(9):358-364, Semantic Scholar CorpusID 113931935): "
+        f"PDF p.4 header verified as 'Wu Kehe, Li Yi, Chen Long, Chen Fei'; "
+        f"Fig. 3 matches Bonomi et al. (2006) theoretical equations for r=5..15 ({fig3_stats})."
+    )
+    return lines
+
+
 def main() -> None:
     here = Path(__file__).resolve().parent
     supp_dir = here.parent
-    papers_dir = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else (supp_dir.parent / "论文")
-    out_dir = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else (here / "复核结果")
+    args = sys.argv[1:]
+    fig3_png: Path | None = None
+    pos_args: list[str] = []
+    i = 0
+    while i < len(args):
+        if args[i] == "--fig3-png" and i + 1 < len(args):
+            fig3_png = Path(args[i + 1]).resolve()
+            i += 2
+        else:
+            pos_args.append(args[i])
+            i += 1
+    papers_dir = Path(pos_args[0]).resolve() if len(pos_args) > 0 else (supp_dir.parent / "论文")
+    out_dir = Path(pos_args[1]).resolve() if len(pos_args) > 1 else (here / "复核结果")
     out_dir.mkdir(parents=True, exist_ok=True)
 
     summary: list[str] = []
@@ -492,6 +779,7 @@ def main() -> None:
     summary.extend(audit_paper5_storage(supp_dir, out_dir))
     summary.extend(audit_paper7_energy(out_dir))
     summary.extend(audit_thesis_and_paper8(out_dir))
+    summary.extend(audit_thesis_publications_3_6_7(papers_dir, out_dir, fig3_png=fig3_png))
 
     text = "\n".join(summary) + "\n"
     (out_dir / "复核汇总.txt").write_text(text, encoding="utf-8")

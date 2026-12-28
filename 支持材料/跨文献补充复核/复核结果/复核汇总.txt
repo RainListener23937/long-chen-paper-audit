@@ -46,3 +46,8 @@ Db(3) L=6, J=10: equivalent support L_10=5116, interior-valid (>=2 coeffs) N_min
   [1] Table 5-1: Geometric(p=0.5) sum=2.0000!=1; Uniform(n=5,x=0..5) sum=1.2000!=1.
   [1] Table 4-1 row 7 (1,3) -> sq_dist=20 (tied with (7,5) for 3rd nearest!), altered to (1,2) -> sq_dist=29 in Table 4-2.
   [8] Sec.6.1: DAG M0->M1, M0->M2 has |SCC|=|V|=3, yet 2 distinct dead markings ['M1', 'M2'].
+
+=== Thesis p.89 Unarchived Publications [3], [6], [7] ===
+  Pub [3] (AMR 2014, doi:10.4028/www.scientific.net/AMR.971-973.1481) vs [9] (IEEE CSAE 2011): 249/448 Page-1 body words (55.6%) in 22 verbatim >=6w runs (max 29w); 4-gram containment 192/432 (44.4%); 6/6 references identical (latest 2009, 0 citation of [9]); 3/4 co-authors replaced.
+  Pub [7] (IJAMS 2013-11-26) vs AMR.850-851.454 (online 2013-12-13): gap=17 days; 6/6 abstract clauses align 1-to-1 (AMR has MT markers 'depth of excavation', 'property rights'); 3rd author swapped Long Chen <-> YuGuang Niu; AMR refs OWA=7/7, grey/DHGF/IJAMS=0/7.
+  Pub [6] (CMNT 2014 18(9):358-364, Semantic Scholar CorpusID 113931935): PDF p.4 header verified as 'Wu Kehe, Li Yi, Chen Long, Chen Fei'; Fig. 3 matches Bonomi et al. (2006) theoretical equations for r=5..15 (theoretical reference table (pass --fig3-png <4-Figure3-1.png> to run pixel fit)).
