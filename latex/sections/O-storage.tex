@@ -1,0 +1,50 @@
+\clearpage
+\subsection{文献 [5] 加密认证机制的构造性缺陷与两图吞吐矛盾}\label{app:storage-proto}
+
+\src{\href{https://www.univagora.ro/jour/index.php/ijccc/article/download/1992/555}{IJCCC [5]} 第 582、584--591 页第 3--4 节，图 5--8 及式 (1)--(6)。陈龙为第二兼通讯作者。复核程序见“支持材料/跨文献补充复核/核验入口.py”。}
+
+附录 \ref{app:storage} 已检验图 8 连续六档读写数值接近及突增同步。进一步核查该文的核心安全机制与全部实验配置，发现块设备加密与双向认证协议均存在可构造攻破的结构缺陷，且与实验声明的算法及图 7、图 8 的吞吐量直接冲突。
+
+\itemtitle{第 3.3 节混淆公钥加密与签名，破坏完整性并与 AES 实验冲突}
+
+第 3.3 节（第 584--586 页）为每台可信虚拟块设备（TVBSD）定义非对称密钥对 BDEK（公钥 $K_{\mathrm{pub}}$、私钥 $K_{\mathrm{pri}}$），将公钥证书下发至 TVBSD，并称 BDEK “用于对数据签名而非加密”。但紧接给出的写、读公式为：
+\[
+ \mathrm{Data}_1 = E(\mathrm{Data}, K_{\mathrm{pub}}),\qquad
+ \mathrm{Data} = D(\mathrm{Data}_1, K_{\mathrm{pri}}).
+\]
+用公钥加密、私钥解密并非数字签名，而是非对称加密。按原文设定，$K_{\mathrm{pub}}$ 为公开信息且直接保存在 TVBSD 所在云端。任意拥有物理块设备访问权的攻击者或不受信任的管理员，均可任取伪造明文 $\mathrm{FakeData}$，用公开的 $K_{\mathrm{pub}}$ 算出 $\mathrm{Data}_1^*=E(\mathrm{FakeData}, K_{\mathrm{pub}})$ 并覆写磁盘块。合法用户按式 (2) 用 $K_{\mathrm{pri}}$ 解密时得到 $D(\mathrm{Data}_1^*, K_{\mathrm{pri}})=\mathrm{FakeData}$，全过程无任何校验失败提示。该机制无法提供原文摘要与第 4.1(4) 节所称的数据完整性保护。
+
+同时，第 4.2 节（第 589 页）列出的实验加密算法仅为对称分组密码 \texttt{AES in OpenSSL 0.9.8}，全文未交代式 (1)--(2) 实际采用何种非对称算法。在 Intel Core 2（2.7\,GHz）平台上，OpenSSL 0.9.8 对数据块逐块执行非对称私钥解密的吞吐量远低于图 7(b) 报告的 46.30\,MB/s；若实验实际使用的是对称 AES，则与第 3.3 节所述的公私钥 BDEK 机制不符。
+
+\itemtitle{第 3.4 节双向认证协议可被未认证存储设备直接通过}
+
+第 3.4 节（第 586--588 页，图 6 与式 (3)--(6)）旨在阻止合法用户挂载非法存储设备、阻止未认证用户访问 TVBSD。逐条核对步骤 (1)--(3)，存在四项结构缺陷：
+
+\begin{enumerate}
+\item \textbf{非法设备无需 TAM 认证即可通过式 (4)。}步骤 (3)(a) 由用户向设备发送 $(T_1,\mathrm{Cert}_U)$；步骤 (3)(b) 设备回复 $(\mathrm{Cert}_T, T_2, M_1)$，其中 $M_1=E(T_2\|H(\mathrm{Data})\|E(\mathrm{ID}_{\mathrm{user}}\|T_1\|T_2, K_{\mathrm{pub}U}), K_{\mathrm{pri}T})$；步骤 (3)(c) 仅规定用 $\mathrm{Cert}_T$ 中的 $K_{\mathrm{pub}T}$ 解开外层、用 $K_{\mathrm{pri}U}$ 解开内层并核对 $\mathrm{ID}_{\mathrm{user}}, T_1, T_2$，\textbf{既未校验 TAM 对 $\mathrm{Cert}_T$ 的签名，也未校验 $K_{\mathrm{pub}T}$ 与目标 $\mathrm{ID}_{\mathrm{tvbsd}}$ 的绑定}。任意未认证设备 $A$ 只需自行生成密钥对 $(K_{\mathrm{pub}A}, K_{\mathrm{pri}A})$，从步骤 (3)(a) 读取 $\mathrm{ID}_{\mathrm{user}}$ 与 $K_{\mathrm{pub}U}$，构造 $M_1^*=E(T_2\|H(\mathrm{Data})\|E(\mathrm{ID}_{\mathrm{user}}\|T_1\|T_2, K_{\mathrm{pub}U}), K_{\mathrm{pri}A})$ 并附自签证书 $\mathrm{Cert}_A$ 返回，用户按步骤 (3)(c) 解密必然还原出相同的 $(\mathrm{ID}_{\mathrm{user}}, T_1, T_2)$ 并判定式 (4) 为 \texttt{True}，直接违背第 3.4 节目标 (2)。
+\item \textbf{TAM 请求未认证，且 \texttt{H(Data)} 未定义也未校验。}步骤 (1) 向 TAM 提交明文 $(\mathrm{ID}_{\mathrm{user}}, \mathrm{ID}_{\mathrm{tvbsd}})$ 无签名认证；式 (3)、(5) 在尚未传输数据时即纳入 $H(\mathrm{Data})$，而校验式 (4)、(6) 均未检验该哈希值；整个握手结束后未协商任何会话密钥，后续块读写通道无完整性绑定。
+\item \textbf{设备归属关系前后自相矛盾。}第 3.1 节（第 582 页）称一台 TVBSD“可由多个用户使用，但仅有一个所有者”；第 3.3 节（第 584 页）与图 5 则称用户与 TVBSD 为一对多关系，“每台 TVBSD 仅对应一个用户”。
+\end{enumerate}
+
+\itemtitle{同一测试机 64\,KB 块下，图 7 与图 8 吞吐量相差 13 至 24 倍}
+
+第 4.2 节在同一台宿主机（Core 2 2.7\,GHz、Xen 4.2.2）上先后用 IOMeter（图 7）与 IOzone（图 8）测试 Xen 与 TCCVSS。取两图共有的 64\,KB 请求大小，直接读取“支持材料/复算附件/复算值”的矢量坐标结果如下（图 8 原值为 KB/s，除以 1\,024 换算为 MB/s）：
+
+\begin{tabblock}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+实验面板与工具 & 操作 & Xen（MB/s） & TCCVSS（MB/s） & TCCVSS 降幅\\
+\midrule
+图 7(b) IOMeter 顺序 64\,KB & 读 & 57.309 & 46.300 & 19.21\%\\
+图 7(b) IOMeter 顺序 64\,KB & 写 & 53.303 & 41.499 & 22.15\%\\
+图 7(d) IOMeter 随机 64\,KB & 读 & 30.302 & 22.455 & 25.90\%\\
+图 7(d) IOMeter 随机 64\,KB & 写 & 36.398 & 24.447 & 32.84\%\\
+图 8(b) IOzone 64\,KB & 读 & 2.409 & 2.249 & 6.63\%\\
+图 8(a) IOzone 64\,KB & 写 & 4.089 & 3.691 & 9.73\%\\
+图 8 全部 11 档最高值（16/8\,MB） & 读 / 写 & 10.558 / 11.716 & 6.639 / 6.578 & 37.11\% / 43.86\%\\
+\bottomrule
+\end{tabular*}
+\end{tabblock}
+
+同一 64\,KB 块大小下，图 8 的 Xen 读、写吞吐量分别仅为图 7(b) 顺序读写的 $1/23.79$ 与 $1/13.04$，甚至仅为图 7(d) 随机读写的 $1/12.58$ 与 $1/8.90$；同时 TCCVSS 相对损耗从图 7 的 19.2\%--32.8\% 骤降至图 8 的 6.6\%--9.7\%，而在 4\,MB 又跳升至 44.0\%。并且图 8 全部 11 档（16\,KB 至 16\,MB）中 Xen 写速率均严格高于读速率。两工具因缓存、同步写标志或文件大小设置不同可产生差异，但原文未给出任何测试文件大小、队列深度或缓存参数，须调取 IOMeter 与 IOzone 的完整配置与原始输出文件核对。

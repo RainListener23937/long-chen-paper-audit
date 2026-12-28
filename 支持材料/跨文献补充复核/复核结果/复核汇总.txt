@@ -1,0 +1,48 @@
+=== [4] Applied Sciences 2015: Fig. 2 vs Table 1 ===
+Bitmap: 777x609; y(t)=550.795+(-76.756)*t (max_resid=0.389px, 1px=0.01303ms); x_resid=0.434px
+  L=  256B: Fig2 W=0.036 (lo=-0.003), S=0.062 (lo=0.023)
+  L=  512B: Fig2 W=0.089 (lo=0.049), S=0.089 (lo=0.049)
+  L= 1024B: Fig2 W=0.167 (lo=0.128), S=0.206 (lo=0.167) | Tab1 W-N=0.163, S-N=0.216 | 1x_lo - Tab1: W=-0.035, S=-0.049 | (S-W)/S=4.18%, (S-W)/W=4.36%
+  L= 2048B: Fig2 W=0.349 (lo=0.310), S=0.388 (lo=0.349)
+  L= 4096B: Fig2 W=0.675 (lo=0.636), S=0.766 (lo=0.727) | Tab1 W-N=0.471, S-N=0.594 | 1x_lo - Tab1: W=+0.165, S=+0.133 | (S-W)/S=6.62%, (S-W)/W=7.09%
+  L= 8192B: Fig2 W=1.378 (lo=1.339), S=1.470 (lo=1.430) | Tab1 W-N=0.801, S-N=0.975 | 1x_lo - Tab1: W=+0.538, S=+0.455 | (S-W)/S=6.54%, (S-W)/W=7.00%
+  L=16384B: Fig2 W=2.811 (lo=2.772), S=3.046 (lo=3.007) | Tab1 W-N=2.208, S-N=2.574 | 1x_lo - Tab1: W=+0.564, S=+0.433 | (S-W)/S=7.70%, (S-W)/W=8.34%
+  L=32768B: Fig2 W=5.586 (lo=5.547), S=6.069 (lo=6.029)
+  --- Table 1 incremental slopes (ms/KB) ---
+    WhirlpoolRSA-none     : vals=[0.163, 0.471, 0.801, 2.208] | slopes(1-4,4-8,8-16)=0.1027, 0.0825, 0.1759 ms/KB | intercept(8-16)=-0.6060 ms
+    SHA1RSA-none          : vals=[0.216, 0.594, 0.975, 2.574] | slopes(1-4,4-8,8-16)=0.1260, 0.0952, 0.1999 ms/KB | intercept(8-16)=-0.6240 ms
+    SHA1RSA-WhirlpoolRSA  : vals=[0.053, 0.123, 0.174, 0.366] | slopes(1-4,4-8,8-16)=0.0233, 0.0127, 0.0240 ms/KB | intercept(8-16)=-0.0180 ms
+    basic128-SHA1RSA      : vals=[1.38, 1.98, 3.255, 3.894] | slopes(1-4,4-8,8-16)=0.2000, 0.3187, 0.0799 ms/KB | intercept(8-16)=+2.6160 ms
+    basic256-SHA1RSA      : vals=[2.205, 3.305, 5.968, 7.551] | slopes(1-4,4-8,8-16)=0.3667, 0.6658, 0.1979 ms/KB | intercept(8-16)=+4.3850 ms
+    With Fig.7(c) none(8192)=1.50391ms: W-N(8K)=0.981 (still < Fig2 W_lo=1.339), S-N(8K)=1.155 (< Fig2 S_lo=1.430); implied 8-16KB intercepts: W=-0.2458ms, S=-0.2638ms
+
+=== [6] RISTI 2016: Db(3) Wavelet Eq. (4) & Table 1 Monotonicity ===
+Db(3) L=6, J=10: equivalent support L_10=5116, interior-valid (>=2 coeffs) N_min=6140 (<= 0.0489s/bin in 5 min); power-of-2 periodic N_min=4096 (<= 0.0732s/bin).
+  fGn H=0.5: slope_mean=-0.0126 (theory 0.00), H_AbryVeitch=0.4937, H_Eq4=-0.5063 (max=-0.4687, >0 count=0/50)
+  fGn H=0.6: slope_mean=0.2063 (theory 0.20), H_AbryVeitch=0.6032, H_Eq4=-0.3968 (max=-0.3685, >0 count=0/50)
+  fGn H=0.7: slope_mean=0.4044 (theory 0.40), H_AbryVeitch=0.7022, H_Eq4=-0.2978 (max=-0.2577, >0 count=0/50)
+  fGn H=0.8: slope_mean=0.6049 (theory 0.60), H_AbryVeitch=0.8025, H_Eq4=-0.1975 (max=-0.1673, >0 count=0/50)
+  fGn H=0.9: slope_mean=0.8181 (theory 0.80), H_AbryVeitch=0.9090, H_Eq4=-0.0910 (max=-0.0579, >0 count=0/50)
+  Poisson  10pkt/min (5min, N=4096): zero_bins=98.79%, H_Eq4_mean=-0.5275, max=-0.4452, >0 count=0/200
+  Poisson  50pkt/min (5min, N=4096): zero_bins=94.06%, H_Eq4_mean=-0.5228, max=-0.4141, >0 count=0/200
+  Poisson 100pkt/min (5min, N=4096): zero_bins=88.44%, H_Eq4_mean=-0.5216, max=-0.4434, >0 count=0/200
+  Table 1 DHCPDECLINE slot 50: 10->0.8572, 50->0.8791 (diff=+0.0219), 100->0.6593
+  Table 1 DHCPDECLINE slot 100: 10->0.7694, 50->0.7508 (diff=-0.0186), 100->0.6084
+  Table 1 DHCPDECLINE slot 200: 10->0.7906, 50->0.8152 (diff=+0.0246), 100->0.6497
+
+=== [5] IJCCC 2015: Fig. 7 vs Fig. 8 (64 KB) & Protocol Audit ===
+  64KB Xen throughput ratio Fig7(b)/Fig8: read=23.79x, write=13.04x; Fig7(d)/Fig8: read=12.58x, write=8.90x; Fig8 Xen write>read across all 11 sizes=True
+  Sec.3.3 BDEK forgery verified: D(E(1234, Kpub), Kpri)=1234; Sec.3.4 unverified-Cert_T rogue device pass verified: recovered=2026==2026
+
+=== [7] IEEE ISCC-C 2013: Table I Arithmetic & Eq. (1)-(7) ===
+  Table I CPU         : 190/377 = 50.3979% (round1=50.4% vs printed 50.3%)
+  Table I Main Memory : 120/377 = 31.8302% (round1=31.8% vs printed 31.9%)
+  Table I Disk        :  26/377 = 6.8966% (round1=6.9% vs printed 6.9%)
+  Table I Main Board  :  41/377 = 10.8753% (round1=10.9% vs printed 10.9%)
+  Eq.(1)-(7) witness: E_no_mig=1545.0, E_with_1_mig(cost=15.0)=1560.0, delta=+15.0 > 0 (net energy increase for every m>=1)
+
+=== [1] PhD Thesis & [8] IEEJ 2016: Counterexamples ===
+  [1] Eq.(4-20): x0=0.8, v=0.5, Xmax=1.0 -> x1=1.3 > Xmax, yet Eq.(4-20) tests v in [-1,1] (neither branch triggers).
+  [1] Table 5-1: Geometric(p=0.5) sum=2.0000!=1; Uniform(n=5,x=0..5) sum=1.2000!=1.
+  [1] Table 4-1 row 7 (1,3) -> sq_dist=20 (tied with (7,5) for 3rd nearest!), altered to (1,2) -> sq_dist=29 in Table 4-2.
+  [8] Sec.6.1: DAG M0->M1, M0->M2 has |SCC|=|V|=3, yet 2 distinct dead markings ['M1', 'M2'].

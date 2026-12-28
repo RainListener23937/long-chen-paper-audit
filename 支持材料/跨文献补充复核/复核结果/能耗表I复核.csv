@@ -1,0 +1,5 @@
+component,power_W,quantity_table,total_W,printed_pct,exact_pct,rounded_1dp_pct,diff_pct
+CPU,95,2,190,50.3,50.3979,50.4,0.1
+Main Memory,15,8,120,31.9,31.8302,31.8,-0.1
+Disk,13,2,26,6.9,6.8966,6.9,0.0
+Main Board,41,1,41,10.9,10.8753,10.9,0.0

@@ -1,0 +1,54 @@
+\clearpage
+\subsection{文献 [7] 能耗模型的反节能结论与表 I 硬件矛盾}\label{app:energy-model}
+
+\src{\href{https://doi.org/10.1109/ISCC-C.2013.38}{IEEE ISCC-C [7]} 第 220--223 页第 III--IV 节，式 (1)--(7) 与表 I。复核程序见“支持材料/跨文献补充复核/核验入口.py”。}
+
+第 \pageref{sec:energy} 页已核对 [7] 摘要误差范围与图 3--5 柱高的矛盾。进一步检验第 III 节的能耗公式与第 IV.A 节的硬件参数表，发现按论文自身给出的数学模型，其迁移调度算法在理论上不可能节能，且实验硬件表存在多项内部与事实矛盾。
+
+\itemtitle{按式 (1)--(7)，只要发生一次迁移，模型总能耗必然严格增加}
+
+论文式 (1)--(7) 将云数据中心总能耗写为：
+\[
+ E_{\mathrm{total}} = E_{\mathrm{Fixed}} + E_{\mathrm{Dynamic}}, \qquad
+ E_{\mathrm{Fixed}} = E_{\mathrm{air}} + E_{\mathrm{power}} + E_{\mathrm{light}} + n\,E_{\mathrm{Idle}} + E_{\mathrm{Etc}},
+\]
+\[
+ E_{\mathrm{Dynamic}} = \sum_{i=1}^{n}\bigl(\alpha_i E_{MI} + \beta_i E_{CI} + \gamma_i E_{NI}\bigr) + \sum_{i=1}^{m} E_{VMM_i}.
+\]
+首先，符号 $n$ 在同一页内同时表示物理服务器数量（第 221 页左栏式 (2) 说明）与虚拟机数量（同页右栏式 (5)、(7) 求和上限）。更重要的是：
+\begin{enumerate}
+\item 第 III.B 节（第 221--222 页）的调度算法仅将超过阈值 $T$ 的服务器上的虚拟机迁移至另一台未超阈值的在运行服务器，全文不包含任何关闭物理主机或使其进入休眠状态的步骤，故固定能耗 $E_{\mathrm{Fixed}}$ 在调度前后保持不变。
+\item 式 (4)、(5) 中每台虚拟机的动态能耗 $\alpha_i E_{MI}+\beta_i E_{CI}+\gamma_i E_{NI}$ 仅线性依赖于该虚拟机的指令数与流量 $(\alpha_i,\beta_i,\gamma_i)$ 及与所在主机无关的常数 $(E_{MI},E_{CI},E_{NI})$；整套方程 (1)--(7) 未包含任何与服务器负载率或阈值 $T$ 相关的非线性惩罚项。
+\item 式 (6) 将迁移开销记为 $\sum_{i=1}^{m} E_{VMM_i}$，对任意一次或多次正开销迁移（$m\ge1,\,E_{VMM_i}>0$）严格为正。
+\end{enumerate}
+
+因此，对任意虚拟机放置方案，只要算法执行了 $m\ge1$ 次迁移，按原文式 (1)--(7) 计算的总能耗变化必满足
+\[
+ E_{\mathrm{total}}(\text{迁移后}) - E_{\mathrm{total}}(\text{不迁移}) = \sum_{i=1}^{m} E_{VMM_i} > 0.
+\]
+即论文自身建立的能耗模型严格推出“迁移必然耗电更多”，无法在理论上支持图 4 与图 5 所声称的节能效果。
+
+\itemtitle{第 IV.A 节硬件配置与表 I 的数量、算术及规格矛盾}
+
+第 222 页第 IV.A 节正文紧接表 I 描述实验节点为 6 台“Think Server RD630 blade server”，每台配备“2 Quad-Core Intel Xeon E5-2603 CPU at 2.5GHz, 4G*4 RAM, 1TB*2 SAS Drive”。逐项核对正文、表 I 与厂商公开规格，存在三处直接矛盾：
+
+\begin{tabblock}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+组件 & 单项功率（W） & 表列数量 & 总功率（W） & 表列占比 & 精确占比（/377） & 一位舍入\\
+\midrule
+CPU & 95 & 2 & 190 & 50.3\% & 50.3979\% & 50.4\%\\
+Main Memory & 15 & 8 & 120 & 31.9\% & 31.8302\% & 31.8\%\\
+Disk & 13 & 2 & 26 & 6.9\% & 6.8966\% & 6.9\%\\
+Main Board & 41 & 1 & 41 & 10.9\% & 10.8753\% & 10.9\%\\
+\bottomrule
+\end{tabular*}
+\figtext{四项单机组件合计 377\,W（核心交换机 600\,W 未计入百分比）。CPU 与内存两行按精确值四舍五入均与表列相差 0.1 个百分点。}
+\end{tabblock}
+
+\begin{enumerate}
+\item \textbf{内存数量与紧邻正文矛盾。}正文写明每节点为 \texttt{4G*4 RAM}（4 条内存），紧随其后的表 I 却将 \texttt{Main Memory} 数量列为 \texttt{8}，按 $15\times8=120$\,W 计入总功率。
+\item \textbf{表 I 百分比算术错误。}四项服务器组件功率之和为 $190+120+26+41=377$\,W，精确占比依次为 50.40\%、31.83\%、6.90\%、10.88\%，表 I 将 CPU 与内存分别误印为 50.3\% 与 31.9\%。
+\item \textbf{硬件规格与公开型号不符。}Intel Xeon E5-2603 的官方主频为 1.80\,GHz、热设计功耗（TDP）为 80\,W，并非正文所称的 2.5\,GHz 与表 I 所列的 95\,W；Lenovo ThinkServer RD630 为 2U 机架式服务器，亦非正文所称的刀片服务器（blade server）。
+\end{enumerate}

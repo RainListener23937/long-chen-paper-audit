@@ -1,0 +1,9 @@
+source,operation,Xen_MB_s,TCCVSS_MB_s,TCCVSS_loss_pct
+Fig.7(b) IOMeter seq 64KB,read,57.309,46.3,19.21
+Fig.7(b) IOMeter seq 64KB,write,53.303,41.498,22.15
+Fig.7(d) IOMeter rnd 64KB,read,30.302,22.455,25.9
+Fig.7(d) IOMeter rnd 64KB,write,36.398,24.447,32.84
+Fig.8(b) IOzone 64KB,read,2.409,2.249,6.63
+Fig.8(a) IOzone 64KB,write,4.089,3.691,9.73
+Fig.8(b) IOzone max(16MB),read,10.558,6.639,37.11
+Fig.8(a) IOzone max(8MB),write,11.716,6.578,43.86
