@@ -16,7 +16,7 @@ def save(name,head,rows):
         w.writerow(head.split())
         w.writerows(rows)
 assert __debug__
-p=PdfReader(next((root/'论文').glob('文献6_*.pdf')))
+p=PdfReader(next((root/'论文与专利').glob('文献6_*.pdf')))
 s=p.pages[11].extract_text()
 rows=re.findall(r'(?m)^\s*(50|100|200)\s+(0\.\d{4})\s+0\.(65|78)\s+',s)
 assert len(rows)==18

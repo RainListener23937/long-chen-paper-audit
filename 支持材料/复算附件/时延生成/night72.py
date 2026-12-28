@@ -38,7 +38,7 @@ print('由此计算第 50 期当期值乘 .95',.95*G[49])
 print('两种算法纵向相差最多',abs(G-H).max()*1844,'像素')
 
 # [6] 第 304 页原始嵌图。直接取 JPEG 色版和 pypdf 解码，沿用附录 U 的色深。
-paper, = (root/'论文').glob('文献6_*.pdf')
+paper, = (root/'论文与专利').glob('文献6_*.pdf')
 assert sha256(paper.read_bytes()).hexdigest() == 'a9cabc3bb41f9d414fefb5f9772ce8f3196238718598642aeb2c744dcd8094c7'
 doc = PdfReader(paper)
 page = doc.pages[10]

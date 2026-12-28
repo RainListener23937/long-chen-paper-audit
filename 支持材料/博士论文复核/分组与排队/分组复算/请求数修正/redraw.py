@@ -52,6 +52,6 @@ def run(src,out):
 if __name__=='__main__':
     if not __debug__:
         raise RuntimeError('请勿关闭断言')
-    run(Path(sys.argv[1]) if len(sys.argv)>1 else HERE.parents[4]/'论文',
+    run(Path(sys.argv[1]) if len(sys.argv)>1 else HERE.parents[4]/'论文与专利',
         Path(sys.argv[2]) if len(sys.argv)>2 else HERE/'读数')
 

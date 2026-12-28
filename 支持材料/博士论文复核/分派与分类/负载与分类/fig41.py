@@ -12,7 +12,7 @@ from pypdf import PdfReader
 def paper(p):
     if p.is_file():
         return p
-    for folder in (p, p / '论文'):
+    for folder in (p, p / '论文与专利'):
         matches = list(folder.glob("文献1_*.pdf"))
         if len(matches) == 1:
             return matches[0]

@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 
 base = Path(__file__).resolve().parent
 root = base.parents[2]
-papers = root / '论文'
+papers = root / '论文与专利'
 prior = base.parent / '复核'
 a, b, c = (base / part for part in ('七档刻度', '执行时间', '满意度'))
 env = dict(os.environ, PYTHONPATH=str(prior), PYTHONDONTWRITEBYTECODE='1',

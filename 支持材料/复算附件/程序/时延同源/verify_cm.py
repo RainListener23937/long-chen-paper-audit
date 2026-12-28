@@ -122,7 +122,7 @@ def interval():
 
 
 if __name__ == "__main__":
-    path = sys.argv[1] if len(sys.argv) > 1 else ROOT / "论文"
+    path = sys.argv[1] if len(sys.argv) > 1 else ROOT / "论文与专利"
     table = re.findall(r"(?<![\d.])(\d+\.\d{3})\s*ms\b", source(path).pages[8].extract_text())[:20]
     assert len(table) == 20 and table[2] == "1.684" and table[19] == "12.304"
     interval()

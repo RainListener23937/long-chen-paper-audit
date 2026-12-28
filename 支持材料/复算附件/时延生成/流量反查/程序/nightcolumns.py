@@ -31,7 +31,7 @@ BLOCKS = ((1,9,24,24),(25,25,39,48),(49,51,72,72))
 
 
 def centers(root):
-    paper, = (root/'论文').glob('文献6_*.pdf')
+    paper, = (root/'论文与专利').glob('文献6_*.pdf')
     assert sha256(paper.read_bytes()).hexdigest() == 'a9cabc3bb41f9d414fefb5f9772ce8f3196238718598642aeb2c744dcd8094c7'
     page = PdfReader(paper).pages[10]
     obj = page['/Resources']['/XObject']['/Im0'].get_object()

@@ -1,5 +1,5 @@
 """文献 [4] 图 6 端点规则反查。独立于旧表，使用相同的点阵定位模块。
-项目根目录运行 python3 -B 支持材料/复算附件/程序/图6点阵/point_inverse.py 论文 输出目录
+项目根目录运行 python3 -B 支持材料/复算附件/程序/图6点阵/point_inverse.py 论文与专利 输出目录
 """
 from pathlib import Path
 import sys

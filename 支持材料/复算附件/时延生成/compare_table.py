@@ -14,8 +14,8 @@ def rows(path):
 
 
 def table_values(paper):
-    if (paper/'论文').is_dir():
-        paper = paper/'论文'
+    if (paper/'论文与专利').is_dir():
+        paper = paper/'论文与专利'
     if paper.is_dir():
         paper = next(paper.glob('文献4_*.pdf'))
     text = PdfReader(paper).pages[8].extract_text()

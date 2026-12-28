@@ -105,6 +105,6 @@ def main(path, out):
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("不能关闭断言")
-    main(Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "论文",
+    main(Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "论文与专利",
          Path(sys.argv[2]) if len(sys.argv) > 2 else HERE / "读数")
 

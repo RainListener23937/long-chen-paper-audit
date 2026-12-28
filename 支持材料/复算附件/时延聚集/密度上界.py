@@ -18,7 +18,7 @@ import grid
 
 def read(root, panel='c'):
     """从原 PDF 的色通道还原二值格。只认在两档误差下均唯一且可正向重画的结果。"""
-    images = list(grid.source(root / '论文').pages[9].images)
+    images = list(grid.source(root / '论文与专利').pages[9].images)
     if panel == 'c':
         size, x0, y0 = (757, 596), 55, 550
         y, u, x = np.arange(32, 554), np.arange(10, 91), np.arange(145)

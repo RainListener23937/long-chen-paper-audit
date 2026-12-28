@@ -72,7 +72,7 @@ def times(q, distinct):
 def run(root):
     q = [int(s) for s in (HERE / '四图同源构造_非实测.csv').read_text(encoding='utf-8-sig').splitlines()[1:]]
     assert len(q) == 12366
-    scatter = cm(root / '论文')
+    scatter = cm(root / '论文与专利')
     axes = [(1, 9, Q(93, 4), Q(16, 17)), (0, 14, Q(157577, 200), Q(1939, 2000))]
     target = [read(root, 'c'), read(root, 'd')]
     assert list(map(len, target)) == [1396, 889]

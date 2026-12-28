@@ -10,7 +10,7 @@ parser.add_argument('--appendix-h',action='store_true',help='只核对主报告�
 args=parser.parse_args()
 out=args.output.resolve()
 out.mkdir(parents=True,exist_ok=False)
-src=root/'论文'
+src=root/'论文与专利'
 pdf,=src.glob('文献1_*.pdf')
 if hashlib.sha256(pdf.read_bytes()).hexdigest()!='047427af3179b48af66e1686d1562173a94dbd3fd1efb8bb0295299d268beeb9':
     raise ValueError('学位论文与本次使用版本不同，请重新核对图像页序。')

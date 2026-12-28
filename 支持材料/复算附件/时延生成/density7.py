@@ -210,7 +210,7 @@ def local_shift(z, samples):
 
 def check(src, csv_name):
     if src.is_dir():
-        folder = src / '论文' if (src / '论文').is_dir() else src
+        folder = src / '论文与专利' if (src / '论文与专利').is_dir() else src
         src, = folder.glob('文献4_*.pdf')
     # 支持在原目录就地运行，也可将三份前向程序放在同一个单独目录。
     sys.path.insert(0, str(src.parent.parent / '支持材料' / '复算附件' / '程序' / '时延同源'))

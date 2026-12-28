@@ -126,6 +126,6 @@ def verify(path, file):
 if __name__=="__main__":
     if not __debug__:
         raise RuntimeError("本程序用断言逐项检查，请勿关闭 Python 的断言。")
-    verify(sys.argv[1] if len(sys.argv)>1 else ROOT/"论文",
+    verify(sys.argv[1] if len(sys.argv)>1 else ROOT/"论文与专利",
            sys.argv[2] if len(sys.argv)>2 else HERE/"保序界逐步核对.csv")
 

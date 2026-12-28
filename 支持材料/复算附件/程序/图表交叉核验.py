@@ -4,7 +4,7 @@ from pypdf import PdfReader
 import numpy as np
 import csv
 checks=Path(__file__).resolve().parents[1]
-files=checks.parents[1]/'论文'
+files=checks.parents[1]/'论文与专利'
 
 def load(path):
     with path.open(encoding='utf-8-sig') as f:

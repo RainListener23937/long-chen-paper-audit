@@ -65,6 +65,6 @@ def check(path, patch):
 
 
 if __name__ == "__main__":
-    check(sys.argv[1] if len(sys.argv)>1 else ROOT / "论文",
+    check(sys.argv[1] if len(sys.argv)>1 else ROOT / "论文与专利",
           sys.argv[2] if len(sys.argv)>2 else HERE / "补段_人工构造.csv")
 

@@ -1,4 +1,4 @@
-"""仅复核本轮新增项目。python -B 复核新增.py ../../论文 新的输出目录
+"""仅复核本轮新增项目。python -B 复核新增.py ../../论文与专利 新的输出目录
 不联网，不修改刊本或已存结果。证书是拟合图像得到的数学构造，验证不需要求解器。
 """
 
@@ -94,5 +94,5 @@ def main(src, out):
 
 if __name__ == "__main__":
     if len(sys.argv) != 3:
-        raise SystemExit("用法  python -B 复核新增.py ../../论文 新的输出目录")
+        raise SystemExit("用法  python -B 复核新增.py ../../论文与专利 新的输出目录")
     main(*(Path(x).resolve() for x in sys.argv[1:]))

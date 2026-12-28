@@ -84,5 +84,5 @@ def verify_be(path, bands, cert=BFILE):
 
 
 if __name__ == "__main__":
-    source_path = sys.argv[1] if len(sys.argv) > 1 else ROOT / "论文"
+    source_path = sys.argv[1] if len(sys.argv) > 1 else ROOT / "论文与专利"
     verify_be(source_path, be(source_path), Path(sys.argv[2]) if len(sys.argv) > 2 else BFILE)

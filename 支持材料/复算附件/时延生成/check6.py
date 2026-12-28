@@ -27,8 +27,8 @@ SLOTS = (X[None,:]>=-2)&(X[None,:]<=933)&~(
 
 def document(path):
     if path.is_dir():
-        if (path/'论文').is_dir():
-            path = path/'论文'
+        if (path/'论文与专利').is_dir():
+            path = path/'论文与专利'
         path, = path.glob('文献4_*.pdf')
     if hashlib.sha256(path.read_bytes()).hexdigest() != SHA256:
         raise ValueError('PDF 版本与复核用文件不同，请使用项目论文目录中的文献 4。')

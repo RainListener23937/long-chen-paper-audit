@@ -59,10 +59,10 @@ def main(root, tex):
         save_chart(tex, .84+(t[j]-1.215)/3.2)
 
     doc = document(root)
-    pdf, = (root/'论文').glob('文献4_*.pdf')
+    pdf, = (root/'论文与专利').glob('文献4_*.pdf')
     scatter = recover(np.asarray(doc.pages[7].images[0].image.convert('RGB'),float),0)
     density = decode(0,next(raw_images(pdf,grid)),grid,1)
-    article, = (root/'论文').glob('文献6_*.pdf')
+    article, = (root/'论文与专利').glob('文献6_*.pdf')
     depth = 255-np.asarray(PdfReader(article).pages[10].images[0].image.convert('RGB'))[:,:,1]
     x = 81+819*np.arange(1,73)/288
     print('操作，图 6(a) 异格，图 7(a) 异格，[6] 只查蓝线中心命中数')

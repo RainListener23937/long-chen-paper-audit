@@ -18,7 +18,7 @@ if '--tex' in sys.argv:
 sys.path.append(str(Path(__file__).resolve().parents[2]))
 from normal5 import normal5
 
-paper, = (Path(sys.argv[1])/'论文').glob('文献6_*.pdf')
+paper, = (Path(sys.argv[1])/'论文与专利').glob('文献6_*.pdf')
 assert sha256(paper.read_bytes()).hexdigest()=='a9cabc3bb41f9d414fefb5f9772ce8f3196238718598642aeb2c744dcd8094c7'
 doc = PdfReader(paper)
 page = doc.pages[10]

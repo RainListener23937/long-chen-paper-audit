@@ -1,10 +1,10 @@
 # 文献 4 图 2 的单次耗时为何高于表 1 的配置差额
 
-线索来自 [PR #3](https://github.com/Cuixjnoob/long-chen-paper-audit/pull/3) 的[原始记录](https://github.com/RainListener23937/long-chen-paper-audit/blob/0a6ae73f10712273eff410e27d5a5290df117843/TODO/20261228-201500_%E6%96%87%E7%8C%AE4%E7%A1%AC%E4%BB%B6%E5%8F%A3%E5%BE%84%E4%B8%8E%E5%8E%9F%E5%A7%8B%E5%93%88%E5%B8%8C%E5%AE%9E%E7%8E%B0%E5%A4%8D%E6%A0%B8_GeminiNeon/README.md)。[第 449–450 页第 2.3.1 节和图 2](../../论文/文献4_Wu_Li等_2015_AppliedSciences_OPC_UA_Whirlpool哈希.pdf#page=4)报告每种长度 10,000 个随机字符串的平均单次耗时。[第 452–454 页第 4 节和表 1](../../论文/文献4_Wu_Li等_2015_AppliedSciences_OPC_UA_Whirlpool哈希.pdf#page=7)报告每档、每种配置 12,000 次通信的平均时延。先确定两种计时是否覆盖同一段操作。
+线索来自 [PR #3](https://github.com/Cuixjnoob/long-chen-paper-audit/pull/3) 的[原始记录](https://github.com/RainListener23937/long-chen-paper-audit/blob/0a6ae73f10712273eff410e27d5a5290df117843/TODO/20261228-201500_%E6%96%87%E7%8C%AE4%E7%A1%AC%E4%BB%B6%E5%8F%A3%E5%BE%84%E4%B8%8E%E5%8E%9F%E5%A7%8B%E5%93%88%E5%B8%8C%E5%AE%9E%E7%8E%B0%E5%A4%8D%E6%A0%B8_GeminiNeon/README.md)。[第 449–450 页第 2.3.1 节和图 2](../../论文与专利/文献4_Wu_Li等_2015_AppliedSciences_OPC_UA_Whirlpool哈希.pdf#page=4)报告每种长度 10,000 个随机字符串的平均单次耗时。[第 452–454 页第 4 节和表 1](../../论文与专利/文献4_Wu_Li等_2015_AppliedSciences_OPC_UA_Whirlpool哈希.pdf#page=7)报告每档、每种配置 12,000 次通信的平均时延。先确定两种计时是否覆盖同一段操作。
 
 ## 已经查到哪里
 
-从[表 1](../../论文/文献4_Wu_Li等_2015_AppliedSciences_OPC_UA_Whirlpool哈希.pdf#page=9)分别用 WhirlpoolRSA、SHA1RSA 的均值减去同列 none。下表每对数字均按上述顺序，时间单位为毫秒。图 2 的点位供回查，按[原嵌图](../../论文/文献4_Wu_Li等_2015_AppliedSciences_OPC_UA_Whirlpool哈希.pdf#page=5)左上角为零，图宽 777、高 609 像素。
+从[表 1](../../论文与专利/文献4_Wu_Li等_2015_AppliedSciences_OPC_UA_Whirlpool哈希.pdf#page=9)分别用 WhirlpoolRSA、SHA1RSA 的均值减去同列 none。下表每对数字均按上述顺序，时间单位为毫秒。图 2 的点位供回查，按[原嵌图](../../论文与专利/文献4_Wu_Li等_2015_AppliedSciences_OPC_UA_Whirlpool哈希.pdf#page=5)左上角为零，图宽 777、高 609 像素。
 
 | 字节数 | 横坐标约值 | 两个标记的中心行约值 | 图 2 向下放宽后的读数 | 表 1 配置差额 |
 | ---: | ---: | --- | --- | --- |
@@ -16,7 +16,7 @@
 
 ## 优先接续
 
-1. 按[第 452 页计时说明](../../论文/文献4_Wu_Li等_2015_AppliedSciences_OPC_UA_Whirlpool哈希.pdf#page=7)画出请求、计算、传输和计时起止点。先查表 1 是否把图 2 所计的整次操作包括在内，再核对两边实际处理的字节数、机器、实现及是否存在并行。已有的时间戳问题见[主报告第 36 页](../../01%20主报告%20陈龙相关学术论文问题评析.pdf#page=36)。
+1. 按[第 452 页计时说明](../../论文与专利/文献4_Wu_Li等_2015_AppliedSciences_OPC_UA_Whirlpool哈希.pdf#page=7)画出请求、计算、传输和计时起止点。先查表 1 是否把图 2 所计的整次操作包括在内，再核对两边实际处理的字节数、机器、实现及是否存在并行。已有的时间戳问题见[主报告第 36 页](../../01%20主报告%20陈龙相关学术论文问题评析.pdf#page=36)。
 2. 若有原始计时记录，逐项核对切换配置时其他开销是否改变。只有同口径、完整串行计入且其他开销没有减少，单次耗时才应不大于配置差额。若该前提不成立，记录具体差别并结束这条推断。
 3. 若原始作图数组可得，核对两组数字的来源。即使某些点近似成比例，也要用未参与选参的档位检验。原有[时延与流量任务](../20261228-182335_时延与流量的同一伪随机数列_Codex/README.md)核查的是其他图，结论不能直接移到图 2。
 

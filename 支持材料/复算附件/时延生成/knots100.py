@@ -240,7 +240,7 @@ def padding(bins, boxes):
 
 def original(path):
     if path.is_dir():
-        folder = path / '论文' if (path / '论文').is_dir() else path
+        folder = path / '论文与专利' if (path / '论文与专利').is_dir() else path
         path, = folder.glob('文献4_*.pdf')
     sys.path.insert(0, str(path.parent.parent / '支持材料' / '复算附件' / '程序' / '时延同源'))
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / '程序' / '时延同源'))

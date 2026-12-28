@@ -3,7 +3,7 @@ from pathlib import Path
 import re, sys, math, csv, hashlib
 from itertools import product
 import pypdfium2 as pdf
-src = Path(__file__).resolve().parent / 'CN109783235A.pdf'
+src, = (Path(__file__).resolve().parents[3] / '论文与专利').glob('专利_*_CN109783235A_*.pdf')
 assert hashlib.sha256(src.read_bytes()).hexdigest() == '2534088166a2a05989e7d97d414e67aced9aa3e877a95553e8a05d293bdf70e7'
 doc = pdf.PdfDocument(src)
 # 从论文印刷第69页第5.5.3.1节逐行按图转录。

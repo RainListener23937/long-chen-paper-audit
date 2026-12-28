@@ -49,8 +49,8 @@ def read_paper(path,region):
             return crops
     from pypdf import PdfReader
     from grid import X0
-    if (path/'论文').is_dir():
-        path = path/'论文'
+    if (path/'论文与专利').is_dir():
+        path = path/'论文与专利'
     if path.is_dir():
         path = next(path.glob('文献4_*.pdf'))
     doc = PdfReader(path)

@@ -1,4 +1,4 @@
-"""python3 check63.py 论文/文献1*.pdf
+"""python3 check63.py 论文与专利/文献1*.pdf
 读取文献[1]印刷第75页中的原始 JPEG，不重采样，不另存图像。仅需 pypdf 和 Pillow。
 """
 from pathlib import Path

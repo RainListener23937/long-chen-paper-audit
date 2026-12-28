@@ -10,7 +10,7 @@ HERE=Path(__file__).resolve().parent
 ROOT=Path(sys.argv[1]).resolve()
 OUT=Path(sys.argv[2])
 OUT.mkdir(parents=True,exist_ok=True)
-SRC=ROOT/'论文'
+SRC=ROOT/'论文与专利'
 D=ROOT/'支持材料'/'复算附件'
 sys.path.insert(0,str(D/'时延范围'))
 from majority import make_input

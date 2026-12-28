@@ -53,7 +53,7 @@ def inputs(root):
     """颜色反演只借用共用的格宽、面积投影和二值枚举函数。"""
     sys.path.insert(0, str(root / '支持材料/复算附件/程序/时延同源'))
     import grid
-    doc = grid.source(root / '论文')
+    doc = grid.source(root / '论文与专利')
     page = doc.pages[8]
     table = re.findall(r'(\d+)\.(\d{3})\s*ms', page.extract_text())
     assert len(table) == 20

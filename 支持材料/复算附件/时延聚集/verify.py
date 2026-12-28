@@ -25,7 +25,7 @@ def save(name, header, rows):
         w.writerow(header.split())
         w.writerows(rows)
 
-b = channel(grid.images(root / "论文")[2], 2)
+b = channel(grid.images(root / "论文与专利")[2], 2)
 h, x = b.h, grid.XS
 assert np.all(np.diff(h) == 1) and np.all(np.diff(x) == 1)
 assert np.array_equal(x[5:-5], np.arange(932))

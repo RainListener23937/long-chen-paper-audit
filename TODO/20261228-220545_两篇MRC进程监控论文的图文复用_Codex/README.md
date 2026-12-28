@@ -1,17 +1,17 @@
 # AMR 2014 是否沿用了 2011 年进程监控论文的图示与实现
 
-线索来自 [PR #3](https://github.com/Cuixjnoob/long-chen-paper-audit/pull/3) 的[原始记录](https://github.com/RainListener23937/long-chen-paper-audit/blob/0a6ae73f10712273eff410e27d5a5290df117843/TODO/20261228-201500_%E5%8D%9A%E5%A3%AB%E8%AE%BA%E6%96%87%E6%88%90%E6%9E%9C%E7%AC%AC3-6-7%E9%A1%B9%E5%8F%8A2017%E5%B9%B4%E5%90%8E%E8%AE%BA%E6%96%87%E4%B8%93%E5%88%A9%E6%8E%92%E6%9F%A5_GeminiNeon/README.md)。对象是[博士论文第 89 页成果第 3 项](../../论文/文献1_陈龙_2017_博士学位论文_面向服务质量的负载均衡问题研究.pdf#page=103) *A New Real-Time Process Monitor Method Based on MRC* 和仓库[文献 9，第 516–519 页](../../论文/文献9_基于强制运行控制的Linux实时进程监控.pdf#page=1)。两文共同署名者为 Long Chen。
+线索来自 [PR #3](https://github.com/Cuixjnoob/long-chen-paper-audit/pull/3) 的[原始记录](https://github.com/RainListener23937/long-chen-paper-audit/blob/0a6ae73f10712273eff410e27d5a5290df117843/TODO/20261228-201500_%E5%8D%9A%E5%A3%AB%E8%AE%BA%E6%96%87%E6%88%90%E6%9E%9C%E7%AC%AC3-6-7%E9%A1%B9%E5%8F%8A2017%E5%B9%B4%E5%90%8E%E8%AE%BA%E6%96%87%E4%B8%93%E5%88%A9%E6%8E%92%E6%9F%A5_GeminiNeon/README.md)。对象是[博士论文第 89 页成果第 3 项](../../论文与专利/文献1_陈龙_2017_博士学位论文_面向服务质量的负载均衡问题研究.pdf#page=103) *A New Real-Time Process Monitor Method Based on MRC* 和仓库[文献 9，第 516–519 页](../../论文与专利/文献9_基于强制运行控制的Linux实时进程监控.pdf#page=1)。两文共同署名者为 Long Chen。
 
 ## 已经查到哪里
 
 - [AMR 2014 第 1481 页](https://www.scientific.net/AMR.971-973.1481/preview.gif)与 2011 年第 516 页第 II 节按相同顺序列出三项缺陷，依次涉及实时显示、内核数据获取和监控程序自身的安全性。两文随后都先讲调度，再讲监控，并写到终止异常进程、释放资源、等待时间 T 后重启。
-- [2014 年登记的六条参考文献](https://api.crossref.org/works/10.4028/www.scientific.net/AMR.971-973.1481)按作者和题名逐条对应[2011 年第 519 页](../../论文/文献9_基于强制运行控制的Linux实时进程监控.pdf#page=4)的第 2、3、1、4、5、6 条。2014 年这份书目未列 2011 年论文。
+- [2014 年登记的六条参考文献](https://api.crossref.org/works/10.4028/www.scientific.net/AMR.971-973.1481)按作者和题名逐条对应[2011 年第 519 页](../../论文与专利/文献9_基于强制运行控制的Linux实时进程监控.pdf#page=4)的第 2、3、1、4、5、6 条。2014 年这份书目未列 2011 年论文。
 - [主报告第 187 页](../../01%20主报告%20陈龙相关学术论文问题评析.pdf#page=187)已核对 2011 年第 518 页的两幅进程状态图。图 2 与 Kumar 2008 年的[原图](https://wiki.deimos.fr/static/pdf/l-task-killable-pdf.pdf#page=2)有一个 572 × 335 像素的完全相同区域。图 3 底图上另有一处 165 × 48 像素的置白区域。**这两个结果只属于 2011 年论文。**
 
 ## 优先接续
 
 1. 目前缺 [AMR 刊本](https://doi.org/10.4028/www.scientific.net/AMR.971-973.1481)第 1482–1484 页。取得后先核对图题与图注、实现流程、性能分析、前作说明和完整书目。首页无法判定后三页有没有再次使用进程状态图。
-2. 若有对应图，分别与 2008 年原图和 [2011 年图 2、图 3](../../论文/文献9_基于强制运行控制的Linux实时进程监控.pdf#page=3)比对。优先查 2011 年特有的置白位置、后加模块、连线和标注。仅底图相同，仍可由共同使用 2008 年图示解释。
+2. 若有对应图，分别与 2008 年原图和 [2011 年图 2、图 3](../../论文与专利/文献9_基于强制运行控制的Linux实时进程监控.pdf#page=3)比对。优先查 2011 年特有的置白位置、后加模块、连线和标注。仅底图相同，仍可由共同使用 2008 年图示解释。
 3. 对照两文处理进程的次序、例外条件、两张进程清单的用途及时间 T 的定义。逐段标明相同内容、2014 年新增内容和前作归属说明。没有对应图时仍可独立完成文字与实现对照。
 
 ## 结果到什么程度才写回

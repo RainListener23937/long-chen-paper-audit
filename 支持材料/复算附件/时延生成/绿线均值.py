@@ -184,7 +184,7 @@ def verify(panel, first, bands, table):
 def main(root):
     sys.path.insert(0, str(root/'支持材料'/'复算附件'/'程序'/'时延同源'))
     import grid
-    src, = (root/'论文').glob('文献4_*.pdf')
+    src, = (root/'论文与专利').glob('文献4_*.pdf')
     assert sha256(src.read_bytes()).hexdigest() == SHA
     doc = grid.source(src)
     table = re.findall(r'(?<![\d.])(\d+\.\d{3})\s*ms\b', doc.pages[8].extract_text())

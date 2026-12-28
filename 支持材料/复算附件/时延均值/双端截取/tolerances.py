@@ -32,4 +32,4 @@ def main(path):
                 print(tag,t,'六个位图通道、可选中心和必有中心均一致')
         finally:
             reader.decode=orig
-if __name__=='__main__':main(ROOT/'论文')
+if __name__=='__main__':main(ROOT/'论文与专利')
