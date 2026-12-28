@@ -1,0 +1,135 @@
+{
+  "audit_date_cst": "2026-12-29",
+  "scope": "Stage 3 (Task C1/C2) and Stage 4 (Paper [6] bibliography) Crossref & public-registry verification records",
+  "c1_thesis_newly_verified_anomalies": [
+    {
+      "id": "C1-DUP-1",
+      "entries": ["[2]", "[6]"],
+      "thesis_pages": "printed p. 2 (PDF p. 16), p. 81 (PDF p. 95)",
+      "exact_text_on_scan": "Xu, C., Lau, F.: Load Balancing in Parallel Computers: Theory and Practice [J]. Kluwer, Norwell, MA , 1997.",
+      "finding": "Verbatim duplicate including erroneous '[J]' for a book and stray space before comma ('MA , 1997'). On p. 2, [6] is never cited; prose jumps [1-3] -> [4] -> [5] -> 轮询法[1] -> [7] -> [8] -> [9]. [1]-[9] share Springer colon format then abruptly switch at [10] (where [11] cites first name 'Asser' instead of surname 'Tantawi')."
+    },
+    {
+      "id": "C1-DUP-2",
+      "entries": ["[49]", "[55]"],
+      "thesis_pages": "printed p. 5 (PDF p. 19), p. 84 (PDF p. 98)",
+      "exact_text_on_scan": "[49] X. S. He, X. H. Sun, G. V. Laszewski... 2003, 18(4): 442-451 vs [55] He X.S., Sun X.. ... 2003, 18(4):442-451",
+      "crossref_doi": "10.1007/bf02948918",
+      "finding": "Same JCST 2003 paper listed twice in different citation styles and cited 6 lines apart on printed p. 5 with two distinct descriptions, marking suture boundary between review blocks [40]-[48], [49]-[54], [55]-[58]."
+    },
+    {
+      "id": "C1-TIMESTAMP-41",
+      "entries": ["[41]"],
+      "thesis_pages": "printed p. 5 (PDF p. 19), p. 84 (PDF p. 98)",
+      "exact_text_on_scan": "Tan Zhangxi, Lin Chuang, Yin Hao, et al. ... Accepted by GCC 2004, LNCS",
+      "crossref_doi": "10.1007/978-3-540-30208-7_31",
+      "actual_publication": "GCC 2004, LNCS vol. 3251, pp. 193-200 (Oct 2004)",
+      "finding": "Retaining 'Accepted by GCC 2004, LNCS' in a 2017 thesis is a timestamp fingerprint of copying from a late-2004/early-2005 secondary text."
+    },
+    {
+      "id": "C1-GRAFT-63",
+      "entries": ["[63]"],
+      "thesis_pages": "printed p. 14 (PDF p. 28), p. 85 (PDF p. 99)",
+      "exact_text_on_scan": "Thomas T. Kwan, Robert E.McGrath, et al. Design and Performance Reed[J]. WebTechniques Magazine, 2002, 10(7): 34-40.",
+      "crossref_doi": "10.1109/2.471181",
+      "actual_publication": "Kwan, McGrath & Reed (1995), 'NCSA's World Wide Web server: design and performance', IEEE Computer 28(11): 68-74",
+      "finding": "Truncates title and merges third author's surname 'Reed' into title, grafting it onto WebTechniques Magazine 2002, 10(7): 34-40; cited on p. 14 for static random scheduling."
+    },
+    {
+      "id": "C1-MISYEAR-62-64",
+      "entries": ["[62]", "[64]"],
+      "thesis_pages": "printed p. 14 (PDF p. 28), p. 85 (PDF p. 99)",
+      "finding": "[62] 石磊、何增辉《计算机应用》written as '2007, 30(7): 1742-1745' (actual year 2010, Vol. 30; adaptive prediction algorithm cited for static Round-Robin); [64] 申德荣《计算机工程》'2006, 21(32)' swaps volume/issue (32(21)), dynamic grid paper cited for static destination hashing."
+    },
+    {
+      "id": "C1-GRAFT-79",
+      "entries": ["[79]"],
+      "thesis_pages": "printed p. 86 (PDF p. 100)",
+      "exact_text_on_scan": "G.Y.Wei, A.V.Vasilakos, Y.Zheng, et al. A game-theoretic method of fair resource allocation for cloud computing services[J]. Journal of Supercomputing. 2010,22(14):1972-1989.",
+      "crossref_doi": "10.1007/s11227-009-0318-1",
+      "actual_publication": "The Journal of Supercomputing, 2010, Vol. 54(2): 252-269",
+      "grafted_source": "M. Macias et al., Concurrency and Computation: Practice and Experience, 2010, 22(14): 1972-1989",
+      "finding": "Exact hybrid citation graft: Wei et al. (2010) title & journal combined with Macias et al. (2010) volume/issue/pages (22(14):1972-1989). Adjacent entries also show OCR/typo markers ([73] 'Resouce Sharing', [76] 'Architcctures')."
+    },
+    {
+      "id": "C1-MULTILABEL-90-94",
+      "entries": ["[90]", "[91]", "[92]", "[94]"],
+      "thesis_pages": "printed p. 36 (PDF p. 50), p. 87 (PDF p. 101)",
+      "crossref_dois": {
+        "ref91": "10.4018/978-1-60566-058-5.ch021",
+        "ref92": "10.1109/tkde.2006.162",
+        "ref94": "10.1007/3-540-44794-6_4"
+      },
+      "finding": "[90] 'Learing'; [91] duplicated book subtitle 'Concepts, Methodologies, Tools, and Applications: Concepts, Methodologies, Tools, and Applications'; [92] '2006:42-42' (actual IEEE TKDE 18(10):1338-1351); [94] 'Leammg' (OCR rni->mm). Prose on p. 36 misattributes Boutell's Model-x algorithm to [91] Tsoumakas's overview."
+    },
+    {
+      "id": "C1-TEXT-MISC",
+      "thesis_pages": "printed pp. 10, 12, 17, 28",
+      "finding": "p. 10 '处理能有限'; p. 12 'ChechPoint Firewall-1' & 'Redware AppDirector'; p. 17 caption mismatch '图 2-1' vs 'Figure 2-2'; p. 28 Eq. (3-10) subscript typo R_min^k instead of R_min^i."
+    }
+  ],
+  "c1_paywalled_chinese_theses_boundary": [
+    "王燕 (2007), 西安电子科技大学学位论文 (CNKI/Wanfang paywalled, no public OA full text)",
+    "王红斌 (2013), 吉林大学《Web服务器集群系统的自适应负载均衡调度策略研究》(CNKI paywalled)",
+    "万书鹏 (2008), 南京师范大学学位论文 (CNKI/Wanfang paywalled)",
+    "宋绍义 (2014), 北京邮电大学博士学位论文《未来互联网络资源负载均衡研究》(CNKI paywalled)"
+  ],
+  "c2_amr2014_and_liu2009_access_boundary": {
+    "amr_2014": {
+      "doi": "10.4028/www.scientific.net/AMR.971-973.1481",
+      "pages": "1481-1484",
+      "checked_registries": ["Crossref", "OpenAlex (is_oa=false)", "Unpaywall (oa_status=closed)", "Semantic Scholar (openAccessPdf=null)", "scientific.net direct PDF HEAD (302 redirect to HTML landing page)"],
+      "verdict": "Strictly closed-access; stopped without bypassing paywall."
+    },
+    "liu_2009_ias": {
+      "doi": "10.1109/IAS.2009.236",
+      "pages": "770-773",
+      "checked_registries": ["Crossref", "OpenAlex (is_oa=false)", "Unpaywall (oa_status=closed)", "Semantic Scholar (openAccessPdf=null)"],
+      "verdict": "Strictly closed-access; stopped without bypassing paywall."
+    },
+    "public_context_companion_paper": {
+      "title": "进程强制运行控制方法的设计与实现",
+      "authors": "吴克河, 马刚, 张彤",
+      "venue": "通信学报, 2009, 30(S1): 150-153",
+      "public_metadata_url": "https://www.joconline.com.cn/zh/article/74648983/",
+      "status": "Public metadata confirmed (HTTP 200); noted only as group context without duplicating PR #4."
+    }
+  },
+  "stage4_paper6_crossref_verified_citations": [
+    {
+      "citation_in_paper6": "Marques F., Dias G.P., Zuquete A. (2012), RISTI (9), 15-26",
+      "cited_on_page": "p. 295 (DHCP server hijacking / traffic interception)",
+      "crossref_doi": "10.4304/risti.9.15-26",
+      "actual_topic": "Portuguese RISTI article on dynamic workflow security in e-government architectures — unrelated to DHCP."
+    },
+    {
+      "citation_in_paper6": "Thakur G.S., Hui P., Helmy A. (2015), 23rd SIGSPATIAL GIS, 1-10",
+      "cited_on_page": "p. 297 (DHCP flooding attack detection via Hurst threshold)",
+      "crossref_doi": "10.1145/2820783.2820819",
+      "actual_topic": "Urban vehicular/road traffic GIS study — unrelated to computer networks or DHCP."
+    },
+    {
+      "citation_in_paper6": "Nichols K. et al. (1998), RFC 2474",
+      "cited_on_page": "p. 295 (rule-based DHCP attack detection false positives/negatives)",
+      "crossref_doi": "10.17487/rfc2474",
+      "actual_topic": "Differentiated Services (DS) IPv4/IPv6 header field definition — unrelated to rule-based DHCP detection."
+    },
+    {
+      "citation_in_paper6": "Leland W.E. et al. (2016), ACM SIGCOMM CCR, (2), 203-213",
+      "cited_on_page": "p. 297 ('Since 1990s when Leland et al first explicitly proposed...')",
+      "crossref_doi": "10.1145/166237.166255",
+      "actual_publication": "SIGCOMM 1993 pp. 183-193 (and IEEE/ACM ToN 1994 2(1):1-15); year '(2016)' and pages '203-213' are erroneous."
+    },
+    {
+      "citation_in_paper6": "Durdagi E., Buldu A. (2016), Procedia-SBS, (2), 5285-5291",
+      "cited_on_page": "p. 295",
+      "crossref_doi": "10.1016/j.sbspro.2010.03.862",
+      "actual_publication": "Published in 2010 (Vol. 2, Issue 2, pp. 5285-5291), not 2016."
+    },
+    {
+      "citation_in_paper6": "Fall K.R., Stevens W.R. (2011), TCP/IP Illustrated Vol. 1",
+      "cited_on_page": "p. 304 (cited as source for open-source Linux attack tool Dhcpstarv)",
+      "actual_topic": "Standard TCP/IP protocol textbook, not the specification/source of Dhcpstarv."
+    }
+  ]
+}
